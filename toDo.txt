@@ -1,0 +1,23 @@
+------------finished---------------------
+1- Create new Laravel project
+2- Setup GitHub repository
+3- Configure database (MySQL)
+4- Define roles: Admin, Instructor, Student
+-----------not finished------------------
+1- Create migrations:
+o users
+o courses
+o materials
+o enrollments
+o progress
+2- Install Laravel Breeze / UI for authentication
+UI / Web Design Tasks
+3- Create homepage (landing page)
+4- Install Breeze UI (login/register pages)
+5- Create master layout structure:
+o Navbar
+o Sidebar placeholder
+o Main content container
+5- Select color theme, typography, spacing guidelines
+
+
