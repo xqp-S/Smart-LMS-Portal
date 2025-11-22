@@ -11,6 +11,12 @@ o enrollments
 o submissions
 o assignments
 o progress ****(STILL)****
+6- Create models:
+o User
+o Course
+o Materials
+o Assignment
+o Submission
 -----------not finished------------------
 1- Install Laravel Breeze / UI for authentication
 UI / Web Design Tasks
