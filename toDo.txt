@@ -11,7 +11,7 @@ o materials
 o enrollments
 o submissions
 o assignments
-o progress ****(STILL)****
+o progress **(STILL)**
 6- Install Laravel Breeze / UI for authentication
 UI / Web Design Tasks
 7- Create models:
@@ -46,27 +46,68 @@ Day 3
 
 
 -----------not finished------------------
-
+ Create CRUD for courses
+ Implement file upload for course materials
+ Implement student progress tracking logic 
+ Build Instructor Dashboard UI
+ Design Create Course page
+ Design Upload Materials page (file upload UI)
+ Design Student Progress page (table + progress bars)
 Day 4
 ------------finished---------------------
 
 
 -----------not finished------------------
+ View available courses
+ Enroll in courses
+ View course materials
+ Track personal progress
+ Build Student Dashboard UI
+ Design Browse Courses page
+ Create Course Details page with tabs:
+o Overview
+o Materials
+o Progress
+ Materials viewer page UI
 
 Day 5
 ------------finished---------------------
 
 
 -----------not finished------------------
-
+ Define API routes
+ Implement:
+o GET /courses
+o GET /course/{id}
+o POST /progress/update
+o GET /student/performance
+ Use Laravel API Resources for JSON responses
+ Add loading indicators for API requests
+ Create API documentation page UI (optional)
+ Improve UI for progress update actions
 Day 6
 ------------finished---------------------
 
 
 -----------not finished------------------
-
+ Integrate AI chatbot (course info + Q&A)
+ Create n8n workflows:
+o Welcome email on enrollment
+o Reminder when progress < 50%
+o Notify students when new material is uploaded
+ Design chatbot UI page
+ Add floating chatbot button to student dashboard
+ Design notifications page (system-generated alerts)
 Day 7
 ------------finished---------------------
 
 
 -----------not finished------------------
+ Add charts using Chart.js or ApexCharts
+ Build course statistics dashboard
+ Generate performance visualizations
+UI / Web Design Tasks
+ Build Admin Reports Dashboard UI
+ Build course statistics UI pages
+ Improve mobile responsiveness
+ Final polishing of UI (spacing, colors, layout)
