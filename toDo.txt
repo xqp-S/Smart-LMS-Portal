@@ -1,3 +1,4 @@
+Day 1
 ------------finished---------------------
 1- Create new Laravel project
 2- Setup GitHub repository
@@ -28,4 +29,38 @@ o Sidebar placeholder
 o Main content container
 3- Select color theme, typography, spacing guidelines
 
+Day 2
+------------finished---------------------
 
+
+-----------not finished------------------
+
+Day 3
+------------finished---------------------
+
+
+-----------not finished------------------
+
+Day 4
+------------finished---------------------
+
+
+-----------not finished------------------
+
+Day 5
+------------finished---------------------
+
+
+-----------not finished------------------
+
+Day 6
+------------finished---------------------
+
+
+-----------not finished------------------
+
+Day 7
+------------finished---------------------
+
+
+-----------not finished------------------
