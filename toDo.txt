@@ -11,12 +11,18 @@ o enrollments
 o submissions
 o assignments
 o progress ****(STILL)****
------------not finished------------------
-1- Install Laravel Breeze / UI for authentication
+6- Install Laravel Breeze / UI for authentication
 UI / Web Design Tasks
-2- Create homepage (landing page)
+7- Create models:
+o User
+o Course 
+o Meterial
+o Assignment 
+o submissions
+-----------not finished------------------
+1- Create homepage (landing page)
 3- Install Breeze UI (login/register pages)
-4- Create master layout structure:
+3- Create master layout structure:
 o Navbar
 o Sidebar placeholder
 o Main content container
