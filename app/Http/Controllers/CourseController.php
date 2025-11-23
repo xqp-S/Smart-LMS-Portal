@@ -35,7 +35,7 @@ class CourseController extends Controller
             // Student sees only courses they are enrolled in (uses the enrolledCourses relationship)
             $courses = $user->enrolledCourses;
         }
-
+        
         return view('courses.index', compact('courses'));
     }
 
