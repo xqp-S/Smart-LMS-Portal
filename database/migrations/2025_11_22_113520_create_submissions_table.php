@@ -19,8 +19,9 @@ return new class extends Migration
             $table->foreignId('student_id')
                 ->constrained('users', 'Academic_ID')
                 ->onDelete('cascade');
-
             $table->string('file_path');
+            $table->decimal('grade', 5, 2)->nullable(); // Allows numbers like 95.50
+
             $table->timestamps();
         });
     }
