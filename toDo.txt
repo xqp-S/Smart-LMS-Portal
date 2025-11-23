@@ -19,13 +19,13 @@ o Course
 o Materials
 o Assignment
 o Submission
+8- Install Breeze UI (login/register pages)
 -----------not finished------------------
 1- Create homepage (landing page)
-3- Install Breeze UI (login/register pages)
-3- Create master layout structure:
+2- Create master layout structure:
 o Navbar
 o Sidebar placeholder
 o Main content container
-4- Select color theme, typography, spacing guidelines
+3- Select color theme, typography, spacing guidelines
 
 
