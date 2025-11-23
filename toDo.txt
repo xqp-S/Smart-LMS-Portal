@@ -31,9 +31,15 @@ o Main content container
 
 Day 2
 ------------finished---------------------
-
+1- Create controllers.
+2- Setup Eloquent relationships between tables.
+3- Build basic controller logic
 
 -----------not finished------------------
+1- Build sidebar menus for each role (Admin, Instructor, Student)
+2- Create dashboard template layout (shared structure)
+3- Create card components, table layouts
+4- Add responsive behavior (mobile-friendly layout)
 
 Day 3
 ------------finished---------------------
