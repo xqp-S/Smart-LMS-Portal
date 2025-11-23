@@ -62,9 +62,42 @@ class AssignmentController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Assignment $assignment)
     {
-        //
+    /** @var \App\Models\User $user */
+        $user = Auth::user();
+    
+    // 1. Eager Load Dependencies
+    // Fetch the Course, and all Submissions related to this assignment
+    $assignment->load(['course', 'submissions']);
+
+    // 2. Authorization Check: Who is allowed to see this assignment?
+    
+    // Check if the assignment belongs to a course the user is involved with
+    $isInstructor = ($assignment->course->instructor_id === $user->Academic_ID);
+    $isStudent = $user->enrolledCourses->contains($assignment->course);
+    $isAdmin = $user->isAdmin();
+    
+    if (!$isAdmin && !$isInstructor && !$isStudent) {
+        // If the user is none of the above, they should not see this page.
+        abort(403, 'Unauthorized. You are not linked to this course.');
+    }
+    
+    // 3. Filter Submissions for Students
+    $submissions = $assignment->submissions;
+    $userSubmission = null;
+    
+    if ($user->isStudent()) {
+        // A student should only see their own submission (if it exists)
+        $userSubmission = $submissions->where('student_id', $user->Academic_ID)->first();
+    } 
+    
+    // 4. Return View
+    return view('assignments.show', [
+        'assignment' => $assignment,
+        'userSubmission' => $userSubmission, // Only used by student
+        'submissions' => $submissions,       // Only used by instructor/admin
+    ]);
     }
 
     /**
