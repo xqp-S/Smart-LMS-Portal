@@ -46,16 +46,15 @@ Day 3
 
 
 -----------not finished------------------
- Create CRUD for courses
- Implement file upload for course materials
- Implement student progress tracking logic 
  Build Instructor Dashboard UI
  Design Create Course page
  Design Upload Materials page (file upload UI)
  Design Student Progress page (table + progress bars)
 Day 4
 ------------finished---------------------
-
+ Create CRUD for courses
+ Implement file upload for course materials
+ Implement student progress tracking logic 
 
 -----------not finished------------------
  View available courses
