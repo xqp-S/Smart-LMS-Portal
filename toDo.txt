@@ -53,12 +53,11 @@ Day 3
  Design Student Progress page (table + progress bars)
 Day 4
 ------------finished---------------------
-
+1- Enroll in courses
+2- View course materials
 
 -----------not finished------------------
  View available courses
- Enroll in courses
- View course materials
  Track personal progress
  Build Student Dashboard UI
  Design Browse Courses page

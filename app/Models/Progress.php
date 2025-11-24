@@ -7,7 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Progress extends Model
 {
      use HasFactory;
-
+    protected $table = 'progress';
+    
     protected $fillable = [
         'student_id',
         'course_id',

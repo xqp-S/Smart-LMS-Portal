@@ -1,4 +1,5 @@
 <?php
+
 use App\Http\Controllers\ProgressController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\UserController;
@@ -8,10 +9,27 @@ use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\SubmissionController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Assignment;
+use App\Models\User;
+use App\Models\Course;
+use App\Models\Progress;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
 Route::get('/', function () {
     return view('welcome');
+});
+
+Route::get('/test', function () {
+    // 1. Check if user is logged in (Logic relies on Auth::user())
+    if (!Auth::check()) {
+        return "Please log in first to test this page!";
+    }
+
+    // 2. Fetch all courses so we can test the buttons
+    $courses = \App\Models\Course::all();
+
+    // 3. Return a specific test view
+    return view('test', compact('courses'));
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -24,6 +42,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
 
     // Resources
     Route::resource('courses', CourseController::class);
@@ -40,6 +59,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Student progress update
     Route::post('/courses/{course}/progress', [ProgressController::class, 'update'])
         ->name('courses.progress.update');
+
+    Route::post('/courses/{course}/enroll', [EnrollmentController::class, 'store'])->name('courses.enroll');
 });
 
 require __DIR__ . '/auth.php';

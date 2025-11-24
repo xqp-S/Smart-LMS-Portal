@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Course;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Auth;
 class EnrollmentController extends Controller
 {
     /**
@@ -25,9 +26,20 @@ class EnrollmentController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request, Course $course)
     {
         //
+        /** @var \App\Models\User $user */    
+        $user = Auth::user();
+        if (!$user->isStudent()) {
+            abort(403, 'Only students can enroll in courses.');
+        }
+        if($user->enrolledCourses()->where('course_id', $course->id)->exists()) {
+            return back()->with('erro', 'You are already enrolled in this course.');
+        }
+        $user->enrolledCourses()->attach($course->id);
+        return back()->with('success', 'You have been enrolled in the course successfully.');   
+
     }
 
     /**
