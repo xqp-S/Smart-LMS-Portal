@@ -12,13 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('materials', function (Blueprint $table) {
-            $table->id();
-            // Link to the Course, NOT the user/instructor directly
-            $table->foreignId('course_id')->constrained()->onDelete('cascade');
+        $table->id();
+        $table->foreignId('course_id')->constrained()->onDelete('cascade');
+        $table->string('title');
+        $table->string('file_path');
+        $table->string('file_type')->nullable(); // pdf, video, etc.
+        $table->timestamps();
 
-            $table->string('title');
-            $table->string('file_path'); // We store the path, not the file itself
-            $table->timestamps();
         });
     }
 

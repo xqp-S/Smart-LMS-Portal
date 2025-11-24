@@ -13,6 +13,7 @@ class Material extends Model
         'course_id', 
         'title', 
         'file_path'
+        'file_type',
     ];
 
     // Relationship: A material belongs to ONE course

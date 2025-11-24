@@ -6,59 +6,30 @@ use Illuminate\Http\Request;
 
 class MaterialController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+ public function store(Request $request, Course $course)
     {
-        //
+        $data = $request->validate([
+            'title' => 'required|string|max:255',
+            'file'  => 'required|file|mimes:pdf,doc,docx,ppt,pptx,mp4,zip|max:20480',
+        ]);
+
+        $path = $request->file('file')->store('materials', 'public');
+
+        Material::create([
+            'course_id' => $course->id,
+            'title'     => $data['title'],
+            'file_path' => $path,
+            'file_type' => $request->file('file')->getClientOriginalExtension(),
+        ]);
+
+        return back()->with('success', 'Material uploaded successfully.');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function destroy(Material $material)
     {
-        //
-    }
+        Storage::disk('public')->delete($material->file_path);
+        $material->delete();
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return back()->with('success', 'Material deleted successfully.');
     }
 }

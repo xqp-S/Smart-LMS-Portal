@@ -9,95 +9,133 @@ use Illuminate\Support\Facades\Auth;
 
 class CourseController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
     public function index()
     {
         /** @var \App\Models\User $user */
-        // This tells the IDE/analyzer: "Even though Auth::user() returns a generic User object,
-        // please treat the variable $user as an instance of our specific model, \App\Models\User."
-        // Once the analyzer knows the class, it correctly finds the isInstructor() method.
         $user = Auth::user();
 
-        // Check roles using the helper functions we added to the User Model
         if ($user->isAdmin()) {
-            // Admin sees all courses
-            $courses = Course::all();
+            $courses = Course::with('instructor')->get();
         } elseif ($user->isInstructor()) {
-            // Instructor sees only their courses (uses the teachingCourses relationship)
-            $courses = $user->teachingCourses;
-
-            // OR: If you need to eager load the instructor to avoid N+1 problem:
-            // $courses = $user->teachingCourses()->with('instructor')->get();
-
-        } else { // Must be a Student
-            // Student sees only courses they are enrolled in (uses the enrolledCourses relationship)
-            $courses = $user->enrolledCourses;
+            $courses = $user->teachingCourses()->with('instructor')->get();
+        } else {
+            $courses = $user->enrolledCourses()->with('instructor')->get();
         }
-        
+
         return view('courses.index', compact('courses'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        $user = Auth::user();
+
+        if (! $user->isAdmin() && ! $user->isInstructor()) {
+            abort(403);
+        }
+
+        $instructors = User::where('role', 'instructor')->get();
+
+        return view('courses.create', compact('instructors'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        // Add a check: if (!Auth::user()->isAdmin()) { abort(403); }
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
 
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'course_code' => 'required|string|unique:courses',
-            // Ensure the instructor_id belongs to an actual Instructor user
-            'instructor_id' => 'required|exists:users,Academic_ID',
-        ]);
+        if (! $user->isAdmin() && ! $user->isInstructor()) {
+            abort(403);
+        }
+
+        $rules = [
+            'title'       => 'required|string|max:255',
+            'course_code' => 'required|string|unique:courses,course_code',
+        ];
+
+        if ($user->isAdmin()) {
+            $rules['instructor_id'] = 'required|exists:users,Academic_ID';
+        }
+
+        $validated = $request->validate($rules);
+
+        if ($user->isInstructor()) {
+            $validated['instructor_id'] = $user->Academic_ID;
+        }
 
         Course::create($validated);
 
-        return redirect()->route('courses.index')->with('success', 'Course created successfully.');
+        return redirect()
+            ->route('courses.index')
+            ->with('success', 'Course created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Course $course)
     {
-        // Eager load assignments and the instructor for the view
-        $course->load(['assignments', 'instructor']);
+        $course->load(['assignments', 'instructor', 'materials']);
 
         return view('courses.show', compact('course'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function edit(Course $course)
     {
-        //
+        $user = Auth::user();
+
+        if (! $user->isAdmin() && ! ($user->isInstructor() && $course->instructor_id === $user->Academic_ID)) {
+            abort(403);
+        }
+
+        $instructors = User::where('role', 'instructor')->get();
+
+        return view('courses.edit', compact('course', 'instructors'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Course $course)
     {
-        //
+        $user = Auth::user();
+
+        if (! $user->isAdmin() && ! ($user->isInstructor() && $course->instructor_id === $user->Academic_ID)) {
+            abort(403);
+        }
+
+        $rules = [
+            'title'       => 'required|string|max:255',
+            'course_code' => 'required|string|unique:courses,course_code,' . $course->id,
+        ];
+
+        if ($user->isAdmin()) {
+            $rules['instructor_id'] = 'required|exists:users,Academic_ID';
+        }
+
+        $validated = $request->validate($rules);
+
+        if ($user->isInstructor()) {
+            $validated['instructor_id'] = $user->Academic_ID;
+        }
+
+        $course->update($validated);
+
+        return redirect()
+            ->route('courses.index')
+            ->with('success', 'Course updated successfully.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(Course $course)
     {
-        //
+        $user = Auth::user();
+
+        if (! $user->isAdmin() && ! ($user->isInstructor() && $course->instructor_id === $user->Academic_ID)) {
+            abort(403);
+        }
+
+        $course->delete();
+
+        return redirect()
+            ->route('courses.index')
+            ->with('success', 'Course deleted successfully.');
     }
 }
