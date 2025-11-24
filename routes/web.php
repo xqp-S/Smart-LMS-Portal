@@ -17,8 +17,10 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+//->middleware("auth");
+
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    return view('dashboard2');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
@@ -37,3 +39,19 @@ Route::resource('submissions', SubmissionController::class);
 
 
 require __DIR__.'/auth.php';
+
+
+
+
+// //testing
+// Route::get('/dashboard/admin', function () {
+//     return view('dashboard.admin');
+// })->name('dashboard.admin');
+
+// Route::get('/dashboard/instructor', function () {
+//     return view('dashboard.instructor');
+// })->name('dashboard.instructor');
+
+// Route::get('/dashboard/student', function () {
+//     return view('dashboard.student');
+// })->name('dashboard.student');
