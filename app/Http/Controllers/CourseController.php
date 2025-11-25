@@ -7,11 +7,11 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class CourseController extends Controller
+class CourseController extends Controller 
 {
     public function __construct()
     {
-        $this->middleware('auth');
+        // $this->middleware('auth');
     }
 
     public function index()
@@ -27,7 +27,7 @@ class CourseController extends Controller
             $courses = $user->enrolledCourses()->with('instructor')->get();
         }
 
-        return view('courses.index', compact('courses'));
+        return view("{$user->role}.courses.index", compact('courses'));
     }
 
     public function create()

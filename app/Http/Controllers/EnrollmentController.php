@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Course;
+use App\Models\Enrollment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 class EnrollmentController extends Controller
@@ -71,6 +71,12 @@ class EnrollmentController extends Controller
      */
     public function destroy(string $id)
     {
-        //
-    }
+        $enrollment=Enrollment::where('student_id',$id);
+
+        if($enrollment){
+            $enrollment->delete();
+        }
+
+return redirect()->route('courses.index')->with('success', 'Course dropped successfully'); 
+}
 }

@@ -15,6 +15,8 @@ use App\Models\Progress;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
+
+
 Route::get('/', function () {
     return view('welcome');
 });
@@ -44,13 +46,23 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
 
-    // Resources
+
+Route::controller(CourseController::class)->group(function () {
+    
+   // Resources
     Route::resource('courses', CourseController::class);
     Route::resource('users', UserController::class);
     Route::resource('assignments', AssignmentController::class);
     Route::resource('materials', MaterialController::class);
     Route::resource('enrollments', EnrollmentController::class);
     Route::resource('submissions', SubmissionController::class);
+
+    });
+
+
+
+
+    
 
     // Course materials (file upload tied to a course)
     Route::post('/courses/{course}/materials', [MaterialController::class, 'store'])
@@ -64,6 +76,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 require __DIR__ . '/auth.php';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

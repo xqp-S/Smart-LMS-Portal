@@ -25,7 +25,7 @@
             </li>
 
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('student.courses*') ? 'active' : '' }}" href="">
+                <a class="nav-link {{ request()->routeIs('courses.index*') ? 'active' : '' }}" href="{{route('courses.index')}}">
                     <i class="nav-icon fas fa-book"></i>
                     <span>My Courses</span>
                 </a>
@@ -175,6 +175,18 @@
                 <span>Profile</span>
             </a>
         </li>
+        <!--log out-->
+        <li class="nav-item">
+    <a class="nav-link" href="{{ route('logout') }}"
+       onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+        <i class="nav-icon fas fa-sign-out-alt"></i>
+        <span>Log out</span>
+    </a>
+
+    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+        @csrf
+    </form>
+</li>
     </ul>
 
     <!-- Sidebar Footer -->
