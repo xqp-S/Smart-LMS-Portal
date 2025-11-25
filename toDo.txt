@@ -44,12 +44,6 @@ Day 2
 
 
 
-
-
-
-
-
-
 Day 3
 ------------finished---------------------
  Create CRUD for courses
@@ -67,10 +61,10 @@ Day 4
 1- Enroll in courses
 2- View course materials
 3- View available courses
+4- Build Student Dashboard UI
 -----------not finished------------------
 
  Track personal progress
- Build Student Dashboard UI
  Design Browse Courses page
  Create Course Details page with tabs:
 o Overview
