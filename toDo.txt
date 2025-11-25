@@ -38,9 +38,16 @@ Day 2
 4- Build sidebar menus for each role (Admin, Instructor, Student)
 5- Create dashboard template layout (shared structure)
 6- Add responsive behavior (mobile-friendly layout)
+7- Create card components, table layouts
 -----------not finished------------------
 
-3- Create card components, table layouts
+
+
+
+
+
+
+
 
 
 Day 3
@@ -48,18 +55,20 @@ Day 3
  Create CRUD for courses
  Implement file upload for course materials
  Implement student progress tracking logic 
+ Design Create Course page
 -----------not finished------------------
  Build Instructor Dashboard UI
- Design Create Course page
  Design Upload Materials page (file upload UI)
  Design Student Progress page (table + progress bars)
+
+
 Day 4
 ------------finished---------------------
 1- Enroll in courses
 2- View course materials
-
+3- View available courses
 -----------not finished------------------
- View available courses
+
  Track personal progress
  Build Student Dashboard UI
  Design Browse Courses page
