@@ -68,7 +68,9 @@ Route::controller(CourseController::class)->group(function () {
     Route::post('/courses/{course}/materials', [MaterialController::class, 'store'])
         ->name('courses.materials.store');
 
-    // Student progress update
+    // Student Progress Page
+Route::get('/my-progress', [ProgressController::class, 'index'])
+    ->name('progress.index');
     Route::post('/courses/{course}/progress', [ProgressController::class, 'update'])
         ->name('courses.progress.update');
 

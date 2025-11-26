@@ -62,9 +62,9 @@ Day 4
 2- View course materials
 3- View available courses
 4- Build Student Dashboard UI
+5- Track personal progress
 -----------not finished------------------
 
- Track personal progress
  Design Browse Courses page
  Create Course Details page with tabs:
 o Overview
@@ -74,15 +74,14 @@ o Progress
 
 Day 5
 ------------finished---------------------
-
-
------------not finished------------------
  Define API routes
  Implement:
 o GET /courses
 o GET /course/{id}
 o POST /progress/update
 o GET /student/performance
+-----------not finished------------------
+
  Use Laravel API Resources for JSON responses
  Add loading indicators for API requests
  Create API documentation page UI (optional)
