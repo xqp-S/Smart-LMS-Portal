@@ -79,7 +79,7 @@ class AssignmentController extends Controller
             'course_id' => 'required|exists:courses,id',
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'due_date' => 'required|date|after:today',
+            'due_date' => 'required|date|after:now',
             'max_score' => 'required|integer|min:1',
         ]);
 

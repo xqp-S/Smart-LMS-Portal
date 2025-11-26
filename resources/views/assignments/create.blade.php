@@ -42,7 +42,7 @@
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label for="due_date" class="form-label fw-bold">Due Date</label>
-                            <input type="datetime-local" name="due_date" id="due_date" class="form-control" required>
+                            <input type="datetime-local" name="due_date" id="due_date" class="form-control" min="{{ now()->format('Y-m-d\TH:i') }}" required>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label for="max_score" class="form-label fw-bold">Max Score</label>

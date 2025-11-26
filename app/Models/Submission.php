@@ -13,6 +13,7 @@ class Submission extends Model
         'assignment_id',
         'student_id',
         'file_path',
+        'original_filename',
         'grade',
         'feedback',
         'submission_date' // optional if you use created_at

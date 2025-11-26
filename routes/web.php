@@ -60,6 +60,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('materials', MaterialController::class);
     Route::resource('enrollments', EnrollmentController::class);
     Route::resource('submissions', SubmissionController::class);
+    Route::get('/submissions/{submission}/download', [SubmissionController::class, 'download'])->name('submissions.download');
 
     // }); // <--- End of commented out wrapper
     // ---------------------------------------------------------------------
@@ -74,6 +75,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // 2. Materials Upload
     Route::post('/courses/{course}/materials', [MaterialController::class, 'store'])->name('courses.materials.store');
+    Route::get('/materials/{material}/download', [MaterialController::class, 'download'])->name('materials.download');
 
     // 3. Student Progress
     Route::get('/my-progress', [ProgressController::class, 'index'])->name('progress.index');
@@ -89,7 +91,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::prefix('student')->name('student.')->group(function () {
         Route::get('assignments', fn() => 'Student Assignments Page')->name('assignments.index');
         Route::get('exams', fn() => 'Student Exams Page')->name('exams.index');
-        Route::get('grades', fn() => 'Student Grades Page')->name('grades.index');
+        Route::get('grades', [\App\Http\Controllers\GradeController::class, 'index'])->name('grades.index');
         Route::get('calendar', fn() => 'Student Calendar Page')->name('calendar.index');
         Route::get('attendance', fn() => 'Student Attendance Page')->name('attendance.index');
     });

@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('progress', function (Blueprint $table) {
-            $table->id();
+$table->id();
 $table->foreignId('student_id')->constrained('users', 'Academic_ID')->onDelete('cascade');
 $table->foreignId('course_id')->constrained()->onDelete('cascade');
 $table->unsignedTinyInteger('percentage')->default(0); // 0–100

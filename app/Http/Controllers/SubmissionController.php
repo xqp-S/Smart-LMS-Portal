@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Submission;
 use App\Models\Assignment;
+use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -12,9 +13,48 @@ class SubmissionController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $user = Auth::user();
+
+        // STATE 1: SHOW SUBMISSIONS FOR A SPECIFIC COURSE
+        if ($request->has('course_id')) {
+            $course = Course::findOrFail($request->course_id);
+
+            // Authorization: Ensure user is linked to this course
+            if ($user->isInstructor() && $course->instructor_id !== $user->Academic_ID) {
+                abort(403, 'Unauthorized');
+            }
+            if ($user->isStudent() && !$user->enrolledCourses->contains($course->id)) {
+                abort(403, 'Unauthorized');
+            }
+
+            // Load assignments and submissions
+            $course->load(['assignments.submissions' => function($q) use ($user) {
+                if ($user->isStudent()) {
+                    $q->where('student_id', $user->Academic_ID);
+                }
+                $q->with('student');
+            }]);
+
+            return view('submissions.index', [
+                'selectedCourse' => $course
+            ]);
+        }
+
+        // STATE 2: LIST COURSES (Selection Menu)
+        if ($user->isInstructor()) {
+            // We need to count submissions through assignments
+            $courses = $user->teachingCourses()->with(['assignments' => function($q) {
+                $q->withCount('submissions');
+            }])->get();
+        } elseif ($user->isStudent()) {
+            $courses = $user->enrolledCourses;
+        } else {
+            $courses = Course::all();
+        }
+
+        return view('submissions.index', compact('courses'));
     }
 
     /**
@@ -28,25 +68,48 @@ class SubmissionController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request, Assignment $assignment)
+    public function store(Request $request)
     {
-     // Add a check: if (!Auth::user()->isStudent()) { abort(403); }
+        // Add a check: if (!Auth::user()->isStudent()) { abort(403); }
 
         $request->validate([
             'submission_file' => 'required|file|mimes:pdf,doc,docx,zip|max:5000',
+            'assignment_id' => 'required|exists:assignments,id',
         ]);
         
-        // 1. Store the file on the server (e.g., storage/app/submissions)
-        $filePath = $request->file('submission_file')->store('submissions');
+        $assignment = Assignment::findOrFail($request->assignment_id);
+
+        // 1. Store the file on the server (e.g., storage/app/public/submissions)
+        $file = $request->file('submission_file');
+        $filePath = $file->store('submissions', 'public');
 
         // 2. Create the submission record
         Submission::create([
             'assignment_id' => $assignment->id,
             'student_id' => Auth::user()->Academic_ID, // Use the Academic_ID
             'file_path' => $filePath,
+            'original_filename' => $file->getClientOriginalName(),
         ]);
         
         return back()->with('success', 'Assignment submitted successfully!');
+    }
+
+    public function download(Submission $submission)
+    {
+        // Authorization: Ensure user is the student who submitted OR the instructor of the course
+        $user = Auth::user();
+        if ($user->isStudent() && $submission->student_id !== $user->Academic_ID) {
+            abort(403, 'Unauthorized');
+        }
+        if ($user->isInstructor() && $submission->assignment->course->instructor_id !== $user->Academic_ID) {
+            abort(403, 'Unauthorized');
+        }
+
+        $filePath = $submission->file_path;
+        // Fallback name if original_filename is missing (for old submissions)
+        $fileName = $submission->original_filename ?? 'submission_' . $submission->id . '.' . pathinfo($filePath, PATHINFO_EXTENSION);
+
+        return \Illuminate\Support\Facades\Storage::disk('public')->download($filePath, $fileName);
     }
 
     /**

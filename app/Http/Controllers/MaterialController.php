@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Storage;
 class MaterialController extends Controller
 {
 
-    public function index()
+    public function index(Request $request)
     {
         /** @var \App\Models\User $user */
         $user = Auth::user();
@@ -21,14 +21,28 @@ class MaterialController extends Controller
             abort(403, 'Unauthorized.');
         }
 
-        // 2. Fetch Materials
-        // "Get all materials where the related course is taught by Me"
-        $materials = Material::whereHas('course', function ($query) use ($user) {
-            $query->where('instructor_id', $user->Academic_ID);
-        })->with('course')->latest()->get();
+        // STATE 1: SHOW MATERIALS FOR A SPECIFIC COURSE
+        if ($request->has('course_id')) {
+            $course = Course::findOrFail($request->course_id);
 
-        // 3. Return View
-        return view('materials.index', compact('materials'));
+            // Authorization check
+            if ($user->isInstructor() && $course->instructor_id !== $user->Academic_ID) {
+                abort(403, 'Unauthorized');
+            }
+
+            $course->load(['materials' => function($q) {
+                $q->latest();
+            }]);
+
+            return view('materials.index', [
+                'selectedCourse' => $course
+            ]);
+        }
+
+        // STATE 2: LIST COURSES
+        $courses = $user->teachingCourses()->withCount('materials')->get();
+
+        return view('materials.index', compact('courses'));
     }
 
     public function store(Request $request, Course $course)
@@ -38,16 +52,28 @@ class MaterialController extends Controller
             'file'  => 'required|file|mimes:pdf,doc,docx,ppt,pptx,mp4,zip|max:20480',
         ]);
 
-        $path = $request->file('file')->store('materials', 'public');
+        $file = $request->file('file');
+        $path = $file->store('materials', 'public');
 
         Material::create([
             'course_id' => $course->id,
             'title'     => $data['title'],
             'file_path' => $path,
-            'file_type' => $request->file('file')->getClientOriginalExtension(),
+            'original_filename' => $file->getClientOriginalName(),
+            'file_type' => $file->getClientOriginalExtension(),
         ]);
 
         return back()->with('success', 'Material uploaded successfully.');
+    }
+
+    public function download(Material $material)
+    {
+        // Check authorization if needed (e.g., user is enrolled or instructor)
+        
+        $filePath = $material->file_path;
+        $fileName = $material->original_filename ?? $material->title . '.' . $material->file_type;
+
+        return Storage::disk('public')->download($filePath, $fileName);
     }
 
     public function destroy(Material $material)

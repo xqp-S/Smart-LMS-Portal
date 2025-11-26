@@ -25,99 +25,20 @@
                 </div>
             </div>
 
-            {{-- INSTRUCTOR VIEW: List of Submissions --}}
+            {{-- INSTRUCTOR VIEW: Link to Submissions --}}
             @if (Auth::user()->isInstructor())
-                <div class="card shadow-sm">
-                    <div class="card-header bg-primary text-white">
-                        <i class="fas fa-users me-2"></i> Student Submissions
-                    </div>
-                    <div class="card-body p-0">
-                        <div class="table-responsive">
-                            <table class="table table-hover mb-0 align-middle">
-                                <thead class="table-light">
-                                    <tr>
-                                        <th>Student</th>
-                                        <th>Submitted</th>
-                                        <th>File</th>
-                                        <th>Grade</th>
-                                        <th>Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @forelse($submissions as $submission)
-                                        <tr>
-                                            <td>{{ $submission->student->name }}</td>
-                                            <td>{{ $submission->created_at->diffForHumans() }}</td>
-                                            <td>
-                                                <a href="{{ asset('storage/' . $submission->file_path) }}" target="_blank"
-                                                    class="btn btn-sm btn-outline-secondary">
-                                                    <i class="fas fa-download"></i> View
-                                                </a>
-                                            </td>
-                                            <td>
-                                                @if ($submission->grade)
-                                                    <span class="badge bg-success">{{ $submission->grade }} /
-                                                        {{ $assignment->max_score }}</span>
-                                                @else
-                                                    <span class="badge bg-warning text-dark">Pending</span>
-                                                @endif
-                                            </td>
-                                            <td>
-                                                {{-- Grade Button (Triggers Modal) --}}
-                                                <button class="btn btn-sm btn-primary" data-coreui-toggle="modal"
-                                                    data-coreui-target="#gradeModal{{ $submission->id }}">
-                                                    Grade
-                                                </button>
-
-                                                {{-- Grade Modal --}}
-                                                <div class="modal fade" id="gradeModal{{ $submission->id }}"
-                                                    tabindex="-1">
-                                                    <div class="modal-dialog">
-                                                        <form action="{{ route('submissions.update', $submission->id) }}"
-                                                            method="POST">
-                                                            @csrf
-                                                            @method('PUT')
-                                                            <div class="modal-content">
-                                                                <div class="modal-header">
-                                                                    <h5 class="modal-title">Grade Submission</h5>
-                                                                    <button type="button" class="btn-close"
-                                                                        data-coreui-dismiss="modal"></button>
-                                                                </div>
-                                                                <div class="modal-body">
-                                                                    <div class="mb-3">
-                                                                        <label class="form-label">Score (Max:
-                                                                            {{ $assignment->max_score }})</label>
-                                                                        <input type="number" name="grade"
-                                                                            class="form-control"
-                                                                            max="{{ $assignment->max_score }}"
-                                                                            step="0.01" required
-                                                                            value="{{ $submission->grade }}">
-                                                                    </div>
-                                                                    <div class="mb-3">
-                                                                        <label class="form-label">Feedback</label>
-                                                                        <textarea name="feedback" class="form-control" rows="3">{{ $submission->feedback }}</textarea>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="modal-footer">
-                                                                    <button type="button" class="btn btn-secondary"
-                                                                        data-coreui-dismiss="modal">Close</button>
-                                                                    <button type="submit" class="btn btn-primary">Save
-                                                                        Grade</button>
-                                                                </div>
-                                                            </div>
-                                                        </form>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    @empty
-                                        <tr>
-                                            <td colspan="5" class="text-center py-4 text-muted">No submissions yet.</td>
-                                        </tr>
-                                    @endforelse
-                                </tbody>
-                            </table>
+                <div class="card shadow-sm mt-4">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1"><i class="fas fa-users me-2"></i> Student Submissions</h5>
+                            <p class="text-muted mb-0 small">
+                                {{ $submissions->count() }} submissions received.
+                            </p>
                         </div>
+                        <a href="{{ route('submissions.index', ['assignment_id' => $assignment->id]) }}" 
+                           class="btn btn-primary">
+                            <i class="fas fa-list me-1"></i> View All Submissions
+                        </a>
                     </div>
                 </div>
             @endif
@@ -141,7 +62,7 @@
                             </div>
 
                             <div class="mb-3 text-center">
-                                <a href="{{ asset('storage/' . $userSubmission->file_path) }}" target="_blank"
+                                <a href="{{ route('submissions.download', $userSubmission->id) }}"
                                     class="btn btn-outline-dark btn-sm">
                                     <i class="fas fa-file-pdf text-danger me-1"></i> View My File
                                 </a>
@@ -178,7 +99,7 @@
                                 </div>
 
                                 <button type="submit" class="btn btn-success w-100 text-white">
-                                    <i class="fas fa-paper-plane me-1"></i> Turn In
+                                    <i class="fas fa-paper-plane me-1"></i> Submit
                                 </button>
                             </form>
                         @endif

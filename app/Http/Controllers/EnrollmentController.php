@@ -69,14 +69,18 @@ class EnrollmentController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(string $courseId)
     {
-        $enrollment=Enrollment::where('student_id',$id);
+        $user = Auth::user();
+        $enrollment = Enrollment::where('student_id', $user->Academic_ID)
+                                ->where('course_id', $courseId)
+                                ->first();
 
         if($enrollment){
             $enrollment->delete();
+            return redirect()->route('courses.index')->with('success', 'Course dropped successfully'); 
         }
 
-return redirect()->route('courses.index')->with('success', 'Course dropped successfully'); 
-}
+        return back()->with('error', 'Enrollment not found.');
+    }
 }

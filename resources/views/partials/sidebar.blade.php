@@ -56,10 +56,9 @@
                 </a>
             </li>
 
-            {{-- Grades --}}
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('student.grades*') ? 'active' : '' }}"
-                    href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('student.grades.index') ? 'active' : '' }}"
+                    href="{{ route('student.grades.index') }}">
                     <i class="nav-icon fas fa-chart-pie"></i>
                     <span>My Grades</span>
                 </a>
@@ -121,20 +120,6 @@
                             <span>Quizzes</span>
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('instructor.questions.index') ? 'active' : '' }}"
-                            href="javascript:void(0);">
-                            <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
-                            <span>Question Bank</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('instructor.courses.create') ? 'active' : '' }}"
-                            href="javascript:void(0);">
-                            <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
-                            <span>Create Course</span>
-                        </a>
-                    </li>
                 </ul>
             </li>
 
@@ -165,11 +150,10 @@
             </li>
 
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('teacher.submissions*') ? 'active' : '' }}"
-                    href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('submissions.index') ? 'active' : '' }}"
+                    href="{{ route('submissions.index') }}">
                     <i class="nav-icon fas fa-inbox"></i>
                     <span>Submissions</span>
-                    <span class="badge bg-danger ms-auto">5</span>
                 </a>
             </li>
 

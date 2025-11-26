@@ -13,6 +13,7 @@ class Material extends Model
         'course_id', 
         'title', 
         'file_path',
+        'original_filename',
         'file_type',
     ];
 

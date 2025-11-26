@@ -82,10 +82,11 @@ o POST /progress/update
 o GET /student/performance
  Use Laravel API Resources for JSON responses
 -----------not finished------------------
-
  Add loading indicators for API requests
  Create API documentation page UI (optional)
  Improve UI for progress update actions
+
+
 Day 6
 ------------finished---------------------
 
@@ -99,6 +100,8 @@ o Notify students when new material is uploaded
  Design chatbot UI page
  Add floating chatbot button to student dashboard
  Design notifications page (system-generated alerts)
+
+
 Day 7
 ------------finished---------------------
 
