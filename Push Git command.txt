@@ -4,4 +4,3 @@
 
  git push origin main
 
- Refactor web routes for improved organization and clarity; add new routes for course enrollment and materials upload. Update dashboard view for admin with user growth chart. Implement assignment creation and listing views with proper validation and user role checks. Enhance course management views to include new fields and actions for instructors and students. Create materials management view for uploaded files with download functionality.
