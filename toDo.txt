@@ -50,9 +50,11 @@ Day 3
  Implement file upload for course materials
  Implement student progress tracking logic 
  Design Create Course page
------------not finished------------------
  Build Instructor Dashboard UI
+
  Design Upload Materials page (file upload UI)
+
+-----------not finished------------------
  Design Student Progress page (table + progress bars)
 
 
@@ -63,14 +65,14 @@ Day 4
 3- View available courses
 4- Build Student Dashboard UI
 5- Track personal progress
------------not finished------------------
-
- Design Browse Courses page
- Create Course Details page with tabs:
+6- Create Course Details page with tabs:
 o Overview
 o Materials
-o Progress
- Materials viewer page UI
+o Progress  ***STILL***
+7- Materials viewer page UI ***For the instructor***
+
+-----------not finished------------------
+ Design Browse Courses page
 
 Day 5
 ------------finished---------------------

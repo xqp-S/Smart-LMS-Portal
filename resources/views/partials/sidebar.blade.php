@@ -1,7 +1,7 @@
 @php $role = auth()->user()->role ?? 'student'; @endphp
 
 <div class="sidebar sidebar-light border-end" id="sidebar">
-    
+
     {{-- 1. HEADER --}}
     <div class="sidebar-header border-bottom">
         <div class="sidebar-brand d-flex align-items-center gap-2">
@@ -24,14 +24,15 @@
         {{-- ========================================== --}}
         {{-- STUDENT MENU --}}
         {{-- ========================================== --}}
-        @if($role === 'student')
+        @if ($role === 'student')
             <li class="nav-title">
                 <i class="fas fa-graduation-cap me-2"></i>Student
             </li>
 
             {{-- My Courses --}}
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('courses.index*') ? 'active' : '' }}" href="{{ route('courses.index') }}">
+                <a class="nav-link {{ request()->routeIs('courses.index*') ? 'active' : '' }}"
+                    href="{{ route('courses.index') }}">
                     <i class="nav-icon fas fa-book"></i>
                     <span>My Courses</span>
                 </a>
@@ -39,7 +40,8 @@
 
             {{-- Assignments --}}
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('student.assignments*') ? 'active' : '' }}" href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('assignments.*') ? 'active' : '' }}"
+                    href="{{ route('assignments.index') }}">
                     <i class="nav-icon fas fa-pencil-alt"></i>
                     <span>Assignments</span>
                 </a>
@@ -47,7 +49,8 @@
 
             {{-- Exams --}}
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('student.exams*') ? 'active' : '' }}" href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('student.exams*') ? 'active' : '' }}"
+                    href="javascript:void(0);">
                     <i class="nav-icon fas fa-file-alt"></i>
                     <span>Exams</span>
                 </a>
@@ -55,7 +58,8 @@
 
             {{-- Grades --}}
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('student.grades*') ? 'active' : '' }}" href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('student.grades*') ? 'active' : '' }}"
+                    href="javascript:void(0);">
                     <i class="nav-icon fas fa-chart-pie"></i>
                     <span>My Grades</span>
                 </a>
@@ -63,7 +67,8 @@
 
             {{-- NEW: Calendar --}}
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('student.calendar*') ? 'active' : '' }}" href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('student.calendar*') ? 'active' : '' }}"
+                    href="javascript:void(0);">
                     <i class="nav-icon fas fa-calendar-alt"></i>
                     <span>Calendar</span>
                 </a>
@@ -71,7 +76,8 @@
 
             {{-- NEW: Attendance --}}
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('student.attendance*') ? 'active' : '' }}" href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('student.attendance*') ? 'active' : '' }}"
+                    href="javascript:void(0);">
                     <i class="nav-icon fas fa-user-check"></i>
                     <span>Attendance</span>
                 </a>
@@ -81,44 +87,50 @@
         {{-- ========================================== --}}
         {{-- INSTRUCTOR MENU --}}
         {{-- ========================================== --}}
-        @if($role === 'instructor')
+        @if ($role === 'instructor')
             <li class="nav-title">
                 <i class="fas fa-chalkboard-user me-2"></i>Instructor
             </li>
 
             {{-- Course Management Dropdown --}}
-            <li class="nav-item nav-group {{ request()->routeIs('courses*', 'instructor.materials*', 'instructor.quizzes*', 'instructor.questions*') ? 'show' : '' }}">
+            <li
+                class="nav-item nav-group {{ request()->routeIs('courses*', 'instructor.materials*', 'instructor.quizzes*', 'instructor.questions*') ? 'show' : '' }}">
                 <a class="nav-link nav-group-toggle" href="javascript:void(0);">
                     <i class="nav-icon fas fa-book-open"></i>
                     <span>Course Manager</span>
                 </a>
                 <ul class="nav-group-items">
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('courses.index*') ? 'active' : '' }}" href="{{ route('courses.index') }}">
+                        <a class="nav-link {{ request()->routeIs('courses.index*') ? 'active' : '' }}"
+                            href="{{ route('courses.index') }}">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
                             <span>My Courses</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('instructor.materials.index') ? 'active' : '' }}" href="javascript:void(0);">
+                        <a class="nav-link {{ request()->routeIs('materials.*') ? 'active' : '' }}"
+                            href="{{ route('materials.index') }}">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
                             <span>Materials / Files</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('instructor.quizzes.index') ? 'active' : '' }}" href="javascript:void(0);">
+                        <a class="nav-link {{ request()->routeIs('instructor.quizzes.index') ? 'active' : '' }}"
+                            href="javascript:void(0);">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
                             <span>Quizzes</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('instructor.questions.index') ? 'active' : '' }}" href="javascript:void(0);">
+                        <a class="nav-link {{ request()->routeIs('instructor.questions.index') ? 'active' : '' }}"
+                            href="javascript:void(0);">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
                             <span>Question Bank</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('instructor.courses.create') ? 'active' : '' }}" href="javascript:void(0);">
+                        <a class="nav-link {{ request()->routeIs('instructor.courses.create') ? 'active' : '' }}"
+                            href="javascript:void(0);">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
                             <span>Create Course</span>
                         </a>
@@ -128,14 +140,16 @@
 
             {{-- Student Management --}}
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('teacher.students*') ? 'active' : '' }}" href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('teacher.students*') ? 'active' : '' }}"
+                    href="javascript:void(0);">
                     <i class="nav-icon fas fa-users"></i>
                     <span>Students</span>
                 </a>
             </li>
 
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('teacher.attendance*') ? 'active' : '' }}" href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('teacher.attendance*') ? 'active' : '' }}"
+                    href="javascript:void(0);">
                     <i class="nav-icon fas fa-calendar-check"></i>
                     <span>Attendance</span>
                 </a>
@@ -143,14 +157,16 @@
 
             {{-- Assessment --}}
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('teacher.assignments*') ? 'active' : '' }}" href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('assignments.*') ? 'active' : '' }}"
+                    href="{{ route('assignments.index') }}">
                     <i class="nav-icon fas fa-pencil-alt"></i>
                     <span>Assignments</span>
                 </a>
             </li>
 
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('teacher.submissions*') ? 'active' : '' }}" href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('teacher.submissions*') ? 'active' : '' }}"
+                    href="javascript:void(0);">
                     <i class="nav-icon fas fa-inbox"></i>
                     <span>Submissions</span>
                     <span class="badge bg-danger ms-auto">5</span>
@@ -158,14 +174,16 @@
             </li>
 
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('teacher.gradebook*') ? 'active' : '' }}" href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('teacher.gradebook*') ? 'active' : '' }}"
+                    href="javascript:void(0);">
                     <i class="nav-icon fas fa-table"></i>
                     <span>Gradebook</span>
                 </a>
             </li>
-            
+
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('teacher.announcements*') ? 'active' : '' }}" href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('teacher.announcements*') ? 'active' : '' }}"
+                    href="javascript:void(0);">
                     <i class="nav-icon fas fa-bullhorn"></i>
                     <span>Announcements</span>
                 </a>
@@ -175,7 +193,7 @@
         {{-- ========================================== --}}
         {{-- ADMIN MENU --}}
         {{-- ========================================== --}}
-        @if($role === 'admin')
+        @if ($role === 'admin')
             <li class="nav-title">
                 <i class="fas fa-shield-alt me-2"></i>Admin
             </li>
@@ -188,13 +206,15 @@
                 </a>
                 <ul class="nav-group-items">
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('admin.users.index') ? 'active' : '' }}" href="javascript:void(0);">
+                        <a class="nav-link {{ request()->routeIs('admin.users.index') ? 'active' : '' }}"
+                            href="javascript:void(0);">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
                             <span>All Users</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('admin.users.create') ? 'active' : '' }}" href="javascript:void(0);">
+                        <a class="nav-link {{ request()->routeIs('admin.users.create') ? 'active' : '' }}"
+                            href="javascript:void(0);">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
                             <span>Add User</span>
                         </a>
@@ -210,13 +230,15 @@
                 </a>
                 <ul class="nav-group-items">
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('admin.courses.index') ? 'active' : '' }}" href="javascript:void(0);">
+                        <a class="nav-link {{ request()->routeIs('courses.index') ? 'active' : '' }}"
+                            href="{{ route('courses.index') }}">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
                             <span>All Courses</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('admin.courses.create') ? 'active' : '' }}" href="javascript:void(0);">
+                        <a class="nav-link {{ request()->routeIs('courses.create') ? 'active' : '' }}"
+                            href="{{ route('courses.create') }}">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
                             <span>Add Course</span>
                         </a>
@@ -225,20 +247,23 @@
             </li>
 
             {{-- NEW: Organization (Semesters/Depts) --}}
-            <li class="nav-item nav-group {{ request()->routeIs('admin.terms*', 'admin.departments*') ? 'show' : '' }}">
+            <li
+                class="nav-item nav-group {{ request()->routeIs('admin.terms*', 'admin.departments*') ? 'show' : '' }}">
                 <a class="nav-link nav-group-toggle" href="javascript:void(0);">
                     <i class="nav-icon fas fa-building-columns"></i>
                     <span>Organization</span>
                 </a>
                 <ul class="nav-group-items">
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('admin.terms.index') ? 'active' : '' }}" href="javascript:void(0);">
+                        <a class="nav-link {{ request()->routeIs('admin.terms.index') ? 'active' : '' }}"
+                            href="javascript:void(0);">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
                             <span>Semesters</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('admin.departments.index') ? 'active' : '' }}" href="javascript:void(0);">
+                        <a class="nav-link {{ request()->routeIs('admin.departments.index') ? 'active' : '' }}"
+                            href="javascript:void(0);">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
                             <span>Departments</span>
                         </a>
@@ -248,13 +273,15 @@
 
             {{-- NEW: Logs & Notices --}}
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('admin.logs*') ? 'active' : '' }}" href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('admin.logs*') ? 'active' : '' }}"
+                    href="javascript:void(0);">
                     <i class="nav-icon fas fa-history"></i>
                     <span>Audit Logs</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('admin.announcements*') ? 'active' : '' }}" href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('admin.announcements*') ? 'active' : '' }}"
+                    href="javascript:void(0);">
                     <i class="nav-icon fas fa-bullhorn"></i>
                     <span>Global Notices</span>
                 </a>
@@ -262,13 +289,15 @@
 
             {{-- Reports & Settings --}}
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('admin.reports*') ? 'active' : '' }}" href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('admin.reports*') ? 'active' : '' }}"
+                    href="javascript:void(0);">
                     <i class="nav-icon fas fa-chart-bar"></i>
                     <span>Reports</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('admin.settings*') ? 'active' : '' }}" href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('admin.settings*') ? 'active' : '' }}"
+                    href="javascript:void(0);">
                     <i class="nav-icon fas fa-cog"></i>
                     <span>Settings</span>
                 </a>
@@ -278,7 +307,7 @@
         {{-- ========================================== --}}
         {{-- FOOTER / ACCOUNT --}}
         {{-- ========================================== --}}
-        
+
         <li class="nav-title mt-4">Account</li>
 
         <li class="nav-item">
@@ -290,7 +319,7 @@
 
         <li class="nav-item">
             <a class="nav-link" href="{{ route('logout') }}"
-               onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                 <i class="nav-icon fas fa-sign-out-alt"></i>
                 <span>Log out</span>
             </a>
@@ -308,7 +337,8 @@
                 <div class="text-muted text-capitalize">{{ $role }}</div>
             </div>
         </div>
-        <button class="sidebar-toggler btn btn-link p-0" type="button" data-coreui-toggle="collapse" data-coreui-target="#sidebar" aria-label="Toggle sidebar">
+        <button class="sidebar-toggler btn btn-link p-0" type="button" data-coreui-toggle="collapse"
+            data-coreui-target="#sidebar" aria-label="Toggle sidebar">
             <i class="fas fa-chevron-left"></i>
         </button>
     </div>

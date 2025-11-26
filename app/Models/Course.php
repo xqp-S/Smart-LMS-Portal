@@ -15,6 +15,8 @@ class Course extends Model
         'title',
         'course_code',
         'description',
+        'classroom',
+        'course_type',
         'instructor_id',
     ];
 

@@ -16,9 +16,11 @@ return new class extends Migration
             $table->string('title');
             $table->string('course_code')->unique();
             $table->text('description')->nullable();
-
+            $table->string('classroom');
+            $table->enum('course_type', ['theory', 'lab']);
             // The Instructor
-            $table->foreignId('instructor_id')->constrained('users', 'Academic_ID')->onDelete('cascade');
+            $table->foreignId('instructor_id')
+            ->constrained('users', 'Academic_ID')->onDelete('cascade');
 
             $table->timestamps();
         });

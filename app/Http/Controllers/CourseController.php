@@ -27,11 +27,12 @@ class CourseController extends Controller
             $courses = $user->enrolledCourses()->with('instructor')->get();
         }
 
-        return view("{$user->role}.courses.index", compact('courses'));
+        return view("courses.index", compact('courses'));
     }
 
     public function create()
     {
+        /** @var \App\Models\User $user */
         $user = Auth::user();
 
         if (! $user->isAdmin() && ! $user->isInstructor()) {
@@ -55,6 +56,8 @@ class CourseController extends Controller
         $rules = [
             'title'       => 'required|string|max:255',
             'course_code' => 'required|string|unique:courses,course_code',
+            'classroom'   => 'required|string|max:50',
+            'course_type' => 'required|in:theory,lab',
         ];
 
         if ($user->isAdmin()) {
@@ -83,6 +86,7 @@ class CourseController extends Controller
 
     public function edit(Course $course)
     {
+        /** @var \App\Models\User $user */
         $user = Auth::user();
 
         if (! $user->isAdmin() && ! ($user->isInstructor() && $course->instructor_id === $user->Academic_ID)) {
@@ -96,6 +100,7 @@ class CourseController extends Controller
 
     public function update(Request $request, Course $course)
     {
+        /** @var \App\Models\User $user */
         $user = Auth::user();
 
         if (! $user->isAdmin() && ! ($user->isInstructor() && $course->instructor_id === $user->Academic_ID)) {
@@ -126,6 +131,7 @@ class CourseController extends Controller
 
     public function destroy(Course $course)
     {
+        /** @var \App\Models\User $user */
         $user = Auth::user();
 
         if (! $user->isAdmin() && ! ($user->isInstructor() && $course->instructor_id === $user->Academic_ID)) {

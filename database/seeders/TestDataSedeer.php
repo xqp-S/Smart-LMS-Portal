@@ -44,12 +44,16 @@ class TestDataSedeer extends Seeder
         $course1 = Course::create([
             'title' => 'Advanced Laravel',
             'course_code' => 'CS501',
+            'classroom' => 'BG-145',
+            'course_type' => 'theory',
             'instructor_id' => $instructor->Academic_ID, // Link by Academic_ID
         ]);
 
         $course2 = Course::create([
             'title' => 'Web Security',
             'course_code' => 'CS502',
+            'classroom' => 'BG-15',
+            'course_type' => 'lab',
             'instructor_id' => $instructor->Academic_ID,
         ]);
 
