@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\CourseResource;
+use App\Http\Resources\ProgressResource;
+use App\Http\Resources\StudentPerformanceResource;
 use App\Models\Course;
 use App\Models\Progress;
 use Illuminate\Http\Request;
@@ -14,10 +16,7 @@ class ApiController extends Controller
     // 1. GET /courses
     public function index()
     {
-        // Fetch all courses with their instructor info
         $courses = Course::with('instructor')->get();
-        
-        // Return as a collection of resources
         return CourseResource::collection($courses);
     }
 
@@ -46,7 +45,7 @@ class ApiController extends Controller
 
         $progress = Progress::updateOrCreate(
             [
-                'student_id' => $user->Academic_ID, // Using your custom key
+                'student_id' => $user->Academic_ID, 
                 'course_id'  => $request->course_id,
             ],
             [
@@ -55,13 +54,8 @@ class ApiController extends Controller
             ]
         );
 
-        return response()->json([
-            'message' => 'Progress updated successfully',
-            'data' => [
-                'course_id' => $progress->course_id,
-                'percentage' => $progress->percentage,
-            ]
-        ]);
+        // USE THE RESOURCE HERE
+        return new ProgressResource($progress);
     }
 
     // 4. GET /student/performance
@@ -70,23 +64,17 @@ class ApiController extends Controller
         /** @var \App\Models\User $user */
         $user = Auth::user();
 
-        // Calculate stats
-        $enrolledCount = $user->enrolledCourses()->count();
-        
-        // Calculate average progress across all enrolled courses
-        // We join the progress table to get the percentage
-        $averageProgress = Progress::where('student_id', $user->Academic_ID)->avg('percentage');
+        $stats = [
+            'student' => $user,
+            'enrolled_count' => $user->enrolledCourses()->count(),
+            'submissions_count' => $user->submissions()->count(),
+            'average_progress' => round(
+                Progress::where('student_id', $user->Academic_ID)->avg('percentage') ?? 0, 
+                2
+            ),
+        ];
 
-        // Count total submissions made by the student
-        $submissionsCount = $user->submissions()->count();
-
-        return response()->json([
-            'student' => $user->name,
-            'performance' => [
-                'courses_enrolled' => $enrolledCount,
-                'average_progress' => round($averageProgress ?? 0, 2) . '%',
-                'assignments_submitted' => $submissionsCount,
-            ]
-        ]);
+        // USE THE RESOURCE HERE
+        return new StudentPerformanceResource($stats);
     }
 }

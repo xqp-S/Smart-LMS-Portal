@@ -51,9 +51,7 @@ Day 3
  Implement student progress tracking logic 
  Design Create Course page
  Build Instructor Dashboard UI
-
  Design Upload Materials page (file upload UI)
-
 -----------not finished------------------
  Design Student Progress page (table + progress bars)
 
@@ -82,9 +80,9 @@ o GET /courses
 o GET /course/{id}
 o POST /progress/update
 o GET /student/performance
+ Use Laravel API Resources for JSON responses
 -----------not finished------------------
 
- Use Laravel API Resources for JSON responses
  Add loading indicators for API requests
  Create API documentation page UI (optional)
  Improve UI for progress update actions
