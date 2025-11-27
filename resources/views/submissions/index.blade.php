@@ -54,13 +54,23 @@
         @else
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
-                    <a href="{{ route('submissions.index') }}" class="text-decoration-none text-muted small mb-1 d-block">
-                        <i class="fas fa-arrow-left me-1"></i> Back to Courses
-                    </a>
-                    <h4 class="mb-0">
-                        <span class="text-primary">{{ $selectedCourse->title }}</span> 
-                        <span class="text-muted fw-light">Submissions</span>
-                    </h4>
+                    @if(isset($selectedAssignmentId))
+                        <a href="{{ route('submissions.index', ['course_id' => $selectedCourse->id]) }}" class="text-decoration-none text-muted small mb-1 d-block">
+                            <i class="fas fa-arrow-left me-1"></i> Back to All Course Submissions
+                        </a>
+                        <h4 class="mb-0">
+                            <span class="text-primary">{{ $selectedCourse->assignments->first()->title }}</span> 
+                            <span class="text-muted fw-light">Submissions</span>
+                        </h4>
+                    @else
+                        <a href="{{ route('submissions.index') }}" class="text-decoration-none text-muted small mb-1 d-block">
+                            <i class="fas fa-arrow-left me-1"></i> Back to Courses
+                        </a>
+                        <h4 class="mb-0">
+                            <span class="text-primary">{{ $selectedCourse->title }}</span> 
+                            <span class="text-muted fw-light">Submissions</span>
+                        </h4>
+                    @endif
                 </div>
             </div>
 
@@ -125,7 +135,7 @@
                                                     {{-- Grade Modal --}}
                                                     <div class="modal fade" id="gradeModal{{ $submission->id }}" tabindex="-1">
                                                         <div class="modal-dialog">
-                                                            <form action="{{ route('submissions.update', $submission->id) }}" method="POST">
+                                                            <form action="{{ route('submissions.update', $submission->id) }}" method="POST" enctype="multipart/form-data">
                                                                 @csrf
                                                                 @method('PUT')
                                                                 <div class="modal-content">
@@ -141,8 +151,19 @@
                                                                                 value="{{ $submission->grade }}">
                                                                         </div>
                                                                         <div class="mb-3">
-                                                                            <label class="form-label">Feedback</label>
                                                                             <textarea name="feedback" class="form-control" rows="3">{{ $submission->feedback }}</textarea>
+                                                                        </div>
+                                                                        <div class="mb-3">
+                                                                            <label class="form-label">Feedback File (Optional)</label>
+                                                                            <input type="file" name="feedback_file" class="form-control">
+                                                                            @if($submission->feedback_file_path)
+                                                                                <div class="mt-2 small">
+                                                                                    Current File: 
+                                                                                    <a href="{{ route('submissions.feedback.download', $submission->id) }}" target="_blank">
+                                                                                        {{ $submission->feedback_original_filename }}
+                                                                                    </a>
+                                                                                </div>
+                                                                            @endif
                                                                         </div>
                                                                     </div>
                                                                     <div class="modal-footer">

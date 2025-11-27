@@ -4,54 +4,140 @@
 @section('page-title', 'All Assignments')
 
 @section('content')
-    <div class="card">
-        <div class="card-header bg-white d-flex justify-content-between align-items-center">
-            <span class="fw-bold"><i class="fas fa-tasks me-2"></i> Assignments List</span>
+    <div class="row">
+        <div class="col-12">
+            
+            {{-- STATE 1: COURSE SELECTION LIST --}}
+            @if(!isset($selectedCourse))
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="mb-0">Select a Course</h4>
+                    @if (Auth::user()->isInstructor())
+                        <a href="{{ route('assignments.create') }}" class="btn btn-primary">
+                            <i class="fas fa-plus me-1"></i> New Assignment
+                        </a>
+                    @endif
+                </div>
 
-            {{-- Create Button (Only for Instructor) --}}
-            @if (Auth::user()->isInstructor())
-                <a href="{{ route('assignments.create') }}" class="btn btn-sm btn-primary">
-                    <i class="fas fa-plus"></i> New Assignment
-                </a>
+                <div class="row">
+                    @forelse($courses as $course)
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 shadow-sm hover-shadow transition-all">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h5 class="card-title text-primary mb-0">{{ $course->title }}</h5>
+                                        <span class="badge bg-light text-dark border">{{ $course->course_code }}</span>
+                                    </div>
+                                    <p class="card-text text-muted small mb-3">
+                                        {{ Str::limit($course->description, 80) }}
+                                    </p>
+                                    <div class="d-flex justify-content-between align-items-center mt-auto">
+                                        <span class="text-muted small">
+                                            <i class="fas fa-tasks me-1"></i> {{ $course->assignments_count ?? $course->assignments->count() }} Assignments
+                                        </span>
+                                        <a href="{{ route('assignments.index', ['course_id' => $course->id]) }}" class="btn btn-outline-primary btn-sm stretched-link">
+                                            View Assignments <i class="fas fa-arrow-right ms-1"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="col-12">
+                            <div class="alert alert-info text-center">
+                                <i class="fas fa-info-circle me-2"></i> No courses found.
+                            </div>
+                        </div>
+                    @endforelse
+                </div>
+
+            {{-- STATE 2: ASSIGNMENTS LIST FOR SELECTED COURSE --}}
+            @else
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <a href="{{ route('assignments.index') }}" class="text-decoration-none text-muted small mb-1 d-block">
+                            <i class="fas fa-arrow-left me-1"></i> Back to Courses
+                        </a>
+                        <h4 class="mb-0">
+                            <span class="text-primary">{{ $selectedCourse->title }}</span> 
+                            <span class="text-muted fw-light">Assignments</span>
+                        </h4>
+                    </div>
+                    @if (Auth::user()->isInstructor())
+                        <a href="{{ route('assignments.create', ['course_id' => $selectedCourse->id]) }}" class="btn btn-primary">
+                            <i class="fas fa-plus me-1"></i> New Assignment
+                        </a>
+                    @endif
+                </div>
+
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0 align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th style="width: 40%;">Title</th>
+                                        <th style="width: 25%;">Due Date</th>
+                                        <th style="width: 15%;">Max Score</th>
+                                        <th style="width: 20%;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse($assignments as $assignment)
+                                        <tr>
+                                            <td>
+                                                <span class="fw-bold">{{ $assignment->title }}</span>
+                                                @if($assignment->description)
+                                                    <div class="text-muted small text-truncate" style="max-width: 300px;">
+                                                        {{ $assignment->description }}
+                                                    </div>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <i class="far fa-calendar-alt text-muted me-2"></i>
+                                                    {{ \Carbon\Carbon::parse($assignment->due_date)->format('M d, Y - h:i A') }}
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-light text-dark border">{{ $assignment->max_score }} pts</span>
+                                            </td>
+                                            <td>
+                                                <a href="{{ route('assignments.show', $assignment->id) }}"
+                                                    class="btn btn-sm btn-outline-primary">
+                                                    View Details
+                                                </a>
+                                                @if(Auth::user()->isInstructor())
+                                                    <a href="{{ route('submissions.index', ['course_id' => $selectedCourse->id, 'assignment_id' => $assignment->id]) }}"
+                                                        class="btn btn-sm btn-outline-success ms-1">
+                                                        View Submissions
+                                                    </a>
+                                                @endif
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="4" class="text-center py-5 text-muted">
+                                                <div class="mb-2"><i class="fas fa-clipboard-list fa-2x text-gray-300"></i></div>
+                                                No assignments found for this course.
+                                            </td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
             @endif
         </div>
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th>Course</th>
-                            <th>Title</th>
-                            <th>Due Date</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($assignments as $assignment)
-                            <tr>
-                                <td><span class="badge bg-secondary">{{ $assignment->course->course_code }}</span></td>
-                                <td class="fw-bold">{{ $assignment->title }}</td>
-                                <td>{{ \Carbon\Carbon::parse($assignment->due_date)->format('M d, Y') }}</td>
-                                <td>
-                                    {{-- Logic to check submission status could go here --}}
-                                    <span class="badge bg-info">Open</span>
-                                </td>
-                                <td>
-                                    <a href="{{ route('assignments.show', $assignment->id) }}"
-                                        class="btn btn-sm btn-outline-dark">
-                                        View
-                                    </a>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="5" class="text-center py-4 text-muted">No assignments found.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
     </div>
+
+    <style>
+        .hover-shadow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+        }
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+    </style>
 @endsection

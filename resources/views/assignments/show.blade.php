@@ -26,6 +26,7 @@
             </div>
 
             {{-- INSTRUCTOR VIEW: Link to Submissions --}}
+            {{-- INSTRUCTOR VIEW: Link to Submissions --}}
             @if (Auth::user()->isInstructor())
                 <div class="card shadow-sm mt-4">
                     <div class="card-body d-flex justify-content-between align-items-center">
@@ -35,7 +36,7 @@
                                 {{ $submissions->count() }} submissions received.
                             </p>
                         </div>
-                        <a href="{{ route('submissions.index', ['assignment_id' => $assignment->id]) }}" 
+                        <a href="{{ route('submissions.index', ['course_id' => $assignment->course_id, 'assignment_id' => $assignment->id]) }}" 
                            class="btn btn-primary">
                             <i class="fas fa-list me-1"></i> View All Submissions
                         </a>
@@ -74,10 +75,22 @@
                                     <h5>Grade</h5>
                                     <span class="display-6 text-primary fw-bold">{{ $userSubmission->grade }}</span>
                                     <span class="text-muted">/ {{ $assignment->max_score }}</span>
-                                    @if ($userSubmission->feedback)
+                                    @if ($userSubmission->feedback || $userSubmission->feedback_file_path)
                                         <div class="alert alert-light mt-3 text-start small border">
-                                            <strong>Feedback:</strong><br>
-                                            {{ $userSubmission->feedback }}
+                                            @if($userSubmission->feedback)
+                                                <strong>Feedback:</strong><br>
+                                                {{ $userSubmission->feedback }}
+                                                <br>
+                                            @endif
+                                            
+                                            @if($userSubmission->feedback_file_path)
+                                                <div class="mt-2">
+                                                    <strong>Feedback File:</strong>
+                                                    <a href="{{ route('submissions.feedback.download', $userSubmission->id) }}" class="text-decoration-none">
+                                                        <i class="fas fa-file-download me-1"></i> Download Feedback
+                                                    </a>
+                                                </div>
+                                            @endif
                                         </div>
                                     @endif
                                 </div>

@@ -12,36 +12,43 @@ class AssignmentController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         /** @var \App\Models\User $user */
         $user = Auth::user();
 
-        $assignments = collect(); // Start with an empty collection
+        // STATE 1: SHOW ASSIGNMENTS FOR A SPECIFIC COURSE
+        if ($request->has('course_id')) {
+            $course = Course::findOrFail($request->course_id);
 
-        // 1. LOGIC FOR STUDENTS
-        if ($user->isStudent()) {
-            // Get assignments only for courses the student is ENROLLED in
-            $assignments = Assignment::whereIn('course_id', $user->enrolledCourses->pluck('id'))
-                ->with('course')
-                ->orderBy('due_date', 'asc') // Sort by upcoming dates
-                ->get();
-        }
-        // 2. LOGIC FOR INSTRUCTORS
-        elseif ($user->isInstructor()) {
-            // Get assignments only for courses the instructor TEACHES
-            $assignments = Assignment::whereIn('course_id', $user->teachingCourses->pluck('id'))
-                ->with('course')
-                ->orderBy('due_date', 'asc')
-                ->get();
-        }
-        // 3. LOGIC FOR ADMIN
-        elseif ($user->isAdmin()) {
-            // Admin sees everything
-            $assignments = Assignment::with('course')->get();
+            // Authorization: Ensure user is linked to this course
+            if ($user->isInstructor() && $course->instructor_id !== $user->Academic_ID) {
+                abort(403, 'Unauthorized');
+            }
+            if ($user->isStudent() && !$user->enrolledCourses->contains($course->id)) {
+                abort(403, 'Unauthorized');
+            }
+
+            $assignments = $course->assignments()->orderBy('due_date', 'asc')->get();
+
+            return view('assignments.index', [
+                'selectedCourse' => $course,
+                'assignments' => $assignments
+            ]);
         }
 
-        return view('assignments.index', compact('assignments'));
+        // STATE 2: LIST COURSES (Selection Menu)
+        $courses = collect();
+
+        if ($user->isInstructor()) {
+            $courses = $user->teachingCourses()->withCount('assignments')->get();
+        } elseif ($user->isStudent()) {
+            $courses = $user->enrolledCourses()->withCount('assignments')->get();
+        } elseif ($user->isAdmin()) {
+            $courses = Course::withCount('assignments')->get();
+        }
+
+        return view('assignments.index', compact('courses'));
     }
 
     /**

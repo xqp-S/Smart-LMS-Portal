@@ -25,7 +25,32 @@
                                 <p class="card-text text-muted small mb-3">
                                     {{ Str::limit($course->description, 80) }}
                                 </p>
-                                <div class="d-flex justify-content-end align-items-center mt-auto">
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+                                    @php
+                                        // Calculate total grade for the course card
+                                        $courseTotal = 0;
+                                        $courseMax = 0;
+                                        foreach($course->assignments as $assign) {
+                                            $courseMax += $assign->max_score;
+                                            // We need to check if the student has a submission for this assignment
+                                            // Since we eager loaded assignments, we need to check the submissions relation
+                                            // However, in the controller we might not have eager loaded submissions for ALL courses in the list view
+                                            // Let's assume we need to load it or it's already loaded.
+                                            // Actually, in GradeController@index, we do: $user->enrolledCourses
+                                            // We should update the controller to eager load submissions for the list view to be efficient.
+                                            // But for now, let's try to access it. If not loaded, it will lazy load (N+1 issue but works).
+                                            $sub = $assign->submissions->where('student_id', Auth::user()->Academic_ID)->first();
+                                            if ($sub && $sub->grade) {
+                                                $courseTotal += $sub->grade;
+                                            }
+                                        }
+                                    @endphp
+                                    <span class="text-muted small fw-bold">
+                                        Grade: {{ $courseTotal }} / {{ $courseMax }}
+                                        @if($courseMax > 0)
+                                            ({{ round(($courseTotal / $courseMax) * 100) }}%)
+                                        @endif
+                                    </span>
                                     <a href="{{ route('student.grades.index', ['course_id' => $course->id]) }}" class="btn btn-outline-primary btn-sm stretched-link">
                                         View Grades <i class="fas fa-arrow-right ms-1"></i>
                                     </a>
@@ -84,9 +109,18 @@
                                     <tr>
                                         <td>
                                             <span class="fw-bold">{{ $assignment->title }}</span>
-                                            @if($submission && $submission->feedback)
+                                            @if($submission && ($submission->feedback || $submission->feedback_file_path))
                                                 <div class="text-muted small mt-1">
-                                                    <i class="fas fa-comment-alt me-1"></i> {{ $submission->feedback }}
+                                                    @if($submission->feedback)
+                                                        <div><i class="fas fa-comment-alt me-1"></i> {{ $submission->feedback }}</div>
+                                                    @endif
+                                                    @if($submission->feedback_file_path)
+                                                        <div class="mt-1">
+                                                            <a href="{{ route('submissions.feedback.download', $submission->id) }}" class="text-decoration-none">
+                                                                <i class="fas fa-file-download me-1"></i> Feedback File
+                                                            </a>
+                                                        </div>
+                                                    @endif
                                                 </div>
                                             @endif
                                         </td>
@@ -118,7 +152,7 @@
                                 @empty
                                     <tr>
                                         <td colspan="4" class="text-center py-5 text-muted">
-                                            No assignments found for this course.
+                                            No grades found for this course.
                                         </td>
                                     </tr>
                                 @endforelse

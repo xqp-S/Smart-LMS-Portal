@@ -91,6 +91,11 @@ class MaterialController extends Controller
         // Check authorization if needed (e.g., user is enrolled or instructor)
         
         $filePath = $material->file_path;
+        
+        if (!Storage::disk('public')->exists($filePath)) {
+            return back()->with('error', 'File not found on server.');
+        }
+
         $fileName = $material->original_filename ?? $material->title . '.' . $material->file_type;
 
         return Storage::disk('public')->download($filePath, $fileName);

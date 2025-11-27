@@ -18,6 +18,7 @@ class SubmissionController extends Controller
         $user = Auth::user();
 
         // STATE 1: SHOW SUBMISSIONS FOR A SPECIFIC COURSE
+        // STATE 1: SHOW SUBMISSIONS FOR A SPECIFIC COURSE
         if ($request->has('course_id')) {
             $course = Course::findOrFail($request->course_id);
 
@@ -30,7 +31,11 @@ class SubmissionController extends Controller
             }
 
             // Load assignments and submissions
-            $course->load(['assignments.submissions' => function($q) use ($user) {
+            $course->load(['assignments' => function($q) use ($request) {
+                if ($request->has('assignment_id')) {
+                    $q->where('id', $request->assignment_id);
+                }
+            }, 'assignments.submissions' => function($q) use ($user) {
                 if ($user->isStudent()) {
                     $q->where('student_id', $user->Academic_ID);
                 }
@@ -38,7 +43,8 @@ class SubmissionController extends Controller
             }]);
 
             return view('submissions.index', [
-                'selectedCourse' => $course
+                'selectedCourse' => $course,
+                'selectedAssignmentId' => $request->assignment_id // Pass this to view
             ]);
         }
 
@@ -106,6 +112,11 @@ class SubmissionController extends Controller
         }
 
         $filePath = $submission->file_path;
+
+        if (!\Illuminate\Support\Facades\Storage::disk('public')->exists($filePath)) {
+            return back()->with('error', 'File not found on server.');
+        }
+
         // Fallback name if original_filename is missing (for old submissions)
         $fileName = $submission->original_filename ?? 'submission_' . $submission->id . '.' . pathinfo($filePath, PATHINFO_EXTENSION);
 
@@ -138,6 +149,7 @@ class SubmissionController extends Controller
         $validated = $request->validate([
             'grade' => 'required|numeric|min:0|max:'.$submission->assignment->max_score,
             'feedback' => 'nullable|string',
+            'feedback_file' => 'nullable|file|mimes:pdf,doc,docx,zip,txt|max:5000',
         ]);
 
         // Security check: Ensure instructor teaches this course
@@ -145,9 +157,44 @@ class SubmissionController extends Controller
             abort(403, 'Unauthorized to grade this submission.');
         }
 
+        // Handle Feedback File Upload
+        if ($request->hasFile('feedback_file')) {
+            // Delete old feedback file if exists
+            if ($submission->feedback_file_path) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($submission->feedback_file_path);
+            }
+
+            $file = $request->file('feedback_file');
+            $path = $file->store('feedback_files', 'public');
+            $validated['feedback_file_path'] = $path;
+            $validated['feedback_original_filename'] = $file->getClientOriginalName();
+        }
+
         $submission->update($validated);
 
-        return back()->with('success', 'Grade recorded successfully.');
+        return back()->with('success', 'Grade and feedback recorded successfully.');
+    }
+
+    public function downloadFeedback(Submission $submission)
+    {
+        // Authorization: Ensure user is the student who submitted OR the instructor of the course
+        $user = Auth::user();
+        if ($user->isStudent() && $submission->student_id !== $user->Academic_ID) {
+            abort(403, 'Unauthorized');
+        }
+        if ($user->isInstructor() && $submission->assignment->course->instructor_id !== $user->Academic_ID) {
+            abort(403, 'Unauthorized');
+        }
+
+        $filePath = $submission->feedback_file_path;
+
+        if (!$filePath || !\Illuminate\Support\Facades\Storage::disk('public')->exists($filePath)) {
+            return back()->with('error', 'Feedback file not found.');
+        }
+
+        $fileName = $submission->feedback_original_filename ?? 'feedback_' . $submission->id . '.' . pathinfo($filePath, PATHINFO_EXTENSION);
+
+        return \Illuminate\Support\Facades\Storage::disk('public')->download($filePath, $fileName);
     }
 
     /**

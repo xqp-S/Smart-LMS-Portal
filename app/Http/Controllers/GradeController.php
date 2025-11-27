@@ -40,7 +40,10 @@ class GradeController extends Controller
         }
 
         // STATE 2: LIST ENROLLED COURSES
-        $courses = $user->enrolledCourses;
+        // Eager load assignments and submissions to calculate totals efficiently in the view
+        $courses = $user->enrolledCourses()->with(['assignments.submissions' => function($q) use ($user) {
+            $q->where('student_id', $user->Academic_ID);
+        }])->get();
 
         return view('student.grades.index', compact('courses'));
     }

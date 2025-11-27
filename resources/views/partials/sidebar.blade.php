@@ -81,6 +81,33 @@
                     <span>Attendance</span>
                 </a>
             </li>
+
+            {{-- Announcements --}}
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('announcements*') ? 'active' : '' }}"
+                    href="{{ route('announcements.index') }}">
+                    <i class="nav-icon fas fa-bullhorn"></i>
+                    <span>Announcements</span>
+                    @php
+                        // Calculate total unread announcements for student
+                        $totalUnread = 0;
+                        if (auth()->user()->isStudent()) {
+                            $enrolledCourses = auth()->user()->enrolledCourses;
+                            foreach ($enrolledCourses as $course) {
+                                $total = $course->announcements()->count();
+                                $viewed = \Illuminate\Support\Facades\DB::table('announcement_views')
+                                            ->where('user_id', auth()->user()->Academic_ID)
+                                            ->whereIn('announcement_id', $course->announcements()->pluck('id'))
+                                            ->count();
+                                $totalUnread += ($total - $viewed);
+                            }
+                        }
+                    @endphp
+                    @if($totalUnread > 0)
+                        <span class="badge badge-sm bg-danger ms-auto">{{ $totalUnread }}</span>
+                    @endif
+                </a>
+            </li>
         @endif
 
         {{-- ========================================== --}}
@@ -158,16 +185,16 @@
             </li>
 
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('teacher.gradebook*') ? 'active' : '' }}"
-                    href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('instructor.gradebook*') ? 'active' : '' }}"
+                    href="{{ route('instructor.gradebook.index') }}">
                     <i class="nav-icon fas fa-table"></i>
                     <span>Gradebook</span>
                 </a>
             </li>
 
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('teacher.announcements*') ? 'active' : '' }}"
-                    href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('announcements*') ? 'active' : '' }}"
+                    href="{{ route('announcements.index') }}">
                     <i class="nav-icon fas fa-bullhorn"></i>
                     <span>Announcements</span>
                 </a>

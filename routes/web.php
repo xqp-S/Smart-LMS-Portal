@@ -56,6 +56,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('enrollments', EnrollmentController::class);
     Route::resource('submissions', SubmissionController::class);
     Route::get('/submissions/{submission}/download', [SubmissionController::class, 'download'])->name('submissions.download');
+    Route::get('/submissions/{submission}/feedback/download', [SubmissionController::class, 'downloadFeedback'])->name('submissions.feedback.download');
+    Route::resource('announcements', \App\Http\Controllers\AnnouncementController::class)->only(['index', 'store', 'destroy']);
 
     // --- CUSTOM ACTIONS ---
 
@@ -92,6 +94,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('materials', fn() => 'Materials Manager')->name('materials.index');
         Route::get('quizzes', fn() => 'Quiz Manager')->name('quizzes.index');
         Route::get('questions', fn() => 'Question Bank')->name('questions.index');
+        Route::get('gradebook', [\App\Http\Controllers\GradebookController::class, 'index'])->name('gradebook.index');
+        Route::get('announcements', [\App\Http\Controllers\AnnouncementController::class, 'index'])->name('announcements.index');
     });
 
     Route::prefix('teacher')->name('teacher.')->group(function () {
@@ -99,8 +103,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('attendance', fn() => 'Attendance')->name('attendance.index');
         Route::get('assignments', fn() => 'Assignment Manager')->name('assignments.index');
         Route::get('submissions', fn() => 'Submission Inbox')->name('submissions.index');
-        Route::get('gradebook', fn() => 'Gradebook')->name('gradebook.index');
-        Route::get('announcements', fn() => 'Announcements')->name('announcements.index');
     });
 
     Route::prefix('admin')->name('admin.')->group(function () {

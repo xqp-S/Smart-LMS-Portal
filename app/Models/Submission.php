@@ -16,6 +16,8 @@ class Submission extends Model
         'original_filename',
         'grade',
         'feedback',
+        'feedback_file_path',
+        'feedback_original_filename',
         'submission_date' // optional if you use created_at
     ];
 
