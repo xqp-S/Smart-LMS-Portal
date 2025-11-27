@@ -8,6 +8,10 @@ use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\SubmissionController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ChatbotController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\StatisticsController;
+// -------------------------------
 use App\Models\Assignment;
 use App\Models\User;
 use App\Models\Course;
@@ -25,7 +29,6 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// Your Test Page (Updated to fetch data for the view)
 Route::get('/test', function () {
     if (!Auth::check()) {
         return "Please log in first to test this page!";
@@ -45,15 +48,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // ---------------------------------------------------------------------
-    // 🛑 COMMENTED OUT ERROR: The wrapper below causes a crash.
-    // REASON: Wrapping everything in 'CourseController' forces Laravel to look 
-    // for methods like 'index', 'store' for Users, Assignments, etc. inside 
-    // CourseController.php (where they don't exist).
-    // ---------------------------------------------------------------------
-    // Route::controller(CourseController::class)->group(function () {
-
-    // Resources (These must be independent, not wrapped in one controller)
+    // Resources
     Route::resource('courses', CourseController::class);
     Route::resource('users', UserController::class);
     Route::resource('assignments', AssignmentController::class);
@@ -62,15 +57,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('submissions', SubmissionController::class);
     Route::get('/submissions/{submission}/download', [SubmissionController::class, 'download'])->name('submissions.download');
 
-    // }); // <--- End of commented out wrapper
-    // ---------------------------------------------------------------------
-
     // --- CUSTOM ACTIONS ---
 
     // 1. Enroll & Drop
     Route::post('/courses/{course}/enroll', [EnrollmentController::class, 'store'])->name('courses.enroll');
-
-    // NEW: Added this route for the "Drop" button in your view
     Route::delete('/courses/{course}/drop', [EnrollmentController::class, 'destroy'])->name('courses.drop');
 
     // 2. Materials Upload
@@ -81,11 +71,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/my-progress', [ProgressController::class, 'index'])->name('progress.index');
     Route::post('/courses/{course}/progress', [ProgressController::class, 'update'])->name('courses.progress.update');
 
+    // --- DAY 6: CHATBOT & NOTIFICATIONS ---
+    Route::post('/chatbot/send', [ChatbotController::class, 'sendMessage'])->name('chatbot.send');
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
 
     // ==========================================================================
-    // SIDEBAR PLACEHOLDERS (Required for Dashboard Layout)
-    // REASON: Your new sidebar.blade.php has links like 'student.exams' or 
-    // 'admin.reports'. If these routes don't exist here, the page crashes (500 Error).
+    // SIDEBAR ROUTES
     // ==========================================================================
 
     Route::prefix('student')->name('student.')->group(function () {
@@ -105,7 +97,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::prefix('teacher')->name('teacher.')->group(function () {
         Route::get('students', fn() => 'My Students')->name('students.index');
         Route::get('attendance', fn() => 'Attendance')->name('attendance.index');
-        // Note: If sidebar links to teacher.assignments, we map it here
         Route::get('assignments', fn() => 'Assignment Manager')->name('assignments.index');
         Route::get('submissions', fn() => 'Submission Inbox')->name('submissions.index');
         Route::get('gradebook', fn() => 'Gradebook')->name('gradebook.index');
@@ -115,34 +106,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('users', fn() => 'User List')->name('users.index');
         Route::get('users/create', fn() => 'Create User')->name('users.create');
-        // Note: Mapping admin.courses to the actual controller
         Route::get('courses', [CourseController::class, 'index'])->name('courses.index');
         Route::get('courses/create', [CourseController::class, 'create'])->name('courses.create');
-
         Route::get('terms', fn() => 'Semesters')->name('terms.index');
         Route::get('departments', fn() => 'Departments')->name('departments.index');
         Route::get('logs', fn() => 'Logs')->name('logs.index');
         Route::get('announcements', fn() => 'Global Notices')->name('announcements.index');
-        Route::get('reports', fn() => 'Reports')->name('reports.index');
+        
+        // --- DAY 7: REPORTS ROUTE ---
+        Route::get('reports', [StatisticsController::class, 'index'])->name('reports.index');
+        
         Route::get('settings', fn() => 'Settings')->name('settings.index');
     });
 });
 
 require __DIR__ . '/auth.php';
-
-// ---------------------------------------------------------------------
-// COMMENTED OUT OLD TEST ROUTES
-// REASON: These are now replaced by the 'prefix' groups above which are 
-// safer and cover all the links in your new Sidebar.
-// ---------------------------------------------------------------------
-// Route::get('/dashboard/admin', function () {
-//     return view('dashboard.admin');
-// })->name('dashboard.admin');
-
-// Route::get('/dashboard/instructor', function () {
-//     return view('dashboard.instructor');
-// })->name('dashboard.instructor');
-
-// Route::get('/dashboard/student', function () {
-//     return view('dashboard.student');
-// })->name('dashboard.student');

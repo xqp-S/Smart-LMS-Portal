@@ -7,6 +7,7 @@ use App\Models\Material;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Http; // <--- 1. Added Http Import
 
 class MaterialController extends Controller
 {
@@ -47,6 +48,8 @@ class MaterialController extends Controller
 
     public function store(Request $request, Course $course)
     {
+        $user = Auth::user(); // Needed for n8n payload
+
         $data = $request->validate([
             'title' => 'required|string|max:255',
             'file'  => 'required|file|mimes:pdf,doc,docx,ppt,pptx,mp4,zip|max:20480',
@@ -62,6 +65,23 @@ class MaterialController extends Controller
             'original_filename' => $file->getClientOriginalName(),
             'file_type' => $file->getClientOriginalExtension(),
         ]);
+
+        // --- n8n TRIGGER: NEW MATERIAL NOTIFICATION ---
+        // Replace with your ACTUAL n8n Webhook URL for "New Material"
+        $n8nWebhookUrl = 'https://your-n8n-instance.com/webhook/new-material';
+
+        try {
+            Http::post($n8nWebhookUrl, [
+                'instructor_name' => $user->name,
+                'course_title' => $course->title,
+                'material_title' => $data['title'],
+                'event' => 'material_uploaded'
+            ]);
+        } catch (\Exception $e) {
+            // Log error but don't fail the request
+            \Illuminate\Support\Facades\Log::error('n8n Webhook Failed: ' . $e->getMessage());
+        }
+        // ----------------------------------------------
 
         return back()->with('success', 'Material uploaded successfully.');
     }

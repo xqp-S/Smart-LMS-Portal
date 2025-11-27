@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Enrollment;
+use App\Models\Course; 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http; // Required for n8n
 class EnrollmentController extends Controller
 {
     /**
@@ -40,6 +42,23 @@ class EnrollmentController extends Controller
         $user->enrolledCourses()->attach($course->id);
         return back()->with('success', 'You have been enrolled in the course successfully.');   
 
+        $n8nWebhookUrl = 'https://your-n8n-instance.com/webhook/welcome-email';
+        
+        try {
+            Http::post($n8nWebhookUrl, [
+                'student_name' => $user->name,
+                'student_email' => $user->email,
+                'course_title' => $course->title,
+                'event' => 'enrollment'
+            ]);
+        } catch (\Exception $e) {
+            // Log error but don't fail the request
+            \Illuminate\Support\Facades\Log::error('n8n Webhook Failed: ' . $e->getMessage());
+        }
+        // ----------------------------------
+
+        return back()->with('success', 'You have been enrolled in the course successfully.');   
+    }
     }
 
     /**

@@ -89,14 +89,13 @@ o GET /student/performance
 
 Day 6
 ------------finished---------------------
-
-
------------not finished------------------
  Integrate AI chatbot (course info + Q&A)
  Create n8n workflows:
 o Welcome email on enrollment
 o Reminder when progress < 50%
 o Notify students when new material is uploaded
+-----------not finished------------------
+
  Design chatbot UI page
  Add floating chatbot button to student dashboard
  Design notifications page (system-generated alerts)
@@ -104,10 +103,10 @@ o Notify students when new material is uploaded
 
 Day 7
 ------------finished---------------------
+ Add charts using Chart.js or ApexCharts
 
 
 -----------not finished------------------
- Add charts using Chart.js or ApexCharts
  Build course statistics dashboard
  Generate performance visualizations
 UI / Web Design Tasks

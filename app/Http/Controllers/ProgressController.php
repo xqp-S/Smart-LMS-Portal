@@ -60,6 +60,24 @@ class ProgressController extends Controller
             ]
         );
 
+        $n8nWebhookUrl = 'https://your-n8n-instance.com/webhook/progress-check';
+
+        // Optional: Only trigger if progress is low (< 50%) to limit traffic, 
+        // or send every time and let n8n decide.
+        try {
+            Http::post($n8nWebhookUrl, [
+                'student_name' => $user->name,
+                'student_email' => $user->email,
+                'course_title' => $course->title,
+                'progress_percentage' => $progress->percentage,
+                'event' => 'progress_updated'
+            ]);
+        } catch (\Exception $e) {
+            // Log the error silently so it doesn't break the user's experience
+            \Illuminate\Support\Facades\Log::error('n8n Progress Webhook Failed: ' . $e->getMessage());
+        }
+        // --------------------------------------------------
+
         return response()->json([
             'status'    => 'ok',
             'progress'  => $progress->percentage,
