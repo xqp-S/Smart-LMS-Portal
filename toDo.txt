@@ -104,11 +104,9 @@ o Notify students when new material is uploaded
 Day 7
 ------------finished---------------------
  Add charts using Chart.js or ApexCharts
-
-
------------not finished------------------
  Build course statistics dashboard
  Generate performance visualizations
+-----------not finished------------------
 UI / Web Design Tasks
  Build Admin Reports Dashboard UI
  Build course statistics UI pages
