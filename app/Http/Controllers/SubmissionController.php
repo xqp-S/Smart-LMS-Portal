@@ -149,25 +149,11 @@ class SubmissionController extends Controller
         $validated = $request->validate([
             'grade' => 'required|numeric|min:0|max:'.$submission->assignment->max_score,
             'feedback' => 'nullable|string',
-            'feedback_file' => 'nullable|file|mimes:pdf,doc,docx,zip,txt|max:5000',
         ]);
 
         // Security check: Ensure instructor teaches this course
         if ($submission->assignment->course->instructor_id !== Auth::user()->Academic_ID) {
             abort(403, 'Unauthorized to grade this submission.');
-        }
-
-        // Handle Feedback File Upload
-        if ($request->hasFile('feedback_file')) {
-            // Delete old feedback file if exists
-            if ($submission->feedback_file_path) {
-                \Illuminate\Support\Facades\Storage::disk('public')->delete($submission->feedback_file_path);
-            }
-
-            $file = $request->file('feedback_file');
-            $path = $file->store('feedback_files', 'public');
-            $validated['feedback_file_path'] = $path;
-            $validated['feedback_original_filename'] = $file->getClientOriginalName();
         }
 
         $submission->update($validated);

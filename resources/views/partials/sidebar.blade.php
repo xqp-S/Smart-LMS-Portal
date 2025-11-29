@@ -47,14 +47,7 @@
                 </a>
             </li>
 
-            {{-- Exams --}}
-            <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('student.exams*') ? 'active' : '' }}"
-                    href="javascript:void(0);">
-                    <i class="nav-icon fas fa-file-alt"></i>
-                    <span>Exams</span>
-                </a>
-            </li>
+
 
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('student.grades.index') ? 'active' : '' }}"
@@ -67,7 +60,7 @@
             {{-- NEW: Calendar --}}
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('student.calendar*') ? 'active' : '' }}"
-                    href="javascript:void(0);">
+                    href="{{ route('student.calendar.index') }}">
                     <i class="nav-icon fas fa-calendar-alt"></i>
                     <span>Calendar</span>
                 </a>
@@ -76,7 +69,7 @@
             {{-- NEW: Attendance --}}
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('student.attendance*') ? 'active' : '' }}"
-                    href="javascript:void(0);">
+                    href="{{ route('student.attendance.index') }}">
                     <i class="nav-icon fas fa-user-check"></i>
                     <span>Attendance</span>
                 </a>
@@ -140,20 +133,14 @@
                             <span>Materials / Files</span>
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('instructor.quizzes.index') ? 'active' : '' }}"
-                            href="javascript:void(0);">
-                            <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
-                            <span>Quizzes</span>
-                        </a>
-                    </li>
+
                 </ul>
             </li>
 
             {{-- Student Management --}}
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('teacher.students*') ? 'active' : '' }}"
-                    href="javascript:void(0);">
+                    href="{{ route('teacher.students.index') }}">
                     <i class="nav-icon fas fa-users"></i>
                     <span>Students</span>
                 </a>
@@ -161,7 +148,7 @@
 
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('teacher.attendance*') ? 'active' : '' }}"
-                    href="javascript:void(0);">
+                    href="{{ route('teacher.attendance.index') }}">
                     <i class="nav-icon fas fa-calendar-check"></i>
                     <span>Attendance</span>
                 </a>
@@ -322,7 +309,7 @@
         <li class="nav-title mt-4">Account</li>
 
         <li class="nav-item">
-            <a class="nav-link {{ request()->routeIs('profile*') ? 'active' : '' }}" href="javascript:void(0);">
+            <a class="nav-link {{ request()->routeIs('profile*') ? 'active' : '' }}" href="{{ route('profile.edit') }}">
                 <i class="nav-icon fas fa-user-circle"></i>
                 <span>Profile</span>
             </a>
@@ -341,7 +328,7 @@
     </ul>
 
     {{-- 3. FOOTER --}}
-    <div class="sidebar-footer border-top">
+ <div class="sidebar-footer border-top">
         <div class="d-flex align-items-center gap-2 flex-grow-1">
             <div class="small">
                 <div class="fw-bold">{{ auth()->user()->name }}</div>
@@ -353,4 +340,5 @@
             <i class="fas fa-chevron-left"></i>
         </button>
     </div>
+    
 </div>

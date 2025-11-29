@@ -39,9 +39,7 @@ Route::get('/test', function () {
 
 Route::middleware(['auth', 'verified'])->group(function () {
 
-    Route::get('/dashboard', function () {
-        return view('dashboard2');
-    })->name('dashboard');
+    Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
 
     // Profile Routes
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -84,23 +82,23 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::prefix('student')->name('student.')->group(function () {
         Route::get('assignments', fn() => 'Student Assignments Page')->name('assignments.index');
-        Route::get('exams', fn() => 'Student Exams Page')->name('exams.index');
+
         Route::get('grades', [\App\Http\Controllers\GradeController::class, 'index'])->name('grades.index');
-        Route::get('calendar', fn() => 'Student Calendar Page')->name('calendar.index');
-        Route::get('attendance', fn() => 'Student Attendance Page')->name('attendance.index');
+        Route::get('calendar', [\App\Http\Controllers\CalendarController::class, 'index'])->name('calendar.index');
+        Route::get('attendance', [\App\Http\Controllers\AttendanceController::class, 'studentIndex'])->name('attendance.index');
     });
 
     Route::prefix('instructor')->name('instructor.')->group(function () {
         Route::get('materials', fn() => 'Materials Manager')->name('materials.index');
-        Route::get('quizzes', fn() => 'Quiz Manager')->name('quizzes.index');
-        Route::get('questions', fn() => 'Question Bank')->name('questions.index');
+
         Route::get('gradebook', [\App\Http\Controllers\GradebookController::class, 'index'])->name('gradebook.index');
         Route::get('announcements', [\App\Http\Controllers\AnnouncementController::class, 'index'])->name('announcements.index');
     });
 
     Route::prefix('teacher')->name('teacher.')->group(function () {
-        Route::get('students', fn() => 'My Students')->name('students.index');
-        Route::get('attendance', fn() => 'Attendance')->name('attendance.index');
+        Route::get('students', [\App\Http\Controllers\StudentListController::class, 'index'])->name('students.index');
+        Route::get('attendance', [\App\Http\Controllers\AttendanceController::class, 'index'])->name('attendance.index');
+        Route::post('attendance', [\App\Http\Controllers\AttendanceController::class, 'store'])->name('attendance.store');
         Route::get('assignments', fn() => 'Assignment Manager')->name('assignments.index');
         Route::get('submissions', fn() => 'Submission Inbox')->name('submissions.index');
     });

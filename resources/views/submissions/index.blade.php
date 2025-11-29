@@ -153,18 +153,7 @@
                                                                         <div class="mb-3">
                                                                             <textarea name="feedback" class="form-control" rows="3">{{ $submission->feedback }}</textarea>
                                                                         </div>
-                                                                        <div class="mb-3">
-                                                                            <label class="form-label">Feedback File (Optional)</label>
-                                                                            <input type="file" name="feedback_file" class="form-control">
-                                                                            @if($submission->feedback_file_path)
-                                                                                <div class="mt-2 small">
-                                                                                    Current File: 
-                                                                                    <a href="{{ route('submissions.feedback.download', $submission->id) }}" target="_blank">
-                                                                                        {{ $submission->feedback_original_filename }}
-                                                                                    </a>
-                                                                                </div>
-                                                                            @endif
-                                                                        </div>
+
                                                                     </div>
                                                                     <div class="modal-footer">
                                                                         <button type="button" class="btn btn-secondary" data-coreui-dismiss="modal">Close</button>

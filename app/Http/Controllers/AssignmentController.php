@@ -148,8 +148,18 @@ class AssignmentController extends Controller
         // Placeholder
     }
 
-    public function destroy(string $id)
+    public function destroy(Assignment $assignment)
     {
-        // Placeholder
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
+
+        // Authorization: Only the instructor of the course can delete the assignment
+        if ($user->Academic_ID !== $assignment->course->instructor_id) {
+            abort(403, 'Unauthorized. Only the instructor can delete this assignment.');
+        }
+
+        $assignment->delete();
+
+        return back()->with('success', 'Assignment deleted successfully.');
     }
 }

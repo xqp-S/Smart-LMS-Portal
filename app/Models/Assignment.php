@@ -17,6 +17,10 @@ class Assignment extends Model
         'max_score'
     ];
 
+    protected $casts = [
+        'due_date' => 'datetime',
+    ];
+
     public function course()
     {
         return $this->belongsTo(Course::class);

@@ -111,6 +111,13 @@
                                                         class="btn btn-sm btn-outline-success ms-1">
                                                         View Submissions
                                                     </a>
+                                                    <form action="{{ route('assignments.destroy', $assignment->id) }}" method="POST" class="d-inline-block ms-1" onsubmit="return confirm('Are you sure you want to delete this assignment? This cannot be undone.');">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </form>
                                                 @endif
                                             </td>
                                         </tr>
