@@ -8,9 +8,14 @@ use App\Models\Course;
 use App\Models\Attendance;
 use App\Models\User;
 use Carbon\Carbon;
+use App\Http\Controllers\Traits\LogsActivity;
+
 
 class AttendanceController extends Controller
 {
+
+    use LogsActivity;
+
     // ----------------------------------------------------------------------
     // INSTRUCTOR METHODS
     // ----------------------------------------------------------------------
@@ -20,6 +25,7 @@ class AttendanceController extends Controller
      */
     public function index(Request $request)
     {
+        /** @var \App\Models\User $user */
         $user = Auth::user();
 
         if ($user->isInstructor()) {
@@ -32,10 +38,10 @@ class AttendanceController extends Controller
 
             if ($request->has('course_id')) {
                 $selectedCourse = $courses->firstWhere('id', $request->course_id);
-                
+
                 if ($selectedCourse) {
                     $students = $selectedCourse->students;
-                    
+
                     // Get attendance records for this date
                     $attendances = Attendance::where('course_id', $selectedCourse->id)
                         ->whereDate('date', $selectedDate)
@@ -45,8 +51,8 @@ class AttendanceController extends Controller
             }
 
             return view('instructor.attendance.index', compact('courses', 'selectedCourse', 'students', 'attendances', 'selectedDate'));
-        } 
-        
+        }
+
         // Student View (Redirect or handle separately)
         return redirect()->route('student.attendance.index');
     }
@@ -64,7 +70,7 @@ class AttendanceController extends Controller
         ]);
 
         $course = Course::findOrFail($request->course_id);
-        
+
         // Verify instructor owns the course
         if ($course->instructor_id !== Auth::user()->Academic_ID) {
             abort(403);
@@ -84,6 +90,8 @@ class AttendanceController extends Controller
             );
         }
 
+        $this->recordLog('created', $course);
+
         return back()->with('success', 'Attendance updated successfully.');
     }
 
@@ -94,7 +102,7 @@ class AttendanceController extends Controller
     public function studentIndex(Request $request)
     {
         $student = Auth::user();
-        
+
         if (!$student->isStudent()) {
             abort(403);
         }
@@ -113,7 +121,7 @@ class AttendanceController extends Controller
 
         if ($request->has('course_id')) {
             $selectedCourse = $enrolledCourses->firstWhere('id', $request->course_id);
-            
+
             if ($selectedCourse) {
                 $attendanceRecords = Attendance::where('course_id', $selectedCourse->id)
                     ->where('student_id', $student->Academic_ID)
@@ -125,7 +133,7 @@ class AttendanceController extends Controller
                 $stats['late'] = $attendanceRecords->where('status', 'late')->count();
                 $stats['excused'] = $attendanceRecords->where('status', 'excused')->count();
                 $stats['total'] = $attendanceRecords->count();
-                
+
                 if ($stats['total'] > 0) {
                     // Simple calculation: Present + Late (maybe partial?)
                     // Let's count Present as 1, Late as 0.5? Or just count Present.

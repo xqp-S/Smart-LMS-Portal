@@ -65,15 +65,23 @@
                                 placeholder="Brief summary of the course...">{{ old('description') }}</textarea>
                         </div>
 
-                        {{-- Row 4: Instructor ID (ONLY FOR ADMIN) --}}
+                        {{-- Row 4: Assign Instructor (Dropdown) Only for Admin --}}
                         @if (Auth::user()->isAdmin())
                             <div class="mb-4">
-                                <label for="instructor_id" class="form-label fw-bold text-danger">Assign Instructor
-                                    (ID)</label>
-                                <input type="text" name="instructor_id" id="instructor_id"
-                                    class="form-control border-danger" placeholder="Enter Academic ID (e.g. 2000)"
-                                    value="{{ old('instructor_id') }}" required>
-                                <div class="form-text">As an Admin, you must manually specify who teaches this course.</div>
+                                <label for="instructor_id" class="form-label fw-bold text-danger">Assign Instructor</label>
+
+                                <select name="instructor_id" id="instructor_id" class="form-select border-danger" required>
+                                    <option value="" disabled selected>Select an Instructor...</option>
+
+                                    @foreach ($instructors as $instructor)
+                                        <option value="{{ $instructor->Academic_ID }}"
+                                            {{ old('instructor_id') == $instructor->Academic_ID ? 'selected' : '' }}>
+                                            {{ $instructor->name }} (ID: {{ $instructor->Academic_ID }})
+                                        </option>
+                                    @endforeach
+                                </select>
+
+                                <div class="form-text">Select the professor who will teach this course.</div>
                             </div>
                         @endif
 

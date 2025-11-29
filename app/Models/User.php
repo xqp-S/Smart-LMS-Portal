@@ -12,12 +12,13 @@ class User extends Authenticatable
 
     // 1. IMPORTANT: Tell Laravel your Primary Key is named 'Academic_ID'
     protected $primaryKey = 'Academic_ID';
-
+    public $incrementing = false;
     // If your Academic_ID is NOT auto-incrementing (e.g. you type it manually),
     // set this to false. If it is auto-incrementing, leave this line out.
     // public $incrementing = false; 
 
     protected $fillable = [
+        'Academic_ID',
         'name',
         'email',
         'password',
@@ -38,9 +39,18 @@ class User extends Authenticatable
     }
 
     // --- HELPER FUNCTIONS ---
-    public function isAdmin() { return $this->role === 'admin'; }
-    public function isInstructor() { return $this->role === 'instructor'; }
-    public function isStudent() { return $this->role === 'student'; }
+    public function isAdmin()
+    {
+        return $this->role === 'admin';
+    }
+    public function isInstructor()
+    {
+        return $this->role === 'instructor';
+    }
+    public function isStudent()
+    {
+        return $this->role === 'student';
+    }
 
     // --- RELATIONSHIPS ---
 
@@ -55,7 +65,7 @@ class User extends Authenticatable
     public function enrolledCourses()
     {
         return $this->belongsToMany(
-            Course::class, 
+            Course::class,
             'enrollments', // Pivot table name
             'student_id',  // Foreign key on pivot table for User
             'course_id',   // Foreign key on pivot table for Course
@@ -63,7 +73,7 @@ class User extends Authenticatable
             'id'           // Local key on Course table
         );
     }
-    
+
     // For Students: Their submissions
     public function submissions()
     {

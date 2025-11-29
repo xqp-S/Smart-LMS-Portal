@@ -89,14 +89,14 @@
                             foreach ($enrolledCourses as $course) {
                                 $total = $course->announcements()->count();
                                 $viewed = \Illuminate\Support\Facades\DB::table('announcement_views')
-                                            ->where('user_id', auth()->user()->Academic_ID)
-                                            ->whereIn('announcement_id', $course->announcements()->pluck('id'))
-                                            ->count();
-                                $totalUnread += ($total - $viewed);
+                                    ->where('user_id', auth()->user()->Academic_ID)
+                                    ->whereIn('announcement_id', $course->announcements()->pluck('id'))
+                                    ->count();
+                                $totalUnread += $total - $viewed;
                             }
                         }
                     @endphp
-                    @if($totalUnread > 0)
+                    @if ($totalUnread > 0)
                         <span class="badge badge-sm bg-danger ms-auto">{{ $totalUnread }}</span>
                     @endif
                 </a>
@@ -204,15 +204,15 @@
                 </a>
                 <ul class="nav-group-items">
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('admin.users.index') ? 'active' : '' }}"
-                            href="javascript:void(0);">
+                        <a class="nav-link {{ request()->routeIs('users.index') ? 'active' : '' }}"
+                            href="{{ route('users.index') }}">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
                             <span>All Users</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('admin.users.create') ? 'active' : '' }}"
-                            href="javascript:void(0);">
+                        <a class="nav-link {{ request()->routeIs('users.create') ? 'active' : '' }}"
+                            href="{{ route('users.create') }}">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
                             <span>Add User</span>
                         </a>
@@ -245,13 +245,17 @@
             </li>
 
             {{-- NEW: Organization (Semesters/Depts) --}}
-            <li
-                class="nav-item nav-group {{ request()->routeIs('admin.terms*', 'admin.departments*') ? 'show' : '' }}">
+            {{-- NEW: Organization (Semesters/Depts) --}}
+            {{-- This group will be dynamically populated in the next step --}}
+            <li class="nav-item nav-group {{ request()->routeIs('admin.terms*', 'departments*') ? 'show' : '' }}">
                 <a class="nav-link nav-group-toggle" href="javascript:void(0);">
                     <i class="nav-icon fas fa-building-columns"></i>
                     <span>Organization</span>
                 </a>
                 <ul class="nav-group-items">
+                    {{-- This is where the 'Semesters' and 'Departments' links go --}}
+
+                    {{-- Semesters Link (Placeholder for now) --}}
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('admin.terms.index') ? 'active' : '' }}"
                             href="javascript:void(0);">
@@ -259,9 +263,11 @@
                             <span>Semesters</span>
                         </a>
                     </li>
+
+                    {{-- Departments Link (Actual working link) --}}
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('admin.departments.index') ? 'active' : '' }}"
-                            href="javascript:void(0);">
+                        <a class="nav-link {{ request()->routeIs('departments.index') ? 'active' : '' }}"
+                            href="{{ route('departments.index') }}">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
                             <span>Departments</span>
                         </a>
@@ -309,7 +315,8 @@
         <li class="nav-title mt-4">Account</li>
 
         <li class="nav-item">
-            <a class="nav-link {{ request()->routeIs('profile*') ? 'active' : '' }}" href="{{ route('profile.edit') }}">
+            <a class="nav-link {{ request()->routeIs('profile*') ? 'active' : '' }}"
+                href="{{ route('profile.edit') }}">
                 <i class="nav-icon fas fa-user-circle"></i>
                 <span>Profile</span>
             </a>
@@ -328,7 +335,7 @@
     </ul>
 
     {{-- 3. FOOTER --}}
- <div class="sidebar-footer border-top">
+    <div class="sidebar-footer border-top">
         <div class="d-flex align-items-center gap-2 flex-grow-1">
             <div class="small">
                 <div class="fw-bold">{{ auth()->user()->name }}</div>
@@ -340,5 +347,5 @@
             <i class="fas fa-chevron-left"></i>
         </button>
     </div>
-    
+
 </div>

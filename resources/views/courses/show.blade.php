@@ -23,27 +23,17 @@
                     {{-- Details Grid --}}
                     <div class="row text-muted small">
                         <div class="col-md-6 mb-2">
-                            <i class="fas fa-book me-2"></i> Code: <strong>{{ $course->course_code }}</strong>
+                            <i class="fas fa-barcode me-2"></i> Code: <strong>{{ $course->course_code }}</strong>
                         </div>
                         <div class="col-md-6 mb-2">
                             <i class="fas fa-user me-2"></i> Instructor: <strong>{{ $course->instructor->name }}</strong>
                         </div>
                         <div class="col-md-6 mb-2">
-                            <i class="fas fa-door-open me-2"></i> Location: <strong>{{ $course->classroom }}</strong>
+                            <i class="fas fa-building me-2"></i> Department:
+                            <strong>{{ $course->department->name }}</strong>
                         </div>
                         <div class="col-md-6 mb-2">
-                            {{-- Dynamic Icon Logic --}}
-                            @if ($course->course_type == 'lab')
-                                <i class="fas fa-laptop-code me-2"></i> {{-- Computer Icon for Lab --}}
-                            @else
-                                <i class="fas fa-layer-group me-2"></i> {{-- Layer Group for Theory --}}
-                            @endif
-
-                            Type:
-                            <span
-                                class="badge {{ $course->course_type == 'lab' ? 'bg-warning text-dark' : 'bg-info text-white' }}">
-                                {{ ucfirst($course->course_type) }}
-                            </span>
+                            <i class="fas fa-map-marker-alt me-2"></i> Location: <strong>{{ $course->classroom }}</strong>
                         </div>
                     </div>
                 </div>

@@ -6,14 +6,18 @@ use App\Models\Announcement;
 use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\Traits\LogsActivity;
 
 class AnnouncementController extends Controller
 {
+
+    use LogsActivity;
     /**
      * Display a listing of the resource.
      */
     public function index(Request $request)
     {
+        /** @var \App\Models\User $user */
         $user = Auth::user();
 
         // STATE 1: SHOW ANNOUNCEMENTS FOR A SPECIFIC COURSE
@@ -79,6 +83,7 @@ class AnnouncementController extends Controller
      */
     public function store(Request $request)
     {
+        /** @var \App\Models\User $user */
         $user = Auth::user();
 
         if (!$user->isInstructor()) {
@@ -99,6 +104,8 @@ class AnnouncementController extends Controller
 
         Announcement::create($validated);
 
+        $this->recordLog('created', $course);
+
         return back()->with('success', 'Announcement posted successfully.');
     }
 
@@ -107,6 +114,7 @@ class AnnouncementController extends Controller
      */
     public function destroy(Announcement $announcement)
     {
+        /** @var \App\Models\User $user */
         $user = Auth::user();
 
         if (!$user->isInstructor()) {

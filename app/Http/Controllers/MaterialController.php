@@ -7,10 +7,15 @@ use App\Models\Material;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Http; // <--- 1. Added Http Import
+use Illuminate\Support\Facades\Http; 
+use App\Http\Controllers\Traits\LogsActivity;
+
 
 class MaterialController extends Controller
 {
+
+    use LogsActivity;
+
 
     public function index(Request $request)
     {

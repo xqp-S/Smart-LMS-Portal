@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Course extends Model
@@ -10,7 +11,7 @@ class Course extends Model
     use HasFactory;
 
     // Standard 'id' is used here, so no need to change $primaryKey
-    
+
     protected $fillable = [
         'title',
         'course_code',
@@ -18,6 +19,7 @@ class Course extends Model
         'classroom',
         'course_type',
         'instructor_id',
+        'department_id',
     ];
 
     // --- RELATIONSHIPS ---
@@ -33,11 +35,11 @@ class Course extends Model
     public function students()
     {
         return $this->belongsToMany(
-            User::class, 
-            'enrollments', 
-            'course_id', 
-            'student_id', 
-            'id', 
+            User::class,
+            'enrollments',
+            'course_id',
+            'student_id',
+            'id',
             'Academic_ID'
         );
     }
@@ -55,5 +57,10 @@ class Course extends Model
     public function announcements()
     {
         return $this->hasMany(Announcement::class);
+    }
+
+    public function department()
+    {
+        return $this->belongsTo(Department::class);
     }
 }

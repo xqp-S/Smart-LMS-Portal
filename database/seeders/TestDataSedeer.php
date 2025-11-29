@@ -1,9 +1,11 @@
 <?php
 
 namespace Database\Seeders;
+
 use App\Models\User;
 use App\Models\Course;
 use App\Models\Enrollment;
+use App\Models\Department;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -31,7 +33,7 @@ class TestDataSedeer extends Seeder
             'password' => Hash::make('password'),
             'role' => 'instructor',
         ]);
-        
+
         $student = User::create([
             'Academic_ID' => '3000',
             'name' => 'Student Alex',
@@ -40,23 +42,37 @@ class TestDataSedeer extends Seeder
             'role' => 'student',
         ]);
 
-        // 2. Create Courses (linked to the Instructor)
+        // 2. Create Departments (NEW)
+        $deptCS = Department::create([
+            'name' => 'Computer Science',
+            'code' => 'CS',
+            
+        ]);
+
+        $deptIT = Department::create([
+            'name' => 'Information Technology',
+            'code' => 'IT',
+            
+        ]);
+
+        // 3. Create Courses (Update to include department_id)
         $course1 = Course::create([
             'title' => 'Advanced Laravel',
             'course_code' => 'CS501',
-            'classroom' => 'BG-145',
+            'instructor_id' => $instructor->Academic_ID,
+            'classroom' => 'Room 304',
             'course_type' => 'theory',
-            'instructor_id' => $instructor->Academic_ID, // Link by Academic_ID
+            'department_id' => $deptCS->id, // <--- Linked!
         ]);
 
         $course2 = Course::create([
             'title' => 'Web Security',
             'course_code' => 'CS502',
-            'classroom' => 'BG-15',
-            'course_type' => 'lab',
             'instructor_id' => $instructor->Academic_ID,
+            'classroom' => 'Lab A',
+            'course_type' => 'lab',
+            'department_id' => $deptIT->id, // <--- Linked!
         ]);
-
         // 3. Enroll the Student in Course 1 (using the pivot table)
         Enrollment::create([
             'student_id' => $student->Academic_ID,

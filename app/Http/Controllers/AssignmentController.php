@@ -6,9 +6,12 @@ use App\Models\Assignment;
 use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\Traits\LogsActivity;
 
 class AssignmentController extends Controller
 {
+
+    use LogsActivity;
     /**
      * Display a listing of the resource.
      */
@@ -99,6 +102,8 @@ class AssignmentController extends Controller
 
         Assignment::create($validated);
 
+        $this->recordLog('created', $assignment);
+
         return redirect()->route('assignments.index')->with('success', 'Assignment created successfully.');
     }
 
@@ -157,6 +162,8 @@ class AssignmentController extends Controller
         if ($user->Academic_ID !== $assignment->course->instructor_id) {
             abort(403, 'Unauthorized. Only the instructor can delete this assignment.');
         }
+
+        $this->recordLog('deleted', $assignment);
 
         $assignment->delete();
 

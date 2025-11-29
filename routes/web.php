@@ -47,6 +47,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     // Resources
+    Route::get('/courses/available', [CourseController::class, 'available'])->name('courses.available');
     Route::resource('courses', CourseController::class);
     Route::resource('users', UserController::class);
     Route::resource('assignments', AssignmentController::class);
@@ -56,6 +57,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/submissions/{submission}/download', [SubmissionController::class, 'download'])->name('submissions.download');
     Route::get('/submissions/{submission}/feedback/download', [SubmissionController::class, 'downloadFeedback'])->name('submissions.feedback.download');
     Route::resource('announcements', \App\Http\Controllers\AnnouncementController::class)->only(['index', 'store', 'destroy']);
+    Route::resource('departments', \App\Http\Controllers\DepartmentController::class);
+    Route::get('/courses/department/{code}', [CourseController::class, 'index'])->name('courses.byDepartment');
 
     // --- CUSTOM ACTIONS ---
 
@@ -112,10 +115,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('departments', fn() => 'Departments')->name('departments.index');
         Route::get('logs', fn() => 'Logs')->name('logs.index');
         Route::get('announcements', fn() => 'Global Notices')->name('announcements.index');
-        
+
         // --- DAY 7: REPORTS ROUTE ---
         Route::get('reports', [StatisticsController::class, 'index'])->name('reports.index');
-        
+
         Route::get('settings', fn() => 'Settings')->name('settings.index');
     });
 });

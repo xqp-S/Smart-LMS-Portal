@@ -52,7 +52,7 @@
             <div class="card-body">
                 <div class="row g-3">
                     <div class="col-md-3">
-                        <a href="{{ route('admin.users.create') }}" class="btn btn-outline-primary w-100 py-3">
+                        <a href="{{ route('users.create') }}" class="btn btn-outline-primary w-100 py-3">
                             <i class="fas fa-user-plus fa-2x mb-2 d-block"></i>
                             Add User
                         </a>

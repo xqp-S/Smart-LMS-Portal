@@ -7,6 +7,7 @@ use App\Models\Assignment;
 use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class SubmissionController extends Controller
 {
@@ -15,6 +16,7 @@ class SubmissionController extends Controller
      */
     public function index(Request $request)
     {
+        /** @var \App\Models\User $user */
         $user = Auth::user();
 
         // STATE 1: SHOW SUBMISSIONS FOR A SPECIFIC COURSE
@@ -103,6 +105,7 @@ class SubmissionController extends Controller
     public function download(Submission $submission)
     {
         // Authorization: Ensure user is the student who submitted OR the instructor of the course
+        /** @var \App\Models\User $user */
         $user = Auth::user();
         if ($user->isStudent() && $submission->student_id !== $user->Academic_ID) {
             abort(403, 'Unauthorized');
@@ -164,6 +167,7 @@ class SubmissionController extends Controller
     public function downloadFeedback(Submission $submission)
     {
         // Authorization: Ensure user is the student who submitted OR the instructor of the course
+        /** @var \App\Models\User $user */
         $user = Auth::user();
         if ($user->isStudent() && $submission->student_id !== $user->Academic_ID) {
             abort(403, 'Unauthorized');
@@ -186,8 +190,23 @@ class SubmissionController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
-    {
-        //
+    public function destroy($id)
+{
+    $submission = \App\Models\Submission::findOrFail($id);
+    
+    // 1. Security Check: Only the Course Instructor can delete
+    if (Auth::user()->Academic_ID != $submission->assignment->course->instructor_id) {
+        abort(403, 'Unauthorized action.');
     }
+
+    // 2. Delete the file from storage (cleanup)
+    if ($submission->file_path) {
+        Storage::disk('public')->delete($submission->file_path);
+    }
+
+    // 3. Delete the record from database
+    $submission->delete();
+
+    return back()->with('success', 'Submission deleted successfully.');
+}
 }

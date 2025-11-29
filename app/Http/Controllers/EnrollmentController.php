@@ -59,7 +59,7 @@ class EnrollmentController extends Controller
 
         return back()->with('success', 'You have been enrolled in the course successfully.');   
     }
-    }
+    
 
     /**
      * Display the specified resource.
