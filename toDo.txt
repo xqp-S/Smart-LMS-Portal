@@ -68,9 +68,9 @@ o Overview
 o Materials
 o Progress  ***STILL***
 7- Materials viewer page UI ***For the instructor***
+8- Design Browse Courses page
 
 -----------not finished------------------
- Design Browse Courses page
 
 Day 5
 ------------finished---------------------
