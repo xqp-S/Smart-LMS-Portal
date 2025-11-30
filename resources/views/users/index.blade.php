@@ -14,7 +14,34 @@
         <div class="card-header bg-white">
             <i class="fas fa-users me-2"></i> Users List
         </div>
-        <div class="card-body p-0">
+        <div class="card-body">
+            {{-- Search & Filter Form --}}
+            <form action="{{ route('users.index') }}" method="GET" class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <input type="text" name="search" class="form-control" placeholder="Search by Name, ID, or Email" value="{{ request('search') }}">
+                </div>
+                <div class="col-md-3">
+                    <select name="role" class="form-select">
+                        <option value="">All Roles</option>
+                        <option value="admin" {{ request('role') == 'admin' ? 'selected' : '' }}>Admin</option>
+                        <option value="instructor" {{ request('role') == 'instructor' ? 'selected' : '' }}>Instructor</option>
+                        <option value="student" {{ request('role') == 'student' ? 'selected' : '' }}>Student</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-search"></i> Filter
+                    </button>
+                </div>
+                @if(request()->anyFilled(['search', 'role']))
+                    <div class="col-md-2">
+                        <a href="{{ route('users.index') }}" class="btn btn-secondary w-100">
+                            <i class="fas fa-times"></i> Clear
+                        </a>
+                    </div>
+                @endif
+            </form>
+
             <div class="table-responsive">
                 <table class="table table-hover mb-0 align-middle">
                     <thead class="table-light">

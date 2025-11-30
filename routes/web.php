@@ -1,7 +1,6 @@
 <?php
 
 
-
 use App\Http\Controllers\ProgressController;
 
 use App\Http\Controllers\CourseController;
@@ -17,6 +16,8 @@ use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\SubmissionController;
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\SemesterController;
 
 use App\Http\Controllers\ChatbotController;
 
@@ -98,8 +99,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
     // Main Routes
+ Route::get('/courses/available', [CourseController::class, 'available'])->name('courses.available');
 
-    Route::get('/courses/available', [CourseController::class, 'available'])->name('courses.available');
+    Route::resource('courses', CourseController::class);
+    Route::resource('users', UserController::class);
+    Route::resource('departments', DepartmentController::class);
+    Route::resource('semesters', SemesterController::class); // Added Semesters
+
 
     Route::resource('courses', CourseController::class);
 

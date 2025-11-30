@@ -18,7 +18,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->string('classroom');
             $table->enum('course_type', ['theory', 'lab']);
-            $table->foreignId('department_id')->constrained('departments')->onDelete('cascade');
+            $table->foreignId('department_id')->nullable()->constrained('departments')->onDelete('cascade');
             // The Instructor
             $table->foreignId('instructor_id')
             ->constrained('users', 'Academic_ID')->onDelete('cascade');

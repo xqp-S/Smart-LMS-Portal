@@ -71,6 +71,7 @@ class DepartmentController extends Controller
         if (!$user->isAdmin()) {
             abort(403);
         }
+        $department->load('courses');
         return view('departments.edit', compact('department'));
     }
 

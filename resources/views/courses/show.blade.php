@@ -11,8 +11,13 @@
 
             {{-- A. Course Description Card --}}
             <div class="card mb-4 shadow-sm">
-                <div class="card-header bg-primary text-white">
-                    <i class="fas fa-info-circle me-2"></i> About this Course
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <span><i class="fas fa-info-circle me-2"></i> About this Course</span>
+                    @if (Auth::user()->isAdmin() || (Auth::user()->isInstructor() && Auth::user()->Academic_ID == $course->instructor_id))
+                        <a href="{{ route('courses.edit', $course->id) }}" class="btn btn-sm btn-light text-primary fw-bold">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                    @endif
                 </div>
                 <div class="card-body">
                     <h2 class="h4 mb-3">{{ $course->title }}</h2>
@@ -30,7 +35,11 @@
                         </div>
                         <div class="col-md-6 mb-2">
                             <i class="fas fa-building me-2"></i> Department:
-                            <strong>{{ $course->department->name }}</strong>
+                            <strong>{{ $course->department ? $course->department->name : 'N/A' }}</strong>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <i class="fas fa-calendar-alt me-2"></i> Semester:
+                            <strong>{{ $course->semester ? $course->semester->id : 'N/A' }}</strong>
                         </div>
                         <div class="col-md-6 mb-2">
                             <i class="fas fa-map-marker-alt me-2"></i> Location: <strong>{{ $course->classroom }}</strong>

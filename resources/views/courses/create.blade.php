@@ -27,7 +27,19 @@
                         @csrf
 
                         {{-- Row 1: Title & Code --}}
+                        {{-- Row 1: Title & Code --}}
                         <div class="row mb-3">
+                            <div class="col-md-12 mb-3">
+                                <label for="department_id" class="form-label fw-bold">Department</label>
+                                <select name="department_id" id="department_id" class="form-select" required onchange="updateCourseCodePrefix()">
+                                    <option value="" disabled selected>Select Department...</option>
+                                    @foreach($departments as $dept)
+                                        <option value="{{ $dept->id }}" data-code="{{ $dept->code }}" {{ old('department_id') == $dept->id ? 'selected' : '' }}>
+                                            {{ $dept->name }} ({{ $dept->code }})
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
                             <div class="col-md-8">
                                 <label for="title" class="form-label fw-bold">Course Title</label>
                                 <input type="text" name="title" id="title" class="form-control"
@@ -35,17 +47,47 @@
                             </div>
                             <div class="col-md-4">
                                 <label for="course_code" class="form-label fw-bold">Course Code</label>
-                                <input type="text" name="course_code" id="course_code" class="form-control"
-                                    placeholder="e.g. CS501" value="{{ old('course_code') }}" required>
+                                <div class="input-group">
+                                    <span class="input-group-text" id="code_prefix">--</span>
+                                    <input type="text" name="course_code" id="course_code" class="form-control"
+                                        placeholder="101" value="{{ old('course_code') }}" required>
+                                </div>
+                                <small class="text-muted">Enter number only (e.g. 101)</small>
                             </div>
                         </div>
+
+                        <script>
+                            function updateCourseCodePrefix() {
+                                const select = document.getElementById('department_id');
+                                const prefixSpan = document.getElementById('code_prefix');
+                                const selectedOption = select.options[select.selectedIndex];
+                                const code = selectedOption.getAttribute('data-code');
+                                
+                                if (code) {
+                                    prefixSpan.textContent = code;
+                                } else {
+                                    prefixSpan.textContent = '--';
+                                }
+                            }
+                            
+                            // Run on load in case of validation error redirect
+                            document.addEventListener('DOMContentLoaded', function() {
+                                updateCourseCodePrefix();
+                            });
+                        </script>
 
                         {{-- Row 2: Classroom & Type (NEW FIELDS) --}}
                         <div class="row mb-3">
                             <div class="col-md-6">
                                 <label for="classroom" class="form-label fw-bold">Classroom / Location</label>
-                                <input type="text" name="classroom" id="classroom" class="form-control"
-                                    placeholder="e.g. Room 101 or Online" value="{{ old('classroom') }}" required>
+                                <select name="classroom" id="classroom" class="form-select" required>
+                                    <option value="" disabled selected>Select Classroom...</option>
+                                    @foreach($classrooms as $id => $name)
+                                        <option value="{{ $id }}" {{ old('classroom') == $id ? 'selected' : '' }}>
+                                            {{ $name }}
+                                        </option>
+                                    @endforeach
+                                </select>
                             </div>
                             <div class="col-md-6">
                                 <label for="course_type" class="form-label fw-bold">Course Type</label>

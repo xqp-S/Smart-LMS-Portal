@@ -32,5 +32,25 @@
                 </div>
             </div>
         </div>
+        
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <i class="fas fa-book me-2"></i> Courses in {{ $department->name }}
+                </div>
+                <ul class="list-group list-group-flush">
+                    @forelse($department->courses as $course)
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>
+                                <strong>{{ $course->course_code }}</strong>: {{ $course->title }}
+                            </span>
+                            <a href="{{ route('courses.show', $course->id) }}" class="btn btn-sm btn-outline-primary">View</a>
+                        </li>
+                    @empty
+                        <li class="list-group-item text-muted text-center py-3">No courses assigned to this department.</li>
+                    @endforelse
+                </ul>
+            </div>
+        </div>
     </div>
 @endsection

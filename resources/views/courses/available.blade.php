@@ -13,7 +13,7 @@
 @section('content')
     <div class="card shadow-sm">
         <div class="card-header bg-white">
-            <i class="fas fa-globe me-2"></i> Courses Available to Join
+            <i class="fas fa-globe me-2"></i> Courses Available to Join ({{ \App\Models\Semester::getActive()->id ?? 'No Active Semester' }})
         </div>
 
         <div class="card-body p-0">

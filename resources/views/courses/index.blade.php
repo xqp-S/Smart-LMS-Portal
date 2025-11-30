@@ -5,7 +5,7 @@
 
 {{-- Action Button: Add Course (Only for Admin/Instructor) --}}
 @section('page-actions')
-    @if (Auth::user()->isAdmin() || Auth::user()->isInstructor())
+    @if (Auth::user()->isAdmin())
         <a href="{{ route('courses.create') }}" class="btn btn-primary text-white">
             <i class="fas fa-plus"></i> Add New Course
         </a>
@@ -21,7 +21,7 @@
 @section('content')
     <div class="card shadow-sm">
         <div class="card-header bg-white">
-            <i class="fas fa-book-open me-2"></i> Available Courses
+            <i class="fas fa-book-open me-2"></i> {{ Auth::user()->isAdmin() ? 'All Courses' : 'My Courses' }}
         </div>
 
         <div class="card-body p-0">
@@ -58,8 +58,15 @@
                                 </td>
                                 {{-- 4. Department Name --}}
                                 <td>
-                                    <span class="badge bg-secondary">{{ $course->department->code }}</span>
-                                    <small class="d-block text-muted">{{ $course->department->name }}</small>
+                                    @if($course->department)
+                                        <span class="badge bg-secondary">{{ $course->department->code }}</span>
+                                        <small class="d-block text-muted">{{ $course->department->name }}</small>
+                                    @else
+                                        <span class="text-muted fst-italic">None</span>
+                                    @endif
+                                    @if($course->semester)
+                                        <span class="badge bg-info text-dark mt-1">{{ $course->semester->id }}</span>
+                                    @endif
                                 </td>
 
                                 {{-- 5. Classroom (New) --}}
@@ -90,6 +97,14 @@
                                             View
                                         </a>
 
+                                        {{-- Edit Button (Admin or Instructor) --}}
+                                        @if (Auth::user()->isAdmin() || (Auth::user()->isInstructor() && Auth::user()->Academic_ID == $course->instructor_id))
+                                            <a href="{{ route('courses.edit', $course->id) }}"
+                                                class="btn btn-sm btn-warning text-dark">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                        @endif
+
                                         {{-- Drop Button (Student Only) --}}
                                         @if (Auth::user()->isStudent())
                                             <form action="{{ route('courses.drop', $course->id) }}" method="POST"
@@ -102,11 +117,6 @@
                                             </form>
 
                                             {{-- Enroll Button (If NOT Enrolled) --}}
-                                        @elseif(Auth::user()->isStudent())
-                                            <form action="{{ route('courses.enroll', $course->id) }}" method="POST">
-                                                @csrf
-                                                <button class="btn btn-sm btn-success text-white">Enroll</button>
-                                            </form>
                                         @endif
 
                                         {{-- Delete Button (Admin Only) --}}

@@ -20,6 +20,7 @@ class Course extends Model
         'course_type',
         'instructor_id',
         'department_id',
+        'semester_id',
     ];
 
     // --- RELATIONSHIPS ---
@@ -62,5 +63,23 @@ class Course extends Model
     public function department()
     {
         return $this->belongsTo(Department::class);
+    }
+
+    public function classroom()
+    {
+        return $this->hasOne(Classroom::class);
+    }
+
+    public function semester()
+    {
+        return $this->belongsTo(Semester::class);
+    }
+
+    // Scope to filter by active semester
+    public function scopeActive($query)
+    {
+        return $query->whereHas('semester', function ($q) {
+            $q->where('is_active', true);
+        });
     }
 }

@@ -36,7 +36,9 @@ trait LogsActivity
             'model_type' => $model ? get_class($model) : null,
             'model_id' => $modelId,
             'old_values' => $oldData,
-            'new_values' => $model ? $model->getChanges() : null, // Captures only changed attributes
+            // For 'created', getChanges() is empty because the model is fresh. Use toArray() instead.
+            // For 'updated', getChanges() works but only if called immediately after update.
+            'new_values' => ($action === 'created' && $model) ? $model->toArray() : ($model ? $model->getChanges() : null),
             'ip_address' => Request::ip(),
         ]);
     }

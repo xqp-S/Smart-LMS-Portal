@@ -54,11 +54,18 @@
                                 <td>
                                     {{ class_basename($log->model_type) }} #{{ $log->model_id }}
                                 </td>
-                                <td>{{ $log->ip_address }}</td>
                                 <td>
-                                    <span class="text-muted small">
-                                        {{ json_encode($log->new_values) }}
-                                    </span>
+                                    {{ $log->ip_address === '::1' ? '127.0.0.1' : $log->ip_address }}
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-link text-decoration-none" type="button" data-coreui-toggle="collapse" data-coreui-target="#logDetails{{ $log->id }}" aria-expanded="false">
+                                        View Details
+                                    </button>
+                                    <div class="collapse" id="logDetails{{ $log->id }}">
+                                        <div class="card card-body bg-light p-2 mt-1 small">
+                                            <pre class="mb-0" style="white-space: pre-wrap;">{{ json_encode($log->new_values, JSON_PRETTY_PRINT) }}</pre>
+                                        </div>
+                                    </div>
                                 </td>
                             </tr>
                         @empty

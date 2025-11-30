@@ -255,10 +255,10 @@
                 <ul class="nav-group-items">
                     {{-- This is where the 'Semesters' and 'Departments' links go --}}
 
-                    {{-- Semesters Link (Placeholder for now) --}}
+                    {{-- Semesters Link --}}
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('admin.terms.index') ? 'active' : '' }}"
-                            href="javascript:void(0);">
+                        <a class="nav-link {{ request()->routeIs('semesters.index') ? 'active' : '' }}"
+                            href="{{ route('semesters.index') }}">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
                             <span>Semesters</span>
                         </a>
