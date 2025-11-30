@@ -20,6 +20,20 @@
                 <span>Dashboard</span>
             </a>
         </li>
+        
+        {{-- COMMON: Notifications --}}
+        <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('notifications.index') ? 'active' : '' }}" href="{{ route('notifications.index') }}">
+                <i class="nav-icon fas fa-bell"></i>
+                <span>Notifications</span>
+                @php
+                    $unreadCount = auth()->user()->unreadNotifications->count();
+                @endphp
+                @if($unreadCount > 0)
+                    <span class="badge badge-sm bg-danger ms-auto">{{ $unreadCount }}</span>
+                @endif
+            </a>
+        </li>
 
         {{-- ========================================== --}}
         {{-- STUDENT MENU --}}
@@ -284,8 +298,8 @@
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('admin.announcements*') ? 'active' : '' }}"
-                    href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('notifications.create') ? 'active' : '' }}"
+                    href="{{ route('notifications.create') }}">
                     <i class="nav-icon fas fa-bullhorn"></i>
                     <span>Global Notices</span>
                 </a>
@@ -293,8 +307,8 @@
 
             {{-- Reports & Settings --}}
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('admin.reports*') ? 'active' : '' }}"
-                    href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('admin.reports.index') ? 'active' : '' }}"
+                    href="{{ route('admin.reports.index') }}">
                     <i class="nav-icon fas fa-chart-bar"></i>
                     <span>Reports</span>
                 </a>

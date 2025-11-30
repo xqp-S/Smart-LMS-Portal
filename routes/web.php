@@ -18,6 +18,7 @@ use App\Http\Controllers\SubmissionController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\SemesterController;
+use App\Http\Controllers\NoticeController;
 
 use App\Http\Controllers\ChatbotController;
 
@@ -104,12 +105,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('courses', CourseController::class);
     Route::resource('users', UserController::class);
     Route::resource('departments', DepartmentController::class);
-    Route::resource('semesters', SemesterController::class); // Added Semesters
-
-
-    Route::resource('courses', CourseController::class);
-
-    Route::resource('users', UserController::class);
+    Route::resource('semesters', SemesterController::class);
+    
+    // Global Notices / Notifications
+    Route::get('/notifications', [NoticeController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/{id}/read', [NoticeController::class, 'markAsRead'])->name('notifications.read');
+    Route::post('/notifications/read-all', [NoticeController::class, 'markAllAsRead'])->name('notifications.readAll');
+    
+    // Admin Routes for sending notices
+    Route::get('/admin/notices/create', [NoticeController::class, 'create'])->name('notifications.create');
+    Route::post('/admin/notices', [NoticeController::class, 'store'])->name('notifications.store');
+    // Reports
+    Route::get('/admin/reports', [App\Http\Controllers\ReportController::class, 'index'])->name('admin.reports.index');
 
     Route::resource('assignments', AssignmentController::class);
 

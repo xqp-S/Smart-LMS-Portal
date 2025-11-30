@@ -97,8 +97,8 @@
                                             View
                                         </a>
 
-                                        {{-- Edit Button (Admin or Instructor) --}}
-                                        @if (Auth::user()->isAdmin() || (Auth::user()->isInstructor() && Auth::user()->Academic_ID == $course->instructor_id))
+                                        {{-- Edit Button (Admin Only) --}}
+                                        @if (Auth::user()->isAdmin())
                                             <a href="{{ route('courses.edit', $course->id) }}"
                                                 class="btn btn-sm btn-warning text-dark">
                                                 <i class="fas fa-edit"></i>

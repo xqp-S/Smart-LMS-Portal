@@ -13,7 +13,7 @@
             <div class="card mb-4 shadow-sm">
                 <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
                     <span><i class="fas fa-info-circle me-2"></i> About this Course</span>
-                    @if (Auth::user()->isAdmin() || (Auth::user()->isInstructor() && Auth::user()->Academic_ID == $course->instructor_id))
+                    @if (Auth::user()->isAdmin())
                         <a href="{{ route('courses.edit', $course->id) }}" class="btn btn-sm btn-light text-primary fw-bold">
                             <i class="fas fa-edit"></i> Edit
                         </a>

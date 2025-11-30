@@ -173,7 +173,7 @@ class CourseController extends Controller
         /** @var \App\Models\User $user */
         $user = Auth::user();
 
-        if (! $user->isAdmin() && ! ($user->isInstructor() && $course->instructor_id === $user->Academic_ID)) {
+        if (! $user->isAdmin()) {
             abort(403);
         }
 
@@ -189,7 +189,7 @@ class CourseController extends Controller
         /** @var \App\Models\User $user */
         $user = Auth::user();
 
-        if (! $user->isAdmin() && ! ($user->isInstructor() && $course->instructor_id === $user->Academic_ID)) {
+        if (! $user->isAdmin()) {
             abort(403);
         }
 
