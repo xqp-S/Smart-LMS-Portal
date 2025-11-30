@@ -277,8 +277,8 @@
 
             {{-- NEW: Logs & Notices --}}
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('admin.logs*') ? 'active' : '' }}"
-                    href="javascript:void(0);">
+                <a class="nav-link {{ request()->routeIs('logs.*') ? 'active' : '' }}"
+                    href="{{ route('logs.index') }}">
                     <i class="nav-icon fas fa-history"></i>
                     <span>Audit Logs</span>
                 </a>

@@ -3,12 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Models\Enrollment;
-use App\Models\Course; 
+use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http; // Required for n8n
+use App\Http\Controllers\Traits\LogsActivity;
+
 class EnrollmentController extends Controller
 {
+
+    use LogsActivity;
     /**
      * Display a listing of the resource.
      */
@@ -31,19 +35,20 @@ class EnrollmentController extends Controller
     public function store(Request $request, Course $course)
     {
         //
-        /** @var \App\Models\User $user */    
+        /** @var \App\Models\User $user */
         $user = Auth::user();
         if (!$user->isStudent()) {
             abort(403, 'Only students can enroll in courses.');
         }
-        if($user->enrolledCourses()->where('course_id', $course->id)->exists()) {
-            return back()->with('erro', 'You are already enrolled in this course.');
+        if ($user->enrolledCourses()->where('course_id', $course->id)->exists()) {
+            return back()->with('error', 'You are already enrolled in this course.');
         }
         $user->enrolledCourses()->attach($course->id);
-        return back()->with('success', 'You have been enrolled in the course successfully.');   
+        $this->recordLog('enrolled', $course);
+
 
         $n8nWebhookUrl = 'https://your-n8n-instance.com/webhook/welcome-email';
-        
+
         try {
             Http::post($n8nWebhookUrl, [
                 'student_name' => $user->name,
@@ -57,9 +62,9 @@ class EnrollmentController extends Controller
         }
         // ----------------------------------
 
-        return back()->with('success', 'You have been enrolled in the course successfully.');   
+        return back()->with('success', 'You have been enrolled in the course successfully.');
     }
-    
+
 
     /**
      * Display the specified resource.
@@ -92,13 +97,14 @@ class EnrollmentController extends Controller
     {
         $user = Auth::user();
         $enrollment = Enrollment::where('student_id', $user->Academic_ID)
-                                ->where('course_id', $courseId)
-                                ->first();
+            ->where('course_id', $courseId)
+            ->first();
 
-        if($enrollment){
+        if ($enrollment) {
             $enrollment->delete();
-            return redirect()->route('courses.index')->with('success', 'Course dropped successfully'); 
+            return redirect()->route('courses.index')->with('success', 'Course dropped successfully');
         }
+
 
         return back()->with('error', 'Enrollment not found.');
     }

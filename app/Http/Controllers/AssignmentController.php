@@ -100,9 +100,9 @@ class AssignmentController extends Controller
             abort(403, 'You do not teach this course.');
         }
 
-        Assignment::create($validated);
+        $newAssignment = Assignment::create($validated);
 
-        $this->recordLog('created', $assignment);
+        $this->recordLog('created', $newAssignment);
 
         return redirect()->route('assignments.index')->with('success', 'Assignment created successfully.');
     }

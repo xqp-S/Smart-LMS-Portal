@@ -1,0 +1,80 @@
+@extends('layouts.dashboard')
+
+@section('title', 'Audit Logs')
+@section('page-title', 'System Audit Logs')
+
+@section('page-actions')
+    <a href="{{ route('logs.destroy', 0) }}"
+        onclick="event.preventDefault(); document.getElementById('clear-logs-form').submit();"
+        class="btn btn-danger text-white">
+        <i class="fas fa-trash-alt me-1"></i> Clear All Logs
+    </a>
+    <form id="clear-logs-form" action="{{ route('logs.destroy', 0) }}" method="POST" class="d-none">
+        @csrf
+        @method('DELETE')
+    </form>
+@endsection
+
+@section('content')
+    <div class="card shadow-sm">
+        <div class="card-header bg-white">
+            <i class="fas fa-history me-2"></i> Recent Activity
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Time</th>
+                            <th>User</th>
+                            <th>Action</th>
+                            <th>Entity</th>
+                            <th>IP</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($logs as $log)
+                            <tr>
+                                <td>{{ $log->created_at->format('M d, H:i') }}</td>
+                                <td>{{ $log->user->name }}</td>
+                                <td>
+                                    @php
+                                        $actionClass =
+                                            [
+                                                'created' => 'primary',
+                                                'updated' => 'warning text-dark',
+                                                'deleted' => 'danger',
+                                                'enrolled' => 'success',
+                                                'downloaded' => 'info',
+                                            ][$log->action] ?? 'secondary';
+                                    @endphp
+                                    <span class="badge bg-{{ $actionClass }}">{{ ucfirst($log->action) }}</span>
+                                </td>
+                                <td>
+                                    {{ class_basename($log->model_type) }} #{{ $log->model_id }}
+                                </td>
+                                <td>{{ $log->ip_address }}</td>
+                                <td>
+                                    <span class="text-muted small">
+                                        {{ json_encode($log->new_values) }}
+                                    </span>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="text-center py-5 text-muted">
+                                    No audit records found. Try creating a course to generate one.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {{-- Pagination links go here --}}
+    <div class="mt-3">
+        {{ $logs->links() }}
+    </div>
+@endsection

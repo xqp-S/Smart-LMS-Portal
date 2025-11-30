@@ -71,6 +71,8 @@ class CourseController extends Controller
 
         $instructors = User::where('role', 'instructor')->get();
 
+
+
         return view('courses.create', compact('instructors'));
     }
 
@@ -100,9 +102,9 @@ class CourseController extends Controller
             $validated['instructor_id'] = $user->Academic_ID;
         }
 
-        Course::create($validated);
+        $newCourse = Course::create($validated);
 
-        $this->recordLog('created', $course);
+        $this->recordLog('created', $newCourse);
 
         return redirect()
             ->route('courses.index')

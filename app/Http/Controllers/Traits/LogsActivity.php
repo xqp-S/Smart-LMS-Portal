@@ -17,17 +17,26 @@ trait LogsActivity
      */
     protected function recordLog(string $action, $model = null, array $oldData = [])
     {
+        // 1. Security Check: Ensure a user is logged in
         if (!Auth::check()) {
-            return; // Only log authenticated actions
+            return;
         }
 
-        AuditLog::create([
+        // Determine the ID of the affected model (use custom Academic_ID or default id)
+        $modelId = null;
+        if ($model) {
+            // Use Academic_ID if the model has it (e.g., User), otherwise use 'id'
+            $modelId = $model->Academic_ID ?? $model->id;
+        }
+
+        // 2. Insert the log record into the database
+        \App\Models\AuditLog::create([
             'user_id' => Auth::user()->Academic_ID,
             'action' => $action,
             'model_type' => $model ? get_class($model) : null,
-            'model_id' => $model ? ($model->exists ? $model->Academic_ID ?? $model->id : null) : null,
+            'model_id' => $modelId,
             'old_values' => $oldData,
-            'new_values' => $model ? $model->getChanges() : null, // Uses Laravel's getChanges()
+            'new_values' => $model ? $model->getChanges() : null, // Captures only changed attributes
             'ip_address' => Request::ip(),
         ]);
     }

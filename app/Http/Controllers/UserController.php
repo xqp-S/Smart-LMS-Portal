@@ -8,10 +8,13 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\Traits\LogsActivity;
 
 
 class UserController extends Controller
 {
+
+    use LogsActivity;
     /**
      * Display a listing of the resource.
      */
@@ -66,13 +69,15 @@ class UserController extends Controller
             'role' => ['required', 'in:admin,instructor,student'],
         ]);
 
-        User::create([
+        $newUser = User::create([
             'Academic_ID' => $request->Academic_ID,
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'role' => $request->role,
         ]);
+
+        $this->recordLog('created', $newUser);
 
         return redirect()->route('users.index')->with('success', 'User created successfully.');
     }
@@ -108,11 +113,10 @@ class UserController extends Controller
     {
         // Add a check: if (!Auth::user()->isAdmin()) { abort(403); }
         /** @var \App\Models\User $user */
-        $authuser = Auth::user();
-        if (!$authuser->isAdmin()) {
+        $user = Auth::user();
+        if (!$user->isAdmin()) {
             abort(403, 'Unauthorized');
         }
-
 
         $rules = [
             'name'  => ['required', 'string', 'max:255'],
@@ -141,6 +145,8 @@ class UserController extends Controller
 
         $user->save();
 
+        $this->recordLog('updated', $user);
+
         return redirect()->route('users.index')->with('success', 'User updated successfully.');
     }
 
@@ -161,6 +167,8 @@ class UserController extends Controller
         if ($user->id === Auth::id()) {
             return back()->with('error', 'You cannot delete your own account.');
         }
+
+        $this->recordLog('deleted', $user);
 
         $user->delete();
 

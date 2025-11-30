@@ -8,9 +8,12 @@ use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use App\Http\Controllers\Traits\LogsActivity;
 
 class SubmissionController extends Controller
 {
+
+    use LogsActivity;
     /**
      * Display a listing of the resource.
      */
@@ -33,11 +36,11 @@ class SubmissionController extends Controller
             }
 
             // Load assignments and submissions
-            $course->load(['assignments' => function($q) use ($request) {
+            $course->load(['assignments' => function ($q) use ($request) {
                 if ($request->has('assignment_id')) {
                     $q->where('id', $request->assignment_id);
                 }
-            }, 'assignments.submissions' => function($q) use ($user) {
+            }, 'assignments.submissions' => function ($q) use ($user) {
                 if ($user->isStudent()) {
                     $q->where('student_id', $user->Academic_ID);
                 }
@@ -53,7 +56,7 @@ class SubmissionController extends Controller
         // STATE 2: LIST COURSES (Selection Menu)
         if ($user->isInstructor()) {
             // We need to count submissions through assignments
-            $courses = $user->teachingCourses()->with(['assignments' => function($q) {
+            $courses = $user->teachingCourses()->with(['assignments' => function ($q) {
                 $q->withCount('submissions');
             }])->get();
         } elseif ($user->isStudent()) {
@@ -84,7 +87,7 @@ class SubmissionController extends Controller
             'submission_file' => 'required|file|mimes:pdf,doc,docx,zip|max:5000',
             'assignment_id' => 'required|exists:assignments,id',
         ]);
-        
+
         $assignment = Assignment::findOrFail($request->assignment_id);
 
         // 1. Store the file on the server (e.g., storage/app/public/submissions)
@@ -92,13 +95,15 @@ class SubmissionController extends Controller
         $filePath = $file->store('submissions', 'public');
 
         // 2. Create the submission record
-        Submission::create([
+        $newSubmission = Submission::create([
             'assignment_id' => $assignment->id,
             'student_id' => Auth::user()->Academic_ID, // Use the Academic_ID
             'file_path' => $filePath,
             'original_filename' => $file->getClientOriginalName(),
         ]);
-        
+
+        $this->recordLog('submitted', $newSubmission);
+
         return back()->with('success', 'Assignment submitted successfully!');
     }
 
@@ -107,23 +112,27 @@ class SubmissionController extends Controller
         // Authorization: Ensure user is the student who submitted OR the instructor of the course
         /** @var \App\Models\User $user */
         $user = Auth::user();
-        if ($user->isStudent() && $submission->student_id !== $user->Academic_ID) {
-            abort(403, 'Unauthorized');
-        }
-        if ($user->isInstructor() && $submission->assignment->course->instructor_id !== $user->Academic_ID) {
-            abort(403, 'Unauthorized');
-        }
+        $isStudent = $user->isStudent() && $submission->student_id === $user->Academic_ID;
+        $isInstructor = $user->isInstructor() && $submission->assignment->course->instructor_id === $user->Academic_ID;
+        $isAdmin = $user->isAdmin();
 
+        if (!$isAdmin && !$isStudent && !$isInstructor) {
+            abort(403, 'Unauthorized');
+        }
         $filePath = $submission->file_path;
 
+        // 2. File Existence Check
         if (!\Illuminate\Support\Facades\Storage::disk('public')->exists($filePath)) {
             return back()->with('error', 'File not found on server.');
         }
 
-        // Fallback name if original_filename is missing (for old submissions)
+        // 3. Filename Fallback
         $fileName = $submission->original_filename ?? 'submission_' . $submission->id . '.' . pathinfo($filePath, PATHINFO_EXTENSION);
 
-        return \Illuminate\Support\Facades\Storage::disk('public')->download($filePath, $fileName);
+        // 4. LOG THE ACTION (Execute the log method BEFORE the return)
+        // NOTE: This call is the correct location for the log.
+        $this->recordLog('downloaded', $submission);
+        return response()->download(\Illuminate\Support\Facades\Storage::disk('public')->path($filePath), $fileName);
     }
 
     /**
@@ -147,10 +156,10 @@ class SubmissionController extends Controller
      */
     public function update(Request $request, Submission $submission)
     {
-       // Add a check: if (!Auth::user()->isInstructor()) { abort(403); }
-        
+        // Add a check: if (!Auth::user()->isInstructor()) { abort(403); }
+
         $validated = $request->validate([
-            'grade' => 'required|numeric|min:0|max:'.$submission->assignment->max_score,
+            'grade' => 'required|numeric|min:0|max:' . $submission->assignment->max_score,
             'feedback' => 'nullable|string',
         ]);
 
@@ -160,6 +169,8 @@ class SubmissionController extends Controller
         }
 
         $submission->update($validated);
+
+        $this->recordLog('graded', $submission);
 
         return back()->with('success', 'Grade and feedback recorded successfully.');
     }
@@ -191,22 +202,24 @@ class SubmissionController extends Controller
      * Remove the specified resource from storage.
      */
     public function destroy($id)
-{
-    $submission = \App\Models\Submission::findOrFail($id);
-    
-    // 1. Security Check: Only the Course Instructor can delete
-    if (Auth::user()->Academic_ID != $submission->assignment->course->instructor_id) {
-        abort(403, 'Unauthorized action.');
+    {
+        $submission = \App\Models\Submission::findOrFail($id);
+
+        // 1. Security Check: Only the Course Instructor can delete
+        if (Auth::user()->Academic_ID != $submission->assignment->course->instructor_id) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        // 2. Delete the file from storage (cleanup)
+        if ($submission->file_path) {
+            Storage::disk('public')->delete($submission->file_path);
+        }
+
+        $this->recordLog('deleted', $submission);
+
+        // 3. Delete the record from database
+        $submission->delete();
+
+        return back()->with('success', 'Submission deleted successfully.');
     }
-
-    // 2. Delete the file from storage (cleanup)
-    if ($submission->file_path) {
-        Storage::disk('public')->delete($submission->file_path);
-    }
-
-    // 3. Delete the record from database
-    $submission->delete();
-
-    return back()->with('success', 'Submission deleted successfully.');
-}
 }
