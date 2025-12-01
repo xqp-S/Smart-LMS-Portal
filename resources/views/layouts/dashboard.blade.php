@@ -87,11 +87,13 @@
                 </div>
 
                 @yield('extra-content')
-
             </div>
         </div>
 
         @include('partials.footer')
+        
+        @include('partials.accessibility')
+        @include('partials.chatbot')
 
     </div>
 

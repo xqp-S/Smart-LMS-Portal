@@ -249,7 +249,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
 
-        Route::get('settings', fn() => 'Settings')->name('settings.index');
+        Route::get('settings', [\App\Http\Controllers\SettingController::class, 'index'])->name('settings.index');
+        Route::post('settings', [\App\Http\Controllers\SettingController::class, 'store'])->name('settings.store');
     });
 });
 

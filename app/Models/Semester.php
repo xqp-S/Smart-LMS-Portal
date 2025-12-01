@@ -25,6 +25,10 @@ class Semester extends Model
     // Helper to get active semester
     public static function getActive()
     {
+        $settingId = \App\Models\Setting::getValue('current_semester');
+        if ($settingId) {
+            return self::find($settingId);
+        }
         return self::where('is_active', true)->first();
     }
 }

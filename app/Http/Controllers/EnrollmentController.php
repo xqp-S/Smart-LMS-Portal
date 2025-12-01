@@ -40,6 +40,11 @@ class EnrollmentController extends Controller
         if (!$user->isStudent()) {
             abort(403, 'Only students can enroll in courses.');
         }
+
+        if (\App\Models\Setting::getValue('enrollment_open') !== '1') {
+            return back()->with('error', 'Course enrollment is currently closed.');
+        }
+
         if ($user->enrolledCourses()->where('course_id', $course->id)->exists()) {
             return back()->with('error', 'You are already enrolled in this course.');
         }
@@ -95,6 +100,11 @@ class EnrollmentController extends Controller
      */
     public function destroy(string $courseId)
     {
+        $dropDeadline = \App\Models\Setting::getValue('drop_deadline');
+        if ($dropDeadline && now()->gt(\Carbon\Carbon::parse($dropDeadline))) {
+            return back()->with('error', 'The deadline to drop courses has passed.');
+        }
+
         $user = Auth::user();
         $enrollment = Enrollment::where('student_id', $user->Academic_ID)
             ->where('course_id', $courseId)

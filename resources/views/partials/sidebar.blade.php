@@ -315,7 +315,7 @@
             </li>
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('admin.settings*') ? 'active' : '' }}"
-                    href="javascript:void(0);">
+                    href="{{ route('admin.settings.index') }}">
                     <i class="nav-icon fas fa-cog"></i>
                     <span>Settings</span>
                 </a>

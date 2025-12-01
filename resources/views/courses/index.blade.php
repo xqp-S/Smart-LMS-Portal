@@ -13,7 +13,7 @@
     {{-- Button for Student --}}
     @if (Auth::user()->isStudent())
         <a href="{{ route('courses.available') }}" class="btn btn-success text-white">
-            <i class="fas fa-plus-circle"></i> Add Course
+            <i class="fas fa-plus-circle"></i> Register a New Course
         </a>
     @endif
 @endsection

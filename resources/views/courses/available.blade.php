@@ -50,9 +50,15 @@
                                 <td class="text-center">
                                     <form action="{{ route('courses.enroll', $course->id) }}" method="POST">
                                         @csrf
-                                        <button class="btn btn-sm btn-success text-white">
-                                            <i class="fas fa-sign-in-alt me-1"></i> Enroll Now
-                                        </button>
+                                        @if(\App\Models\Setting::getValue('enrollment_open') == '1')
+                                            <button class="btn btn-sm btn-success text-white">
+                                                <i class="fas fa-sign-in-alt me-1"></i> Enroll Now
+                                            </button>
+                                        @else
+                                            <button class="btn btn-sm btn-secondary text-white" disabled>
+                                                <i class="fas fa-lock me-1"></i> Enrollment Closed
+                                            </button>
+                                        @endif
                                     </form>
                                 </td>
                             </tr>
