@@ -22,7 +22,7 @@ return new class extends Migration
             // The Instructor
             $table->foreignId('instructor_id')
             ->constrained('users', 'Academic_ID')->onDelete('cascade');
-
+            
             $table->timestamps();
         });
     }

@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::table('courses', function (Blueprint $table) {
             $table->integer('semester_id')->nullable()->after('department_id');
             $table->foreign('semester_id')->references('id')->on('semesters')->onDelete('cascade');
+            
         });
     }
 
