@@ -18,17 +18,32 @@ class UserController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        // Add a check: if (!Auth::user()->isAdmin()) { abort(403); }
         /** @var \App\Models\User $user */
-
         $user = Auth::user();
         if (!$user->isAdmin()) {
             abort(403, 'Unauthorized');
         }
 
-        $users = User::all();
+        $query = User::query();
+
+        // Search Filter
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('email', 'like', "%{$search}%")
+                  ->orWhere('Academic_ID', 'like', "%{$search}%");
+            });
+        }
+
+        // Role Filter
+        if ($request->filled('role')) {
+            $query->where('role', $request->role);
+        }
+
+        $users = $query->get();
 
         return view('users.index', compact('users'));
     }

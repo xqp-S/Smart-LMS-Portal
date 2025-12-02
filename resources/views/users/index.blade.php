@@ -11,7 +11,7 @@
 
 @section('content')
     <div class="card shadow-sm">
-        <div class="card-header bg-white">
+        <div class="card-header">
             <i class="fas fa-users me-2"></i> {{ __('messages.users_list') }}
         </div>
         <div class="card-body">
@@ -44,7 +44,7 @@
 
             <div class="table-responsive">
                 <table class="table table-hover mb-0 align-middle">
-                    <thead class="table-light">
+                    <thead>
                         <tr>
                             <th>{{ __('messages.id') }}</th>
                             <th>{{ __('messages.name') }}</th>

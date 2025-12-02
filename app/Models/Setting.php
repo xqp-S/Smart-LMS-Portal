@@ -6,18 +6,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class Setting extends Model
 {
-    protected $fillable = ['key', 'value'];
+    protected $fillable = ['name', 'value'];
 
-    public static function getValue($key, $default = null)
+    public static function getValue($name, $default = null)
     {
-        $setting = self::where('key', $key)->first();
+        $setting = self::where('name', $name)->first();
         return $setting ? $setting->value : $default;
     }
 
-    public static function setValue($key, $value)
+    public static function setValue($name, $value)
     {
         return self::updateOrCreate(
-            ['key' => $key],
+            ['name' => $name],
             ['value' => $value]
         );
     }

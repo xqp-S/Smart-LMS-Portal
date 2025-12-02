@@ -8,7 +8,7 @@ class SettingController extends Controller
 {
     public function index()
     {
-        $settings = \App\Models\Setting::all()->pluck('value', 'key');
+        $settings = \App\Models\Setting::all()->pluck('value', 'name');
         $semesters = \App\Models\Semester::orderBy('id', 'desc')->get();
         return view('admin.settings.index', compact('settings', 'semesters'));
     }
