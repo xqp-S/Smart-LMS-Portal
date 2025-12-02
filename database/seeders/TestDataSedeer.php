@@ -56,43 +56,9 @@ class TestDataSedeer extends Seeder
             
         ]);
 
-        // 3. Create Courses (Update to include department_id)
-        $course1 = Course::create([
-            'title' => 'Advanced Laravel',
-            'course_code' => 'CS501',
-            'instructor_id' => $instructor->Academic_ID,
-            'classroom' => 'Room 304',
-            'course_type' => 'theory',
-            'department_id' => $deptCS->id, // <--- Linked!
-        ]);
-
-        $course2 = Course::create([
-            'title' => 'Web Security',
-            'course_code' => 'CS502',
-            'instructor_id' => $instructor->Academic_ID,
-            'classroom' => 'Lab A',
-            'course_type' => 'lab',
-            'department_id' => $deptIT->id, // <--- Linked!
-        ]);
-        // 3. Enroll the Student in Course 1 (using the pivot table)
-        Enrollment::create([
-            'student_id' => $student->Academic_ID,
-            'course_id' => $course1->id,
-        ]);
-
-        $classrooms = [
-            'Room 101', 'Room 102', 'Room 103',
-            'Lab A', 'Lab B', 'Lab C',
-            'Lecture Hall 1', 'Lecture Hall 2',
-            'Auditorium', 'Online'
-        ];
-
-        foreach ($classrooms as $name) {
-            \App\Models\Classroom::firstOrCreate(['name' => $name]);
-        }
-
+        // 3. Create Semesters (Moved before courses)
         // Seed Fall 2025 (Active)
-        Semester::create([
+        $fall2025 = Semester::create([
             'id' => 251, // 25 (Year) + 1 (Fall)
             'name' => 'Fall 2025',
             'start_date' => '2025-09-01',
@@ -108,5 +74,43 @@ class TestDataSedeer extends Seeder
             'end_date' => '2026-05-30',
             'is_active' => false,
         ]);
+
+        // 4. Create Courses (Update to include department_id and semester_id)
+        $course1 = Course::create([
+            'title' => 'Advanced Laravel',
+            'course_code' => 'CS501',
+            'instructor_id' => $instructor->Academic_ID,
+            'classroom' => 'Room 304',
+            'course_type' => 'theory',
+            'department_id' => $deptCS->id,
+            'semester_id' => $fall2025->id, // <--- Linked!
+        ]);
+
+        $course2 = Course::create([
+            'title' => 'Web Security',
+            'course_code' => 'CS502',
+            'instructor_id' => $instructor->Academic_ID,
+            'classroom' => 'Lab A',
+            'course_type' => 'lab',
+            'department_id' => $deptIT->id,
+            'semester_id' => $fall2025->id, // <--- Linked!
+        ]);
+
+        // 5. Enroll the Student in Course 1 (using the pivot table)
+        Enrollment::create([
+            'student_id' => $student->Academic_ID,
+            'course_id' => $course1->id,
+        ]);
+
+        $classrooms = [
+            'Room 101', 'Room 102', 'Room 103',
+            'Lab A', 'Lab B', 'Lab C',
+            'Lecture Hall 1', 'Lecture Hall 2',
+            'Auditorium', 'Online'
+        ];
+
+        foreach ($classrooms as $name) {
+            \App\Models\Classroom::firstOrCreate(['name' => $name]);
+        }
     }    
 }
