@@ -58,7 +58,15 @@ use Illuminate\Support\Facades\Auth;
 
 */
 
+Route::get('lang/{locale}', function ($locale) {
+    if (! in_array($locale, ['en', 'ar'])) {
+        abort(400);
+    }
 
+    session(['locale' => $locale]);
+
+    return redirect()->back();
+})->name('lang.switch');
 
 Route::get('/', function () {
 

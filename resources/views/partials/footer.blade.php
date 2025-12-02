@@ -5,7 +5,7 @@
         &copy; 2025 creativeLabs.
     </div>
     <div class="ms-auto">
-        Powered by&nbsp;
+        {{ __('messages.powered_by') }}&nbsp;
         <a href="https://coreui.io/bootstrap/docs/">CoreUI UI Components</a>
     </div>
 </footer>

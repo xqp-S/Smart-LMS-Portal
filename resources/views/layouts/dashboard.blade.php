@@ -1,24 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'LMS Dashboard')</title>
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    {{-- CoreUI must be loaded AFTER Tailwind (app.css) to prevent style overrides --}}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.3.1/dist/css/coreui.min.css">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-
     @vite('resources/js/app.js')
+
+    <script>
+        (function() {
+            const THEME_STORAGE_KEY = 'coreui-free-vue-admin-template-theme';
+            const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+            if (storedTheme === 'dark' || (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.setAttribute('data-coreui-theme', 'dark');
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.setAttribute('data-coreui-theme', storedTheme || 'light');
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+
     @yield('styles')
 </head>
 <body class="d-flex">
     
     @include('partials.sidebar')
 
-<div class="wrapper d-flex flex-column min-vh-100 bg-light w-100">
+<div class="wrapper d-flex flex-column min-vh-100 bg-body flex-grow-1">
     
         @include('partials.header')
 
@@ -27,7 +41,7 @@
 
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <div>
-                        <h2 class="h4 mb-0 text-gray-800 d-flex align-items-center gap-2">
+                        <h2 class="h4 mb-0 text-body-emphasis d-flex align-items-center gap-2">
                             @yield('page-icon')
                             @yield('page-title', 'Dashboard')
                         </h2>
@@ -102,5 +116,38 @@
     <script src="https://cdn.jsdelivr.net/npm/simplebar@latest/dist/simplebar.min.js"></script>
 
     @yield('scripts')
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const headerToggler = document.getElementById('header-toggler');
+            const sidebarElement = document.getElementById('sidebar');
+            
+            if (headerToggler && sidebarElement) {
+                headerToggler.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    console.log('Sidebar toggler clicked');
+                    
+                    if (typeof coreui !== 'undefined') {
+                        // Use CoreUI API
+                        const sidebar = coreui.Sidebar.getOrCreateInstance(sidebarElement);
+                        sidebar.toggle();
+                        console.log('CoreUI sidebar toggled');
+                    } else {
+                        // Fallback if CoreUI is not loaded
+                        console.warn('CoreUI not defined, using fallback');
+                        if (window.getComputedStyle(sidebarElement).display === 'none') {
+                            sidebarElement.classList.add('show'); // Mobile
+                            sidebarElement.classList.remove('hide'); // Desktop
+                        } else {
+                            sidebarElement.classList.remove('show'); // Mobile
+                            sidebarElement.classList.add('hide'); // Desktop
+                        }
+                    }
+                });
+            } else {
+                console.error('Sidebar or toggler not found');
+            }
+        });
+    </script>
 </body>
 </html>

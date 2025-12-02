@@ -1,11 +1,11 @@
 @extends('layouts.dashboard')
 
-@section('page-title', 'Dashboard')
+@section('page-title', __('messages.dashboard'))
 
 @section('breadcrumb')
     <ol class="breadcrumb mb-0">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
-        <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('messages.home') }}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ __('messages.dashboard') }}</li>
     </ol>
 @endsection
 
@@ -16,11 +16,11 @@
                 <div class="card-body">
                     <div class="d-flex align-items-center">
                         <div>
-                            <div class="text-muted small">Courses</div>
+                            <div class="text-muted small">{{ __('messages.courses') }}</div>
                             <div class="h4 mb-0">{{ $coursesCount ?? 8 }}</div>
                         </div>
                         <div class="ms-auto">
-                            <span class="badge bg-primary rounded-pill">View</span>
+                            <span class="badge bg-primary rounded-pill">{{ __('messages.view') }}</span>
                         </div>
                     </div>
                 </div>
@@ -32,11 +32,11 @@
                 <div class="card-body">
                     <div class="d-flex align-items-center">
                         <div>
-                            <div class="text-muted small">Assignments</div>
+                            <div class="text-muted small">{{ __('messages.assignments') }}</div>
                             <div class="h4 mb-0">{{ $assignmentsCount ?? 27 }}</div>
                         </div>
                         <div class="ms-auto">
-                            <span class="badge bg-warning text-dark rounded-pill">Due</span>
+                            <span class="badge bg-warning text-dark rounded-pill">{{ __('messages.due') }}</span>
                         </div>
                     </div>
                 </div>
@@ -48,11 +48,11 @@
                 <div class="card-body">
                     <div class="d-flex align-items-center">
                         <div>
-                            <div class="text-muted small">Submissions</div>
+                            <div class="text-muted small">{{ __('messages.submissions') }}</div>
                             <div class="h4 mb-0">{{ $submissionsCount ?? 142 }}</div>
                         </div>
                         <div class="ms-auto">
-                            <span class="badge bg-success rounded-pill">Recent</span>
+                            <span class="badge bg-success rounded-pill">{{ __('messages.recent') }}</span>
                         </div>
                     </div>
                 </div>
@@ -64,11 +64,11 @@
                 <div class="card-body">
                     <div class="d-flex align-items-center">
                         <div>
-                            <div class="text-muted small">Users</div>
+                            <div class="text-muted small">{{ __('messages.users') }}</div>
                             <div class="h4 mb-0">{{ $usersCount ?? 56 }}</div>
                         </div>
                         <div class="ms-auto">
-                            <span class="badge bg-info text-dark rounded-pill">Members</span>
+                            <span class="badge bg-info text-dark rounded-pill">{{ __('messages.members') }}</span>
                         </div>
                     </div>
                 </div>
@@ -79,16 +79,16 @@
     <div class="row mt-4">
         <div class="col-12 col-lg-8">
             <div class="card">
-                <div class="card-header">Recent Activity</div>
+                <div class="card-header">{{ __('messages.recent_activity') }}</div>
                 <div class="card-body">
                     <div class="table-responsive">
                         <table class="table table-hover">
                             <thead>
                                 <tr>
-                                    <th>When</th>
-                                    <th>User</th>
-                                    <th>Action</th>
-                                    <th>Context</th>
+                                    <th>{{ __('messages.when') }}</th>
+                                    <th>{{ __('messages.user') }}</th>
+                                    <th>{{ __('messages.action') }}</th>
+                                    <th>{{ __('messages.context') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -113,32 +113,15 @@
 
         <div class="col-12 col-lg-4">
             <div class="card">
-                <div class="card-header">Quick Links</div>
+                <div class="card-header">{{ __('messages.quick_links') }}</div>
                 <div class="list-group list-group-flush">
-                    <a href="{{ route('courses.index') }}" class="list-group-item list-group-item-action">All Courses</a>
-                    <a href="{{ route('assignments.index') }}" class="list-group-item list-group-item-action">All Assignments</a>
-                    <a href="{{ route('submissions.index') }}" class="list-group-item list-group-item-action">Submissions</a>
-                    <a href="{{ route('materials.index') }}" class="list-group-item list-group-item-action">Materials</a>
+                    <a href="{{ route('courses.index') }}" class="list-group-item list-group-item-action">{{ __('messages.all_courses') }}</a>
+                    <a href="{{ route('assignments.index') }}" class="list-group-item list-group-item-action">{{ __('messages.all_assignments') }}</a>
+                    <a href="{{ route('submissions.index') }}" class="list-group-item list-group-item-action">{{ __('messages.submissions') }}</a>
+                    <a href="{{ route('materials.index') }}" class="list-group-item list-group-item-action">{{ __('messages.materials') }}</a>
                 </div>
             </div>
         </div>
     </div>
 
 @endsection
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
-
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900 dark:text-gray-100">
-                    {{ __("You're logged in!") }}
-                </div>
-            </div>
-        </div>
-    </div>
-</x-app-layout>

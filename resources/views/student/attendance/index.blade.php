@@ -1,7 +1,7 @@
 @extends('layouts.dashboard')
 
-@section('title', 'My Attendance')
-@section('page-title', 'My Attendance')
+@section('title', __('messages.my_attendance'))
+@section('page-title', __('messages.my_attendance'))
 
 @section('content')
 <div class="row">
@@ -10,7 +10,7 @@
         {{-- STATE 1: COURSE SELECTION --}}
         @if(!isset($selectedCourse))
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="mb-0">Select a Course to View Attendance</h4>
+                <h4 class="mb-0">{{ __('messages.select_course_attendance') }}</h4>
             </div>
 
             <div class="row">
@@ -27,7 +27,7 @@
                                 </p>
                                 <div class="d-flex justify-content-between align-items-center mt-auto">
                                     <a href="{{ route('student.attendance.index', ['course_id' => $course->id]) }}" class="btn btn-outline-primary btn-sm stretched-link">
-                                        View Attendance <i class="fas fa-arrow-right ms-1"></i>
+                                        {{ __('messages.view_attendance') }} <i class="fas fa-arrow-right ms-1"></i>
                                     </a>
                                 </div>
                             </div>
@@ -36,7 +36,7 @@
                 @empty
                     <div class="col-12">
                         <div class="alert alert-info text-center">
-                            <i class="fas fa-info-circle me-2"></i> You are not enrolled in any courses yet.
+                            <i class="fas fa-info-circle me-2"></i> {{ __('messages.not_enrolled_courses') }}
                         </div>
                     </div>
                 @endforelse
@@ -51,7 +51,7 @@
                     </a>
                     <h4 class="mb-0">
                         <span class="text-primary">{{ $selectedCourse->title }}</span> 
-                        <span class="text-muted fw-light">Attendance Record</span>
+                        <span class="text-muted fw-light">{{ __('messages.attendance_record') }}</span>
                     </h4>
                 </div>
             </div>
@@ -61,7 +61,7 @@
                     <div class="card bg-success text-white">
                         <div class="card-body text-center">
                             <h3 class="mb-0">{{ $stats['present'] }}</h3>
-                            <small>Present</small>
+                            <small>{{ __('messages.present') }}</small>
                         </div>
                     </div>
                 </div>
@@ -69,7 +69,7 @@
                     <div class="card bg-danger text-white">
                         <div class="card-body text-center">
                             <h3 class="mb-0">{{ $stats['absent'] }}</h3>
-                            <small>Absent</small>
+                            <small>{{ __('messages.absent') }}</small>
                         </div>
                     </div>
                 </div>
@@ -77,7 +77,7 @@
                     <div class="card bg-warning text-dark">
                         <div class="card-body text-center">
                             <h3 class="mb-0">{{ $stats['late'] }}</h3>
-                            <small>Late</small>
+                            <small>{{ __('messages.late') }}</small>
                         </div>
                     </div>
                 </div>
@@ -85,7 +85,7 @@
                     <div class="card bg-info text-white">
                         <div class="card-body text-center">
                             <h3 class="mb-0">{{ $stats['percentage'] }}%</h3>
-                            <small>Attendance Rate</small>
+                            <small>{{ __('messages.attendance_rate') }}</small>
                         </div>
                     </div>
                 </div>
@@ -97,9 +97,9 @@
                         <table class="table table-hover mb-0 align-middle">
                             <thead class="table-light">
                                 <tr>
-                                    <th>Date</th>
-                                    <th>Status</th>
-                                    <th>Notes</th>
+                                    <th>{{ __('messages.date') }}</th>
+                                    <th>{{ __('messages.status') }}</th>
+                                    <th>{{ __('messages.notes') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -111,13 +111,13 @@
                                         </td>
                                         <td>
                                             @if($record->status == 'present')
-                                                <span class="badge bg-success">Present</span>
+                                                <span class="badge bg-success">{{ __('messages.present') }}</span>
                                             @elseif($record->status == 'absent')
-                                                <span class="badge bg-danger">Absent</span>
+                                                <span class="badge bg-danger">{{ __('messages.absent') }}</span>
                                             @elseif($record->status == 'late')
-                                                <span class="badge bg-warning text-dark">Late</span>
+                                                <span class="badge bg-warning text-dark">{{ __('messages.late') }}</span>
                                             @elseif($record->status == 'excused')
-                                                <span class="badge bg-info text-dark">Excused</span>
+                                                <span class="badge bg-info text-dark">{{ __('messages.excused') }}</span>
                                             @endif
                                         </td>
                                         <td>
@@ -131,7 +131,7 @@
                                 @empty
                                     <tr>
                                         <td colspan="3" class="text-center py-5 text-muted">
-                                            No attendance records found for this course.
+                                            {{ __('messages.no_attendance_records') }}
                                         </td>
                                     </tr>
                                 @endforelse

@@ -1,7 +1,7 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Assignments')
-@section('page-title', 'All Assignments')
+@section('title', __('messages.assignments'))
+@section('page-title', __('messages.all_assignments'))
 
 @section('content')
     <div class="row">
@@ -10,10 +10,10 @@
             {{-- STATE 1: COURSE SELECTION LIST --}}
             @if(!isset($selectedCourse))
                 <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h4 class="mb-0">Select a Course</h4>
+                    <h4 class="mb-0">{{ __('messages.select_course') }}</h4>
                     @if (Auth::user()->isInstructor())
                         <a href="{{ route('assignments.create') }}" class="btn btn-primary">
-                            <i class="fas fa-plus me-1"></i> New Assignment
+                            <i class="fas fa-plus me-1"></i> {{ __('messages.new_assignment') }}
                         </a>
                     @endif
                 </div>
@@ -25,17 +25,17 @@
                                 <div class="card-body">
                                     <div class="d-flex justify-content-between align-items-start mb-2">
                                         <h5 class="card-title text-primary mb-0">{{ $course->title }}</h5>
-                                        <span class="badge bg-light text-dark border">{{ $course->course_code }}</span>
+                                        <span class="badge bg-secondary-subtle text-body-emphasis border">{{ $course->course_code }}</span>
                                     </div>
                                     <p class="card-text text-muted small mb-3">
                                         {{ Str::limit($course->description, 80) }}
                                     </p>
                                     <div class="d-flex justify-content-between align-items-center mt-auto">
                                         <span class="text-muted small">
-                                            <i class="fas fa-tasks me-1"></i> {{ $course->assignments_count ?? $course->assignments->count() }} Assignments
+                                            <i class="fas fa-tasks me-1"></i> {{ $course->assignments_count ?? $course->assignments->count() }} {{ __('messages.assignments') }}
                                         </span>
                                         <a href="{{ route('assignments.index', ['course_id' => $course->id]) }}" class="btn btn-outline-primary btn-sm stretched-link">
-                                            View Assignments <i class="fas fa-arrow-right ms-1"></i>
+                                            {{ __('messages.view_assignments') }} <i class="fas fa-arrow-right ms-1"></i>
                                         </a>
                                     </div>
                                 </div>
@@ -44,7 +44,7 @@
                     @empty
                         <div class="col-12">
                             <div class="alert alert-info text-center">
-                                <i class="fas fa-info-circle me-2"></i> No courses found.
+                                <i class="fas fa-info-circle me-2"></i> {{ __('messages.no_courses_found') }}
                             </div>
                         </div>
                     @endforelse
@@ -55,16 +55,16 @@
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <div>
                         <a href="{{ route('assignments.index') }}" class="text-decoration-none text-muted small mb-1 d-block">
-                            <i class="fas fa-arrow-left me-1"></i> Back to Courses
+                            <i class="fas fa-arrow-left me-1"></i> {{ __('messages.back_to_courses') }}
                         </a>
                         <h4 class="mb-0">
                             <span class="text-primary">{{ $selectedCourse->title }}</span> 
-                            <span class="text-muted fw-light">Assignments</span>
+                            <span class="text-muted fw-light">{{ __('messages.assignments') }}</span>
                         </h4>
                     </div>
                     @if (Auth::user()->isInstructor())
                         <a href="{{ route('assignments.create', ['course_id' => $selectedCourse->id]) }}" class="btn btn-primary">
-                            <i class="fas fa-plus me-1"></i> New Assignment
+                            <i class="fas fa-plus me-1"></i> {{ __('messages.new_assignment') }}
                         </a>
                     @endif
                 </div>
@@ -73,12 +73,12 @@
                     <div class="card-body p-0">
                         <div class="table-responsive">
                             <table class="table table-hover mb-0 align-middle">
-                                <thead class="table-light">
+                                <thead>
                                     <tr>
-                                        <th style="width: 40%;">Title</th>
-                                        <th style="width: 25%;">Due Date</th>
-                                        <th style="width: 15%;">Max Score</th>
-                                        <th style="width: 20%;">Action</th>
+                                        <th style="width: 40%;">{{ __('messages.title') }}</th>
+                                        <th style="width: 25%;">{{ __('messages.due_date') }}</th>
+                                        <th style="width: 15%;">{{ __('messages.max_score') }}</th>
+                                        <th style="width: 20%;">{{ __('messages.action') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -99,19 +99,19 @@
                                                 </div>
                                             </td>
                                             <td>
-                                                <span class="badge bg-light text-dark border">{{ $assignment->max_score }} pts</span>
+                                                <span class="badge bg-secondary-subtle text-body-emphasis border">{{ $assignment->max_score }} pts</span>
                                             </td>
                                             <td>
                                                 <a href="{{ route('assignments.show', $assignment->id) }}"
                                                     class="btn btn-sm btn-outline-primary">
-                                                    View Details
+                                                    {{ __('messages.view_details') }}
                                                 </a>
                                                 @if(Auth::user()->isInstructor())
                                                     <a href="{{ route('submissions.index', ['course_id' => $selectedCourse->id, 'assignment_id' => $assignment->id]) }}"
                                                         class="btn btn-sm btn-outline-success ms-1">
-                                                        View Submissions
+                                                        {{ __('messages.view_submissions') }}
                                                     </a>
-                                                    <form action="{{ route('assignments.destroy', $assignment->id) }}" method="POST" class="d-inline-block ms-1" onsubmit="return confirm('Are you sure you want to delete this assignment? This cannot be undone.');">
+                                                    <form action="{{ route('assignments.destroy', $assignment->id) }}" method="POST" class="d-inline-block ms-1" onsubmit="return confirm('{{ __('messages.delete_assignment_confirm') }}');">
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="submit" class="btn btn-sm btn-outline-danger">
@@ -125,7 +125,7 @@
                                         <tr>
                                             <td colspan="4" class="text-center py-5 text-muted">
                                                 <div class="mb-2"><i class="fas fa-clipboard-list fa-2x text-gray-300"></i></div>
-                                                No assignments found for this course.
+                                                {{ __('messages.no_assignments_found') }}
                                             </td>
                                         </tr>
                                     @endforelse

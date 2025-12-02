@@ -1,18 +1,18 @@
 {{-- dashboard/admin/home.blade.php --}}
 @extends('layouts.dashboard')
-@section('title', 'Admin Dashboard')
+@section('title', __('messages.admin_dashboard'))
 
 @section('content')
 <div class="row">
-    <div class="col-md-3"><div class="card text-white bg-primary mb-3"><div class="card-body"><h5>Total Users</h5><p>{{ $usersCount ?? 0 }}</p></div></div></div>
-    <div class="col-md-3"><div class="card text-white bg-success mb-3"><div class="card-body"><h5>Students</h5><p>{{ $studentsCount ?? 0 }}</p></div></div></div>
-    <div class="col-md-3"><div class="card text-white bg-warning mb-3"><div class="card-body"><h5>Teachers</h5><p>{{ $teachersCount ?? 0 }}</p></div></div></div>
-    <div class="col-md-3"><div class="card text-white bg-danger mb-3"><div class="card-body"><h5>Courses</h5><p>{{ $coursesCount ?? 0 }}</p></div></div></div>
+    <div class="col-md-3"><div class="card text-white bg-primary mb-3"><div class="card-body"><h5>{{ __('messages.total_users') }}</h5><p>{{ $usersCount ?? 0 }}</p></div></div></div>
+    <div class="col-md-3"><div class="card text-white bg-success mb-3"><div class="card-body"><h5>{{ __('messages.students') }}</h5><p>{{ $studentsCount ?? 0 }}</p></div></div></div>
+    <div class="col-md-3"><div class="card text-white bg-warning mb-3"><div class="card-body"><h5>{{ __('messages.teachers') }}</h5><p>{{ $teachersCount ?? 0 }}</p></div></div></div>
+    <div class="col-md-3"><div class="card text-white bg-danger mb-3"><div class="card-body"><h5>{{ __('messages.courses') }}</h5><p>{{ $coursesCount ?? 0 }}</p></div></div></div>
 </div>
 
 {{-- Chart Example --}}
 <div class="card mt-4">
-    <div class="card-header">User Growth</div>
+    <div class="card-header">{{ __('messages.user_growth') }}</div>
     <div class="card-body">
         <canvas id="usersChart" height="100"></canvas>
     </div>
@@ -28,7 +28,7 @@ new Chart(ctx, {
     data: {
         labels: {!! json_encode($userGrowth['months'] ?? []) !!},
         datasets: [{
-            label: 'New Users',
+            label: '{{ __('messages.new_users') }}',
             data: {!! json_encode($userGrowth['counts'] ?? []) !!},
             borderColor: 'rgba(54, 162, 235, 1)',
             backgroundColor: 'rgba(54, 162, 235, 0.2)',

@@ -1,14 +1,14 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Edit Semester')
-@section('page-title', 'Edit Semester')
+@section('title', __('messages.edit_semester'))
+@section('page-title', __('messages.edit_semester'))
 
 @section('content')
     <div class="row justify-content-center">
         <div class="col-md-6">
             <div class="card shadow-sm">
                 <div class="card-header bg-warning text-dark">
-                    <i class="fas fa-edit me-2"></i> Edit Semester: {{ $semester->name }}
+                    <i class="fas fa-edit me-2"></i> {{ __('messages.edit_semester') }}: {{ $semester->name }}
                 </div>
                 <div class="card-body">
                     
@@ -27,36 +27,36 @@
                         @method('PUT')
 
                         <div class="mb-3">
-                            <label class="form-label fw-bold">Semester ID</label>
+                            <label class="form-label fw-bold">{{ __('messages.semester_id') }}</label>
                             <input type="text" class="form-control" value="{{ $semester->id }}" disabled>
-                            <div class="form-text">ID cannot be changed.</div>
+                            <div class="form-text">{{ __('messages.id_cannot_be_changed') }}</div>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label fw-bold">Name</label>
+                            <label class="form-label fw-bold">{{ __('messages.name') }}</label>
                             <input type="text" name="name" class="form-control" value="{{ $semester->name }}" required>
                         </div>
 
                         <div class="row mb-3">
                             <div class="col-md-6">
-                                <label class="form-label fw-bold">Start Date</label>
+                                <label class="form-label fw-bold">{{ __('messages.start_date') }}</label>
                                 <input type="date" name="start_date" class="form-control" value="{{ $semester->start_date->format('Y-m-d') }}" required>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label fw-bold">End Date</label>
+                                <label class="form-label fw-bold">{{ __('messages.end_date') }}</label>
                                 <input type="date" name="end_date" class="form-control" value="{{ $semester->end_date->format('Y-m-d') }}" required>
                             </div>
                         </div>
 
                         <div class="mb-3 form-check">
                             <input type="checkbox" class="form-check-input" name="is_active" id="is_active" value="1" {{ $semester->is_active ? 'checked' : '' }}>
-                            <label class="form-check-label fw-bold" for="is_active">Set as Active Semester</label>
-                            <div class="form-text text-warning">Setting this to active will deactivate any other active semester.</div>
+                            <label class="form-check-label fw-bold" for="is_active">{{ __('messages.set_active_semester') }}</label>
+                            <div class="form-text text-warning">{{ __('messages.set_active_help') }}</div>
                         </div>
 
                         <div class="d-flex justify-content-between mt-4">
-                            <a href="{{ route('semesters.index') }}" class="btn btn-secondary">Cancel</a>
-                            <button type="submit" class="btn btn-warning">Update Semester</button>
+                            <a href="{{ route('semesters.index') }}" class="btn btn-secondary">{{ __('messages.cancel') }}</a>
+                            <button type="submit" class="btn btn-warning">{{ __('messages.update_semester') }}</button>
                         </div>
                     </form>
                 </div>

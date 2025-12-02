@@ -1,7 +1,7 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Instructor Dashboard')
-@section('page-title', 'Welcome back, ' . Auth::user()->name . '!')
+@section('title', __('messages.instructor_dashboard'))
+@section('page-title', __('messages.welcome_back', ['name' => Auth::user()->name]))
 
 @section('content')
 <div class="row g-4 mb-4">
@@ -13,7 +13,7 @@
                     <i class="fas fa-chalkboard-teacher fa-3x opacity-50"></i>
                 </div>
                 <div>
-                    <h5 class="card-title mb-0">My Courses</h5>
+                    <h5 class="card-title mb-0">{{ __('messages.my_courses') }}</h5>
                     <h2 class="mb-0">{{ $coursesCount }}</h2>
                 </div>
             </div>
@@ -27,7 +27,7 @@
                     <i class="fas fa-users fa-3x opacity-50"></i>
                 </div>
                 <div>
-                    <h5 class="card-title mb-0">Total Students</h5>
+                    <h5 class="card-title mb-0">{{ __('messages.total_students') }}</h5>
                     <h2 class="mb-0">{{ $totalStudents }}</h2>
                 </div>
             </div>
@@ -41,7 +41,7 @@
                     <i class="fas fa-inbox fa-3x opacity-50"></i>
                 </div>
                 <div>
-                    <h5 class="card-title mb-0">To Grade</h5>
+                    <h5 class="card-title mb-0">{{ __('messages.to_grade') }}</h5>
                     <h2 class="mb-0">{{ $pendingSubmissions->count() }}</h2>
                 </div>
             </div>
@@ -55,7 +55,7 @@
                     <i class="fas fa-clock fa-3x opacity-50"></i>
                 </div>
                 <div>
-                    <h5 class="card-title mb-0">Upcoming Due</h5>
+                    <h5 class="card-title mb-0">{{ __('messages.upcoming_due') }}</h5>
                     <h2 class="mb-0">{{ $upcomingDeadlines->count() }}</h2>
                 </div>
             </div>
@@ -68,18 +68,18 @@
     <div class="col-md-8 mb-4">
         <div class="card shadow-sm h-100">
             <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                <h5 class="mb-0"><i class="fas fa-tasks text-warning me-2"></i> Needs Grading</h5>
-                <a href="{{ route('submissions.index') }}" class="btn btn-sm btn-outline-warning">View All</a>
+                <h5 class="mb-0"><i class="fas fa-tasks text-warning me-2"></i> {{ __('messages.needs_grading') }}</h5>
+                <a href="{{ route('submissions.index') }}" class="btn btn-sm btn-outline-warning">{{ __('messages.view_all') }}</a>
             </div>
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
                         <thead class="table-light">
                             <tr>
-                                <th>Assignment</th>
-                                <th>Student</th>
-                                <th>Submitted</th>
-                                <th>Action</th>
+                                <th>{{ __('messages.assignment') }}</th>
+                                <th>{{ __('messages.student') }}</th>
+                                <th>{{ __('messages.submitted') }}</th>
+                                <th>{{ __('messages.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -102,7 +102,7 @@
                                     </td>
                                     <td>
                                         <a href="{{ route('submissions.show', $submission->id) }}" class="btn btn-sm btn-primary">
-                                            Grade
+                                            {{ __('messages.grade') }}
                                         </a>
                                     </td>
                                 </tr>
@@ -110,7 +110,7 @@
                                 <tr>
                                     <td colspan="4" class="text-center py-4 text-muted">
                                         <i class="fas fa-check-circle text-success fa-2x mb-2"></i>
-                                        <p class="mb-0">All caught up! No pending submissions.</p>
+                                        <p class="mb-0">{{ __('messages.all_caught_up') }}</p>
                                     </td>
                                 </tr>
                             @endforelse
@@ -125,7 +125,7 @@
     <div class="col-md-4 mb-4">
         <div class="card shadow-sm h-100">
             <div class="card-header bg-white py-3">
-                <h5 class="mb-0"><i class="fas fa-hourglass-half text-info me-2"></i> Upcoming Deadlines</h5>
+                <h5 class="mb-0"><i class="fas fa-hourglass-half text-info me-2"></i> {{ __('messages.upcoming_deadlines') }}</h5>
             </div>
             <div class="card-body p-0">
                 <div class="list-group list-group-flush">
@@ -139,18 +139,18 @@
                             </div>
                             <p class="mb-1 small text-muted">{{ $assignment->course->course_code }}</p>
                             <small class="text-muted">
-                                <i class="fas fa-file-alt me-1"></i> {{ $assignment->submissions->count() }} submitted
+                                <i class="fas fa-file-alt me-1"></i> {{ $assignment->submissions->count() }} {{ __('messages.submitted') }}
                             </small>
                         </div>
                     @empty
                         <div class="p-4 text-center text-muted">
-                            <p class="mb-0">No upcoming deadlines.</p>
+                            <p class="mb-0">{{ __('messages.no_upcoming_deadlines') }}</p>
                         </div>
                     @endforelse
                 </div>
             </div>
             <div class="card-footer bg-white text-center">
-                <a href="{{ route('assignments.index') }}" class="text-decoration-none small">Manage Assignments</a>
+                <a href="{{ route('assignments.index') }}" class="text-decoration-none small">{{ __('messages.manage_assignments') }}</a>
             </div>
         </div>
     </div>

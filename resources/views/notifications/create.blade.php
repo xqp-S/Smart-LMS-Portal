@@ -1,14 +1,14 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Send Global Notice')
-@section('page-title', 'Send Global Notice')
+@section('title', __('messages.send_global_notice'))
+@section('page-title', __('messages.send_global_notice'))
 
 @section('content')
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card shadow-sm">
                 <div class="card-header bg-primary text-white">
-                    <i class="fas fa-paper-plane me-2"></i> Compose Notice
+                    <i class="fas fa-paper-plane me-2"></i> {{ __('messages.compose_notice') }}
                 </div>
                 <div class="card-body">
                     
@@ -32,21 +32,21 @@
                         @csrf
 
                         <div class="mb-3">
-                            <label class="form-label fw-bold">Subject</label>
-                            <input type="text" name="subject" class="form-control" placeholder="Important Announcement..." required>
+                            <label class="form-label fw-bold">{{ __('messages.subject') }}</label>
+                            <input type="text" name="subject" class="form-control" placeholder="{{ __('messages.important_announcement_placeholder') }}" required>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label fw-bold">Message</label>
-                            <textarea name="message" class="form-control" rows="5" placeholder="Write your message here..." required></textarea>
+                            <label class="form-label fw-bold">{{ __('messages.message') }}</label>
+                            <textarea name="message" class="form-control" rows="5" placeholder="{{ __('messages.write_message_placeholder') }}" required></textarea>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label fw-bold">Recipients</label>
+                            <label class="form-label fw-bold">{{ __('messages.recipients') }}</label>
                             <div class="card p-3 bg-light" style="max-height: 300px; overflow-y: auto;">
                                 <div class="form-check mb-2">
                                     <input class="form-check-input" type="checkbox" id="selectAll" onclick="toggleSelectAll(this)">
-                                    <label class="form-check-label fw-bold" for="selectAll">Select All Users</label>
+                                    <label class="form-check-label fw-bold" for="selectAll">{{ __('messages.select_all_users') }}</label>
                                 </div>
                                 <hr>
                                 @foreach($users as $user)
@@ -60,13 +60,13 @@
                                     </div>
                                 @endforeach
                             </div>
-                            <div class="form-text">Select at least one recipient.</div>
+                            <div class="form-text">{{ __('messages.select_recipient_help') }}</div>
                         </div>
 
                         <div class="d-flex justify-content-between mt-4">
-                            <a href="{{ route('dashboard') }}" class="btn btn-secondary">Cancel</a>
+                            <a href="{{ route('dashboard') }}" class="btn btn-secondary">{{ __('messages.cancel') }}</a>
                             <button type="submit" class="btn btn-primary text-white">
-                                <i class="fas fa-paper-plane me-1"></i> Send Notice
+                                <i class="fas fa-paper-plane me-1"></i> {{ __('messages.send_notice') }}
                             </button>
                         </div>
                     </form>

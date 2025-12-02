@@ -1,7 +1,7 @@
 @extends('layouts.dashboard')
 
-@section('title', 'My Students')
-@section('page-title', 'Student Roster')
+@section('title', __('messages.my_students'))
+@section('page-title', __('messages.student_roster'))
 
 @section('content')
 <div class="row">
@@ -10,7 +10,7 @@
         {{-- STATE 1: COURSE SELECTION --}}
         @if(!isset($selectedCourse))
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="mb-0">Select a Course to View Students</h4>
+                <h4 class="mb-0">{{ __('messages.select_course_students') }}</h4>
             </div>
 
             <div class="row">
@@ -27,10 +27,10 @@
                                 </p>
                                 <div class="d-flex justify-content-between align-items-center mt-auto">
                                     <span class="text-muted small">
-                                        <i class="fas fa-users me-1"></i> {{ $course->students->count() }} Students
+                                        <i class="fas fa-users me-1"></i> {{ $course->students->count() }} {{ __('messages.students_count') }}
                                     </span>
                                     <a href="{{ route('teacher.students.index', ['course_id' => $course->id]) }}" class="btn btn-outline-primary btn-sm stretched-link">
-                                        View Roster <i class="fas fa-arrow-right ms-1"></i>
+                                        {{ __('messages.view_roster') }} <i class="fas fa-arrow-right ms-1"></i>
                                     </a>
                                 </div>
                             </div>
@@ -39,7 +39,7 @@
                 @empty
                     <div class="col-12">
                         <div class="alert alert-info text-center">
-                            <i class="fas fa-info-circle me-2"></i> You are not teaching any courses yet.
+                            <i class="fas fa-info-circle me-2"></i> {{ __('messages.not_teaching_courses') }}
                         </div>
                     </div>
                 @endforelse
@@ -50,11 +50,11 @@
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
                     <a href="{{ route('teacher.students.index') }}" class="text-decoration-none text-muted small mb-1 d-block">
-                        <i class="fas fa-arrow-left me-1"></i> Back to Courses
+                        <i class="fas fa-arrow-left me-1"></i> {{ __('messages.back_to_courses') }}
                     </a>
                     <h4 class="mb-0">
                         <span class="text-primary">{{ $selectedCourse->title }}</span> 
-                        <span class="text-muted fw-light">Students</span>
+                        <span class="text-muted fw-light">{{ __('messages.students') }}</span>
                     </h4>
                 </div>
             </div>
@@ -65,10 +65,10 @@
                         <table class="table table-hover mb-0 align-middle">
                             <thead class="table-light">
                                 <tr>
-                                    <th>Name</th>
-                                    <th>Academic ID</th>
-                                    <th>Email</th>
-                                    <th>Enrolled On</th>
+                                    <th>{{ __('messages.name') }}</th>
+                                    <th>{{ __('messages.academic_id') }}</th>
+                                    <th>{{ __('messages.email') }}</th>
+                                    <th>{{ __('messages.enrolled_on') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -81,7 +81,7 @@
                                                 </div>
                                                 <div>
                                                     <div class="fw-bold">{{ $student->name }}</div>
-                                                    <div class="small text-muted">Student</div>
+                                                    <div class="small text-muted">{{ __('messages.student') }}</div>
                                                 </div>
                                             </div>
                                         </td>
@@ -98,7 +98,7 @@
                                 @empty
                                     <tr>
                                         <td colspan="4" class="text-center py-5 text-muted">
-                                            No students enrolled in this course yet.
+                                            {{ __('messages.no_students_enrolled_yet') }}
                                         </td>
                                     </tr>
                                 @endforelse

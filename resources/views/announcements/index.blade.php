@@ -1,7 +1,7 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Announcements')
-@section('page-title', 'Announcements')
+@section('title', __('messages.announcements'))
+@section('page-title', __('messages.announcements'))
 
 @section('content')
 <div class="row">
@@ -10,7 +10,7 @@
         {{-- STATE 1: COURSE SELECTION LIST --}}
         @if(!isset($selectedCourse))
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="mb-0">Select a Course</h4>
+                <h4 class="mb-0">{{ __('messages.select_course_announcement') }}</h4>
             </div>
 
             <div class="row">
@@ -28,13 +28,13 @@
                                 <div class="d-flex justify-content-between align-items-center mt-auto">
                                     <span class="text-muted small">
                                         <i class="fas fa-bullhorn me-1"></i> 
-                                        {{ $course->announcements_count ?? $course->announcements->count() }} Announcements
+                                        {{ $course->announcements_count ?? $course->announcements->count() }} {{ __('messages.announcements') }}
                                         @if(Auth::user()->isStudent() && isset($course->unread_announcements_count) && $course->unread_announcements_count > 0)
                                             <span class="badge bg-danger ms-1">{{ $course->unread_announcements_count }} New</span>
                                         @endif
                                     </span>
                                     <a href="{{ route('announcements.index', ['course_id' => $course->id]) }}" class="btn btn-outline-primary btn-sm stretched-link">
-                                        View Announcements <i class="fas fa-arrow-right ms-1"></i>
+                                        {{ __('messages.view_announcements') }} <i class="fas fa-arrow-right ms-1"></i>
                                     </a>
                                 </div>
                             </div>
@@ -43,7 +43,7 @@
                 @empty
                     <div class="col-12">
                         <div class="alert alert-info text-center">
-                            <i class="fas fa-info-circle me-2"></i> No courses found.
+                            <i class="fas fa-info-circle me-2"></i> {{ __('messages.no_courses_found') }}
                         </div>
                     </div>
                 @endforelse
@@ -54,16 +54,16 @@
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
                     <a href="{{ route('announcements.index') }}" class="text-decoration-none text-muted small mb-1 d-block">
-                        <i class="fas fa-arrow-left me-1"></i> Back to Courses
+                        <i class="fas fa-arrow-left me-1"></i> {{ __('messages.back_to_courses') }}
                     </a>
                     <h4 class="mb-0">
                         <span class="text-primary">{{ $selectedCourse->title }}</span> 
-                        <span class="text-muted fw-light">Announcements</span>
+                        <span class="text-muted fw-light">{{ __('messages.announcements') }}</span>
                     </h4>
                 </div>
                 @if (Auth::user()->isInstructor())
                     <button class="btn btn-primary" data-coreui-toggle="modal" data-coreui-target="#createAnnouncementModal">
-                        <i class="fas fa-plus me-1"></i> New Announcement
+                        <i class="fas fa-plus me-1"></i> {{ __('messages.new_announcement') }}
                     </button>
 
                     {{-- Create Announcement Modal --}}
@@ -74,22 +74,22 @@
                                 <input type="hidden" name="course_id" value="{{ $selectedCourse->id }}">
                                 <div class="modal-content">
                                     <div class="modal-header">
-                                        <h5 class="modal-title">Post Announcement</h5>
+                                        <h5 class="modal-title">{{ __('messages.post_announcement') }}</h5>
                                         <button type="button" class="btn-close" data-coreui-dismiss="modal"></button>
                                     </div>
                                     <div class="modal-body">
                                         <div class="mb-3">
-                                            <label class="form-label">Title</label>
+                                            <label class="form-label">{{ __('messages.title') }}</label>
                                             <input type="text" name="title" class="form-control" required>
                                         </div>
                                         <div class="mb-3">
-                                            <label class="form-label">Content</label>
+                                            <label class="form-label">{{ __('messages.content') }}</label>
                                             <textarea name="content" class="form-control" rows="5" required></textarea>
                                         </div>
                                     </div>
                                     <div class="modal-footer">
-                                        <button type="button" class="btn btn-secondary" data-coreui-dismiss="modal">Cancel</button>
-                                        <button type="submit" class="btn btn-primary">Post</button>
+                                        <button type="button" class="btn btn-secondary" data-coreui-dismiss="modal">{{ __('messages.cancel') }}</button>
+                                        <button type="submit" class="btn btn-primary">{{ __('messages.post') }}</button>
                                     </div>
                                 </div>
                             </form>
@@ -106,7 +106,7 @@
                                 <div class="d-flex justify-content-between align-items-start">
                                     <h5 class="card-title text-primary mb-1">{{ $announcement->title }}</h5>
                                     @if(Auth::user()->isInstructor())
-                                        <form action="{{ route('announcements.destroy', $announcement->id) }}" method="POST" onsubmit="return confirm('Are you sure?');">
+                                        <form action="{{ route('announcements.destroy', $announcement->id) }}" method="POST" onsubmit="return confirm('{{ __('messages.are_you_sure') }}');">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-link text-danger p-0">
@@ -116,7 +116,7 @@
                                     @endif
                                 </div>
                                 <h6 class="card-subtitle mb-3 text-muted small">
-                                    Posted {{ $announcement->created_at->diffForHumans() }}
+                                    {{ __('messages.posted') }} {{ $announcement->created_at->diffForHumans() }}
                                 </h6>
                                 <p class="card-text" style="white-space: pre-wrap;">{{ $announcement->content }}</p>
                             </div>
@@ -124,7 +124,7 @@
                     @empty
                         <div class="alert alert-light text-center border py-5">
                             <div class="mb-2"><i class="fas fa-bullhorn fa-2x text-gray-300"></i></div>
-                            <p class="mb-0 text-muted">No announcements posted yet.</p>
+                            <p class="mb-0 text-muted">{{ __('messages.no_announcements_posted') }}</p>
                         </div>
                     @endforelse
                 </div>

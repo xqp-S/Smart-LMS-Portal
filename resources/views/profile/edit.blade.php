@@ -1,7 +1,7 @@
 @extends('layouts.dashboard')
 
-@section('title', 'My Profile')
-@section('page-title', 'My Profile')
+@section('title', __('messages.my_profile'))
+@section('page-title', __('messages.my_profile'))
 
 @section('content')
 <div class="row">
@@ -22,7 +22,7 @@
                         <i class="fas fa-envelope text-muted me-2"></i> {{ $user->email }}
                     </div>
                     <div class="mb-2">
-                        <i class="fas fa-calendar-alt text-muted me-2"></i> Joined {{ $user->created_at->format('M Y') }}
+                        <i class="fas fa-calendar-alt text-muted me-2"></i> {{ __('messages.joined') }} {{ $user->created_at->format('M Y') }}
                     </div>
                 </div>
             </div>
@@ -33,7 +33,7 @@
         {{-- Update Profile Info --}}
         <div class="card shadow-sm mb-4">
             <div class="card-header bg-white py-3">
-                <h5 class="mb-0"><i class="fas fa-user-edit me-2"></i> Update Information</h5>
+                <h5 class="mb-0"><i class="fas fa-user-edit me-2"></i> {{ __('messages.update_information') }}</h5>
             </div>
             <div class="card-body">
                 @include('profile.partials.update-profile-information-form')
@@ -43,7 +43,7 @@
         {{-- Update Password --}}
         <div class="card shadow-sm mb-4">
             <div class="card-header bg-white py-3">
-                <h5 class="mb-0"><i class="fas fa-lock me-2"></i> Change Password</h5>
+                <h5 class="mb-0"><i class="fas fa-lock me-2"></i> {{ __('messages.change_password') }}</h5>
             </div>
             <div class="card-body">
                 @include('profile.partials.update-password-form')

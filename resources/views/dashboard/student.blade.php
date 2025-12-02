@@ -1,7 +1,7 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Student Dashboard')
-@section('page-title', 'Welcome back, ' . Auth::user()->name . '!')
+@section('title', __('messages.student_dashboard'))
+@section('page-title', __('messages.welcome_back', ['name' => Auth::user()->name]))
 
 @section('content')
 <div class="row g-4 mb-4">
@@ -13,7 +13,7 @@
                     <i class="fas fa-book-open fa-3x opacity-50"></i>
                 </div>
                 <div>
-                    <h5 class="card-title mb-0">Enrolled Courses</h5>
+                    <h5 class="card-title mb-0">{{ __('messages.enrolled_courses') }}</h5>
                     <h2 class="mb-0">{{ $coursesCount }}</h2>
                 </div>
             </div>
@@ -27,7 +27,7 @@
                     <i class="fas fa-clock fa-3x opacity-50"></i>
                 </div>
                 <div>
-                    <h5 class="card-title mb-0">Upcoming Due</h5>
+                    <h5 class="card-title mb-0">{{ __('messages.upcoming_due') }}</h5>
                     <h2 class="mb-0">{{ $upcomingAssignments->count() }}</h2>
                 </div>
             </div>
@@ -41,7 +41,7 @@
                     <i class="fas fa-check-circle fa-3x opacity-50"></i>
                 </div>
                 <div>
-                    <h5 class="card-title mb-0">Recent Grades</h5>
+                    <h5 class="card-title mb-0">{{ __('messages.recent_grades') }}</h5>
                     <h2 class="mb-0">{{ $recentGrades->count() }}</h2>
                 </div>
             </div>
@@ -54,8 +54,8 @@
     <div class="col-md-6 mb-4">
         <div class="card shadow-sm h-100">
             <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                <h5 class="mb-0"><i class="fas fa-calendar-alt text-primary me-2"></i> Upcoming Assignments</h5>
-                <a href="{{ route('assignments.index') }}" class="btn btn-sm btn-outline-primary">View All</a>
+                <h5 class="mb-0"><i class="fas fa-calendar-alt text-primary me-2"></i> {{ __('messages.upcoming_assignments') }}</h5>
+                <a href="{{ route('assignments.index') }}" class="btn btn-sm btn-outline-primary">{{ __('messages.view_all') }}</a>
             </div>
             <div class="card-body p-0">
                 <div class="list-group list-group-flush">
@@ -72,7 +72,7 @@
                     @empty
                         <div class="p-4 text-center text-muted">
                             <i class="fas fa-smile fa-2x mb-2"></i>
-                            <p class="mb-0">No upcoming assignments!</p>
+                            <p class="mb-0">{{ __('messages.no_upcoming_assignments') }}</p>
                         </div>
                     @endforelse
                 </div>
@@ -84,8 +84,8 @@
     <div class="col-md-6 mb-4">
         <div class="card shadow-sm h-100">
             <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                <h5 class="mb-0"><i class="fas fa-chart-line text-success me-2"></i> Recent Feedback</h5>
-                <a href="{{ route('student.grades.index') }}" class="btn btn-sm btn-outline-success">View Grades</a>
+                <h5 class="mb-0"><i class="fas fa-chart-line text-success me-2"></i> {{ __('messages.recent_feedback') }}</h5>
+                <a href="{{ route('student.grades.index') }}" class="btn btn-sm btn-outline-success">{{ __('messages.view_grades') }}</a>
             </div>
             <div class="card-body p-0">
                 <div class="list-group list-group-flush">
@@ -109,7 +109,7 @@
                     @empty
                         <div class="p-4 text-center text-muted">
                             <i class="fas fa-clipboard-list fa-2x mb-2"></i>
-                            <p class="mb-0">No graded submissions yet.</p>
+                            <p class="mb-0">{{ __('messages.no_graded_submissions') }}</p>
                         </div>
                     @endforelse
                 </div>

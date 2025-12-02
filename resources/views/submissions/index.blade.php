@@ -1,7 +1,7 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Submissions')
-@section('page-title', 'Submissions')
+@section('title', __('messages.submissions'))
+@section('page-title', __('messages.submissions'))
 
 @section('content')
     <div class="row">
@@ -10,7 +10,7 @@
             {{-- STATE 1: COURSE SELECTION LIST --}}
             @if (!isset($selectedCourse))
                 <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h4 class="mb-0">Select a Course</h4>
+                    <h4 class="mb-0">{{ __('messages.select_course') }}</h4>
                 </div>
 
                 <div class="row">
@@ -20,7 +20,7 @@
                                 <div class="card-body d-flex flex-column">
                                     <div class="d-flex justify-content-between align-items-start mb-2">
                                         <h5 class="card-title text-primary mb-0">{{ $course->title }}</h5>
-                                        <span class="badge bg-light text-dark border">{{ $course->course_code }}</span>
+                                        <span class="badge bg-secondary-subtle text-body-emphasis border">{{ $course->course_code }}</span>
                                     </div>
                                     <p class="card-text text-muted small mb-3 flex-grow-1">
                                         {{ Str::limit($course->description, 80) }}
@@ -28,7 +28,7 @@
                                     <div class="d-flex justify-content-between align-items-center mt-auto">
                                         <a href="{{ route('submissions.index', ['course_id' => $course->id]) }}"
                                             class="btn btn-outline-primary btn-sm w-100 stretched-link">
-                                            View Submissions <i class="fas fa-arrow-right ms-1"></i>
+                                            {{ __('messages.view_submissions') }} <i class="fas fa-arrow-right ms-1"></i>
                                         </a>
                                     </div>
                                 </div>
@@ -37,7 +37,7 @@
                     @empty
                         <div class="col-12">
                             <div class="alert alert-info text-center">
-                                <i class="fas fa-info-circle me-2"></i> No courses found.
+                                <i class="fas fa-info-circle me-2"></i> {{ __('messages.no_courses_found') }}
                             </div>
                         </div>
                     @endforelse
@@ -49,11 +49,11 @@
                     <div>
                         <a href="{{ route('submissions.index') }}"
                             class="text-decoration-none text-muted small mb-1 d-block">
-                            <i class="fas fa-arrow-left me-1"></i> Back to Courses
+                            <i class="fas fa-arrow-left me-1"></i> {{ __('messages.back_to_courses') }}
                         </a>
                         <h4 class="mb-0">
                             <span class="text-primary">{{ $selectedCourse->title }}</span>
-                            <span class="text-muted fw-light">Submissions</span>
+                            <span class="text-muted fw-light">{{ __('messages.submissions') }}</span>
                         </h4>
                     </div>
                 </div>
@@ -62,14 +62,14 @@
                     <div class="card-body p-0">
                         <div class="table-responsive">
                             <table class="table table-hover mb-0 align-middle">
-                                <thead class="table-light">
+                                <thead>
                                     <tr>
-                                        <th style="width: 25%;">Assignment</th>
-                                        <th style="width: 20%;">Student</th>
-                                        <th style="width: 15%;">Submitted</th>
-                                        <th style="width: 10%;">File</th>
-                                        <th style="width: 15%;">Grade</th>
-                                        <th style="width: 15%;">Action</th>
+                                        <th style="width: 25%;">{{ __('messages.assignments') }}</th>
+                                        <th style="width: 20%;">{{ __('messages.student') }}</th>
+                                        <th style="width: 15%;">{{ __('messages.submitted') }}</th>
+                                        <th style="width: 10%;">{{ __('messages.file') }}</th>
+                                        <th style="width: 15%;">{{ __('messages.grade') }}</th>
+                                        <th style="width: 15%;">{{ __('messages.action') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -81,7 +81,7 @@
                                             <tr>
                                                 <td>
                                                     <a href="{{ route('assignments.show', $assignment->id) }}"
-                                                        class="fw-bold text-decoration-none text-dark">
+                                                        class="fw-bold text-decoration-none text-body-emphasis">
                                                         {{ $assignment->title }}
                                                     </a>
                                                 </td>
@@ -101,7 +101,7 @@
                                                 </td>
                                                 <td>
                                                     <a href="{{ route('submissions.download', $submission->id) }}"
-                                                        class="btn btn-sm btn-light border" title="Download File">
+                                                        class="btn btn-sm btn-light border" title="{{ __('messages.download_file') }}">
                                                         <i class="fas fa-file-download text-danger"></i>
                                                     </a>
                                                 </td>
@@ -110,7 +110,7 @@
                                                         <span class="badge bg-success">{{ $submission->grade }} /
                                                             {{ $assignment->max_score }}</span>
                                                     @else
-                                                        <span class="badge bg-warning text-dark">Pending</span>
+                                                        <span class="badge bg-warning text-dark">{{ __('messages.pending') }}</span>
                                                     @endif
                                                 </td>
                                                 <td>
@@ -120,18 +120,18 @@
                                                             <button class="btn btn-sm btn-primary text-white"
                                                                 data-coreui-toggle="modal"
                                                                 data-coreui-target="#gradeModal{{ $submission->id }}">
-                                                                Grade
+                                                                {{ __('messages.grade') }}
                                                             </button>
 
                                                             {{-- Delete Button --}}
                                                             <form
                                                                 action="{{ route('submissions.destroy', $submission->id) }}"
                                                                 method="POST"
-                                                                onsubmit="return confirm('Are you sure you want to delete this submission?');">
+                                                                onsubmit="return confirm('{{ __('messages.delete_submission_confirm') }}');">
                                                                 @csrf
                                                                 @method('DELETE')
                                                                 <button type="submit"
-                                                                    class="btn btn-sm btn-danger text-white" title="Delete">
+                                                                    class="btn btn-sm btn-danger text-white" title="{{ __('messages.delete') }}">
                                                                     <i class="fas fa-trash"></i>
                                                                 </button>
                                                             </form>
@@ -148,13 +148,13 @@
                                                                     @method('PUT')
                                                                     <div class="modal-content">
                                                                         <div class="modal-header">
-                                                                            <h5 class="modal-title">Grade Submission</h5>
+                                                                            <h5 class="modal-title">{{ __('messages.grade_submission') }}</h5>
                                                                             <button type="button" class="btn-close"
                                                                                 data-coreui-dismiss="modal"></button>
                                                                         </div>
                                                                         <div class="modal-body">
                                                                             <div class="mb-3">
-                                                                                <label class="form-label">Score (Max:
+                                                                                <label class="form-label">{{ __('messages.score') }} (Max:
                                                                                     {{ $assignment->max_score }})</label>
                                                                                 <input type="number" name="grade"
                                                                                     class="form-control"
@@ -163,16 +163,15 @@
                                                                                     value="{{ $submission->grade }}">
                                                                             </div>
                                                                             <div class="mb-3">
-                                                                                <label class="form-label">Feedback</label>
+                                                                                <label class="form-label">{{ __('messages.feedback') }}</label>
                                                                                 <textarea name="feedback" class="form-control" rows="3">{{ $submission->feedback }}</textarea>
                                                                             </div>
                                                                         </div>
                                                                         <div class="modal-footer">
                                                                             <button type="button" class="btn btn-secondary"
-                                                                                data-coreui-dismiss="modal">Close</button>
+                                                                                data-coreui-dismiss="modal">{{ __('messages.close') }}</button>
                                                                             <button type="submit"
-                                                                                class="btn btn-primary text-white">Save
-                                                                                Grade</button>
+                                                                                class="btn btn-primary text-white">{{ __('messages.save_grade') }}</button>
                                                                         </div>
                                                                     </div>
                                                                 </form>
@@ -188,7 +187,7 @@
                                         <tr>
                                             <td colspan="6" class="text-center py-5 text-muted">
                                                 <div class="mb-2"><i class="fas fa-inbox fa-2x text-gray-300"></i></div>
-                                                No submissions found for this course.
+                                                {{ __('messages.no_submissions_found') }}
                                             </td>
                                         </tr>
                                     @endif

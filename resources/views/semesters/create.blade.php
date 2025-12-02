@@ -1,14 +1,14 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Create Semester')
-@section('page-title', 'Create New Semester')
+@section('title', __('messages.create_semester'))
+@section('page-title', __('messages.create_new_semester'))
 
 @section('content')
     <div class="row justify-content-center">
         <div class="col-md-6">
             <div class="card shadow-sm">
                 <div class="card-header bg-primary text-white">
-                    <i class="fas fa-plus-circle me-2"></i> Semester Details
+                    <i class="fas fa-plus-circle me-2"></i> {{ __('messages.semester_details') }}
                 </div>
                 <div class="card-body">
                     
@@ -26,36 +26,36 @@
                         @csrf
 
                         <div class="mb-3">
-                            <label class="form-label fw-bold">Semester ID (e.g., 251 for Fall 2025)</label>
-                            <input type="number" name="id" class="form-control" placeholder="YYS (Year + 1/2/3)" required>
-                            <div class="form-text">Format: 2 digits for year + 1 digit for term (1=Fall, 2=Spring, 3=Summer)</div>
+                            <label class="form-label fw-bold">{{ __('messages.semester_id') }} ({{ __('messages.semester_id_placeholder') }})</label>
+                            <input type="number" name="id" class="form-control" placeholder="{{ __('messages.semester_id_placeholder') }}" required>
+                            <div class="form-text">{{ __('messages.semester_id_help') }}</div>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label fw-bold">Name</label>
-                            <input type="text" name="name" class="form-control" placeholder="e.g., Fall 2025" required>
+                            <label class="form-label fw-bold">{{ __('messages.name') }}</label>
+                            <input type="text" name="name" class="form-control" placeholder="{{ __('messages.semester_name_placeholder') }}" required>
                         </div>
 
                         <div class="row mb-3">
                             <div class="col-md-6">
-                                <label class="form-label fw-bold">Start Date</label>
+                                <label class="form-label fw-bold">{{ __('messages.start_date') }}</label>
                                 <input type="date" name="start_date" class="form-control" required>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label fw-bold">End Date</label>
+                                <label class="form-label fw-bold">{{ __('messages.end_date') }}</label>
                                 <input type="date" name="end_date" class="form-control" required>
                             </div>
                         </div>
 
                         <div class="mb-3 form-check">
                             <input type="checkbox" class="form-check-input" name="is_active" id="is_active" value="1">
-                            <label class="form-check-label fw-bold" for="is_active">Set as Active Semester</label>
-                            <div class="form-text text-warning">Setting this to active will deactivate the current active semester.</div>
+                            <label class="form-check-label fw-bold" for="is_active">{{ __('messages.set_active_semester') }}</label>
+                            <div class="form-text text-warning">{{ __('messages.set_active_help') }}</div>
                         </div>
 
                         <div class="d-flex justify-content-between mt-4">
-                            <a href="{{ route('semesters.index') }}" class="btn btn-secondary">Cancel</a>
-                            <button type="submit" class="btn btn-success text-white">Create Semester</button>
+                            <a href="{{ route('semesters.index') }}" class="btn btn-secondary">{{ __('messages.cancel') }}</a>
+                            <button type="submit" class="btn btn-success text-white">{{ __('messages.create_semester') }}</button>
                         </div>
                     </form>
                 </div>

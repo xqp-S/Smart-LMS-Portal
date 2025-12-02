@@ -1,7 +1,7 @@
 @extends('layouts.dashboard')
 
-@section('title', 'My Grades')
-@section('page-title', 'My Grades')
+@section('title', __('messages.my_grades'))
+@section('page-title', __('messages.my_grades'))
 
 @section('content')
 <div class="row">
@@ -10,7 +10,7 @@
         {{-- STATE 1: COURSE SELECTION LIST --}}
         @if(!isset($selectedCourse))
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="mb-0">Select a Course to View Grades</h4>
+                <h4 class="mb-0">{{ __('messages.select_course_grades') }}</h4>
             </div>
 
             <div class="row">
@@ -20,7 +20,7 @@
                             <div class="card-body">
                                 <div class="d-flex justify-content-between align-items-start mb-2">
                                     <h5 class="card-title text-primary mb-0">{{ $course->title }}</h5>
-                                    <span class="badge bg-light text-dark border">{{ $course->course_code }}</span>
+                                    <span class="badge bg-secondary-subtle text-body-emphasis border">{{ $course->course_code }}</span>
                                 </div>
                                 <p class="card-text text-muted small mb-3">
                                     {{ Str::limit($course->description, 80) }}
@@ -46,13 +46,13 @@
                                         }
                                     @endphp
                                     <span class="text-muted small fw-bold">
-                                        Grade: {{ $courseTotal }} / {{ $courseMax }}
+                                        {{ __('messages.grade') }}: {{ $courseTotal }} / {{ $courseMax }}
                                         @if($courseMax > 0)
                                             ({{ round(($courseTotal / $courseMax) * 100) }}%)
                                         @endif
                                     </span>
                                     <a href="{{ route('student.grades.index', ['course_id' => $course->id]) }}" class="btn btn-outline-primary btn-sm stretched-link">
-                                        View Grades <i class="fas fa-arrow-right ms-1"></i>
+                                        {{ __('messages.view_grades') }} <i class="fas fa-arrow-right ms-1"></i>
                                     </a>
                                 </div>
                             </div>
@@ -61,7 +61,7 @@
                 @empty
                     <div class="col-12">
                         <div class="alert alert-info text-center">
-                            <i class="fas fa-info-circle me-2"></i> You are not enrolled in any courses yet.
+                            <i class="fas fa-info-circle me-2"></i> {{ __('messages.not_enrolled_courses') }}
                         </div>
                     </div>
                 @endforelse
@@ -72,11 +72,11 @@
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
                     <a href="{{ route('student.grades.index') }}" class="text-decoration-none text-muted small mb-1 d-block">
-                        <i class="fas fa-arrow-left me-1"></i> Back to Courses
+                        <i class="fas fa-arrow-left me-1"></i> {{ __('messages.back_to_courses') }}
                     </a>
                     <h4 class="mb-0">
                         <span class="text-primary">{{ $selectedCourse->title }}</span> 
-                        <span class="text-muted fw-light">Grades</span>
+                        <span class="text-muted fw-light">{{ __('messages.grade') }}</span>
                     </h4>
                 </div>
             </div>
@@ -85,12 +85,12 @@
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table class="table table-hover mb-0 align-middle">
-                            <thead class="table-light">
+                            <thead>
                                 <tr>
-                                    <th style="width: 40%;">Item</th>
-                                    <th style="width: 20%;">Due Date</th>
-                                    <th style="width: 20%;">Status</th>
-                                    <th style="width: 20%;">Grade</th>
+                                    <th style="width: 40%;">{{ __('messages.item') }}</th>
+                                    <th style="width: 20%;">{{ __('messages.due_date') }}</th>
+                                    <th style="width: 20%;">{{ __('messages.status') }}</th>
+                                    <th style="width: 20%;">{{ __('messages.grade') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -117,7 +117,7 @@
                                                     @if($submission->feedback_file_path)
                                                         <div class="mt-1">
                                                             <a href="{{ route('submissions.feedback.download', $submission->id) }}" class="text-decoration-none">
-                                                                <i class="fas fa-file-download me-1"></i> Feedback File
+                                                                <i class="fas fa-file-download me-1"></i> {{ __('messages.feedback_file') }}
                                                             </a>
                                                         </div>
                                                     @endif
@@ -129,21 +129,21 @@
                                         </td>
                                         <td>
                                             @if($submission)
-                                                <span class="badge bg-success">Submitted</span>
+                                                <span class="badge bg-success">{{ __('messages.submitted') }}</span>
                                             @else
                                                 @if(\Carbon\Carbon::now()->gt($assignment->due_date))
-                                                    <span class="badge bg-danger">Missing</span>
+                                                    <span class="badge bg-danger">{{ __('messages.missing') }}</span>
                                                 @else
-                                                    <span class="badge bg-secondary">Not Submitted</span>
+                                                    <span class="badge bg-secondary">{{ __('messages.not_submitted') }}</span>
                                                 @endif
                                             @endif
                                         </td>
                                         <td>
                                             @if($submission && $submission->grade !== null)
-                                                <span class="fw-bold text-dark">{{ $submission->grade }}</span> 
+                                                <span class="fw-bold text-body-emphasis">{{ $submission->grade }}</span> 
                                                 <span class="text-muted">/ {{ $assignment->max_score }}</span>
                                             @elseif($submission)
-                                                <span class="text-muted fst-italic">Grading...</span>
+                                                <span class="text-muted fst-italic">{{ __('messages.grading') }}</span>
                                             @else
                                                 <span class="text-muted">-</span>
                                             @endif
@@ -152,15 +152,15 @@
                                 @empty
                                     <tr>
                                         <td colspan="4" class="text-center py-5 text-muted">
-                                            No grades found for this course.
+                                            {{ __('messages.no_grades_found') }}
                                         </td>
                                     </tr>
                                 @endforelse
                             </tbody>
                             @if($selectedCourse->assignments->count() > 0)
-                                <tfoot class="table-light">
+                                <tfoot>
                                     <tr>
-                                        <td colspan="3" class="text-end fw-bold">Total:</td>
+                                        <td colspan="3" class="text-end fw-bold">{{ __('messages.total') }}:</td>
                                         <td class="fw-bold">
                                             {{ $totalScore }} / {{ $maxTotalScore }}
                                             @if($maxTotalScore > 0)

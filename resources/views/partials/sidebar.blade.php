@@ -1,12 +1,12 @@
 @php $role = auth()->user()->role ?? 'student'; @endphp
 
-<div class="sidebar sidebar-light border-end" id="sidebar">
+<div class="sidebar border-end" id="sidebar">
 
     {{-- 1. HEADER --}}
     <div class="sidebar-header border-bottom">
         <div class="sidebar-brand d-flex align-items-center gap-2">
             <i class="fas fa-book-open fa-xl text-primary"></i>
-            <span class="fw-bold">LMS Portal</span>
+            <span class="fw-bold">{{ __('messages.lms_portal') }}</span>
         </div>
     </div>
 
@@ -17,7 +17,7 @@
         <li class="nav-item">
             <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
                 <i class="nav-icon fas fa-home"></i>
-                <span>Dashboard</span>
+                <span>{{ __('messages.dashboard') }}</span>
             </a>
         </li>
         
@@ -25,7 +25,7 @@
         <li class="nav-item">
             <a class="nav-link {{ request()->routeIs('notifications.index') ? 'active' : '' }}" href="{{ route('notifications.index') }}">
                 <i class="nav-icon fas fa-bell"></i>
-                <span>Notifications</span>
+                <span>{{ __('messages.notifications') }}</span>
                 @php
                     $unreadCount = auth()->user()->unreadNotifications->count();
                 @endphp
@@ -40,7 +40,7 @@
         {{-- ========================================== --}}
         @if ($role === 'student')
             <li class="nav-title">
-                <i class="fas fa-graduation-cap me-2"></i>Student
+                <i class="fas fa-graduation-cap me-2"></i>{{ __('messages.student') }}
             </li>
 
             {{-- My Courses --}}
@@ -48,7 +48,7 @@
                 <a class="nav-link {{ request()->routeIs('courses.index*') ? 'active' : '' }}"
                     href="{{ route('courses.index') }}">
                     <i class="nav-icon fas fa-book"></i>
-                    <span>My Courses</span>
+                    <span>{{ __('messages.my_courses') }}</span>
                 </a>
             </li>
 
@@ -57,7 +57,7 @@
                 <a class="nav-link {{ request()->routeIs('assignments.*') ? 'active' : '' }}"
                     href="{{ route('assignments.index') }}">
                     <i class="nav-icon fas fa-pencil-alt"></i>
-                    <span>Assignments</span>
+                    <span>{{ __('messages.assignments') }}</span>
                 </a>
             </li>
 
@@ -67,7 +67,7 @@
                 <a class="nav-link {{ request()->routeIs('student.grades.index') ? 'active' : '' }}"
                     href="{{ route('student.grades.index') }}">
                     <i class="nav-icon fas fa-chart-pie"></i>
-                    <span>My Grades</span>
+                    <span>{{ __('messages.my_grades') }}</span>
                 </a>
             </li>
 
@@ -76,7 +76,7 @@
                 <a class="nav-link {{ request()->routeIs('student.calendar*') ? 'active' : '' }}"
                     href="{{ route('student.calendar.index') }}">
                     <i class="nav-icon fas fa-calendar-alt"></i>
-                    <span>Calendar</span>
+                    <span>{{ __('messages.calendar') }}</span>
                 </a>
             </li>
 
@@ -85,7 +85,7 @@
                 <a class="nav-link {{ request()->routeIs('student.attendance*') ? 'active' : '' }}"
                     href="{{ route('student.attendance.index') }}">
                     <i class="nav-icon fas fa-user-check"></i>
-                    <span>Attendance</span>
+                    <span>{{ __('messages.attendance') }}</span>
                 </a>
             </li>
 
@@ -94,7 +94,7 @@
                 <a class="nav-link {{ request()->routeIs('announcements*') ? 'active' : '' }}"
                     href="{{ route('announcements.index') }}">
                     <i class="nav-icon fas fa-bullhorn"></i>
-                    <span>Announcements</span>
+                    <span>{{ __('messages.announcements') }}</span>
                     @php
                         // Calculate total unread announcements for student
                         $totalUnread = 0;
@@ -122,7 +122,7 @@
         {{-- ========================================== --}}
         @if ($role === 'instructor')
             <li class="nav-title">
-                <i class="fas fa-chalkboard-user me-2"></i>Instructor
+                <i class="fas fa-chalkboard-user me-2"></i>{{ __('messages.instructor') }}
             </li>
 
             {{-- Course Management Dropdown --}}
@@ -130,21 +130,21 @@
                 class="nav-item nav-group {{ request()->routeIs('courses*', 'instructor.materials*', 'instructor.quizzes*', 'instructor.questions*') ? 'show' : '' }}">
                 <a class="nav-link nav-group-toggle" href="javascript:void(0);">
                     <i class="nav-icon fas fa-book-open"></i>
-                    <span>Course Manager</span>
+                    <span>{{ __('messages.course_manager') }}</span>
                 </a>
                 <ul class="nav-group-items">
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('courses.index*') ? 'active' : '' }}"
                             href="{{ route('courses.index') }}">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
-                            <span>My Courses</span>
+                            <span>{{ __('messages.my_courses') }}</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('materials.*') ? 'active' : '' }}"
                             href="{{ route('materials.index') }}">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
-                            <span>Materials / Files</span>
+                            <span>{{ __('messages.materials_files') }}</span>
                         </a>
                     </li>
 
@@ -156,7 +156,7 @@
                 <a class="nav-link {{ request()->routeIs('teacher.students*') ? 'active' : '' }}"
                     href="{{ route('teacher.students.index') }}">
                     <i class="nav-icon fas fa-users"></i>
-                    <span>Students</span>
+                    <span>{{ __('messages.students') }}</span>
                 </a>
             </li>
 
@@ -164,7 +164,7 @@
                 <a class="nav-link {{ request()->routeIs('teacher.attendance*') ? 'active' : '' }}"
                     href="{{ route('teacher.attendance.index') }}">
                     <i class="nav-icon fas fa-calendar-check"></i>
-                    <span>Attendance</span>
+                    <span>{{ __('messages.attendance') }}</span>
                 </a>
             </li>
 
@@ -173,7 +173,7 @@
                 <a class="nav-link {{ request()->routeIs('assignments.*') ? 'active' : '' }}"
                     href="{{ route('assignments.index') }}">
                     <i class="nav-icon fas fa-pencil-alt"></i>
-                    <span>Assignments</span>
+                    <span>{{ __('messages.assignments') }}</span>
                 </a>
             </li>
 
@@ -181,7 +181,7 @@
                 <a class="nav-link {{ request()->routeIs('submissions.index') ? 'active' : '' }}"
                     href="{{ route('submissions.index') }}">
                     <i class="nav-icon fas fa-inbox"></i>
-                    <span>Submissions</span>
+                    <span>{{ __('messages.submissions') }}</span>
                 </a>
             </li>
 
@@ -189,7 +189,7 @@
                 <a class="nav-link {{ request()->routeIs('instructor.gradebook*') ? 'active' : '' }}"
                     href="{{ route('instructor.gradebook.index') }}">
                     <i class="nav-icon fas fa-table"></i>
-                    <span>Gradebook</span>
+                    <span>{{ __('messages.gradebook') }}</span>
                 </a>
             </li>
 
@@ -197,7 +197,7 @@
                 <a class="nav-link {{ request()->routeIs('announcements*') ? 'active' : '' }}"
                     href="{{ route('announcements.index') }}">
                     <i class="nav-icon fas fa-bullhorn"></i>
-                    <span>Announcements</span>
+                    <span>{{ __('messages.announcements') }}</span>
                 </a>
             </li>
         @endif
@@ -207,28 +207,28 @@
         {{-- ========================================== --}}
         @if ($role === 'admin')
             <li class="nav-title">
-                <i class="fas fa-shield-alt me-2"></i>Admin
+                <i class="fas fa-shield-alt me-2"></i>{{ __('messages.admin') }}
             </li>
 
             {{-- User Management --}}
             <li class="nav-item nav-group {{ request()->routeIs('admin.users*') ? 'show' : '' }}">
                 <a class="nav-link nav-group-toggle" href="javascript:void(0);">
                     <i class="nav-icon fas fa-users"></i>
-                    <span>Users</span>
+                    <span>{{ __('messages.users') }}</span>
                 </a>
                 <ul class="nav-group-items">
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('users.index') ? 'active' : '' }}"
                             href="{{ route('users.index') }}">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
-                            <span>All Users</span>
+                            <span>{{ __('messages.all_users') }}</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('users.create') ? 'active' : '' }}"
                             href="{{ route('users.create') }}">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
-                            <span>Add User</span>
+                            <span>{{ __('messages.add_user') }}</span>
                         </a>
                     </li>
                 </ul>
@@ -238,21 +238,21 @@
             <li class="nav-item nav-group {{ request()->routeIs('admin.courses*') ? 'show' : '' }}">
                 <a class="nav-link nav-group-toggle" href="javascript:void(0);">
                     <i class="nav-icon fas fa-book-open"></i>
-                    <span>Courses</span>
+                    <span>{{ __('messages.courses') }}</span>
                 </a>
                 <ul class="nav-group-items">
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('courses.index') ? 'active' : '' }}"
                             href="{{ route('courses.index') }}">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
-                            <span>All Courses</span>
+                            <span>{{ __('messages.all_courses') }}</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('courses.create') ? 'active' : '' }}"
                             href="{{ route('courses.create') }}">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
-                            <span>Add Course</span>
+                            <span>{{ __('messages.add_course') }}</span>
                         </a>
                     </li>
                 </ul>
@@ -264,7 +264,7 @@
             <li class="nav-item nav-group {{ request()->routeIs('admin.terms*', 'departments*') ? 'show' : '' }}">
                 <a class="nav-link nav-group-toggle" href="javascript:void(0);">
                     <i class="nav-icon fas fa-building-columns"></i>
-                    <span>Organization</span>
+                    <span>{{ __('messages.organization') }}</span>
                 </a>
                 <ul class="nav-group-items">
                     {{-- This is where the 'Semesters' and 'Departments' links go --}}
@@ -274,7 +274,7 @@
                         <a class="nav-link {{ request()->routeIs('semesters.index') ? 'active' : '' }}"
                             href="{{ route('semesters.index') }}">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
-                            <span>Semesters</span>
+                            <span>{{ __('messages.semesters') }}</span>
                         </a>
                     </li>
 
@@ -283,7 +283,7 @@
                         <a class="nav-link {{ request()->routeIs('departments.index') ? 'active' : '' }}"
                             href="{{ route('departments.index') }}">
                             <span class="nav-icon"><span class="nav-icon-bullet"></span></span>
-                            <span>Departments</span>
+                            <span>{{ __('messages.departments') }}</span>
                         </a>
                     </li>
                 </ul>
@@ -294,14 +294,14 @@
                 <a class="nav-link {{ request()->routeIs('logs.*') ? 'active' : '' }}"
                     href="{{ route('logs.index') }}">
                     <i class="nav-icon fas fa-history"></i>
-                    <span>Audit Logs</span>
+                    <span>{{ __('messages.audit_logs') }}</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('notifications.create') ? 'active' : '' }}"
                     href="{{ route('notifications.create') }}">
                     <i class="nav-icon fas fa-bullhorn"></i>
-                    <span>Global Notices</span>
+                    <span>{{ __('messages.global_notices') }}</span>
                 </a>
             </li>
 
@@ -310,14 +310,14 @@
                 <a class="nav-link {{ request()->routeIs('admin.reports.index') ? 'active' : '' }}"
                     href="{{ route('admin.reports.index') }}">
                     <i class="nav-icon fas fa-chart-bar"></i>
-                    <span>Reports</span>
+                    <span>{{ __('messages.reports') }}</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('admin.settings*') ? 'active' : '' }}"
                     href="{{ route('admin.settings.index') }}">
                     <i class="nav-icon fas fa-cog"></i>
-                    <span>Settings</span>
+                    <span>{{ __('messages.settings') }}</span>
                 </a>
             </li>
         @endif
@@ -326,13 +326,13 @@
         {{-- FOOTER / ACCOUNT --}}
         {{-- ========================================== --}}
 
-        <li class="nav-title mt-4">Account</li>
+        <li class="nav-title mt-4">{{ __('messages.account') }}</li>
 
         <li class="nav-item">
             <a class="nav-link {{ request()->routeIs('profile*') ? 'active' : '' }}"
                 href="{{ route('profile.edit') }}">
                 <i class="nav-icon fas fa-user-circle"></i>
-                <span>Profile</span>
+                <span>{{ __('messages.profile') }}</span>
             </a>
         </li>
 
@@ -340,7 +340,7 @@
             <a class="nav-link" href="{{ route('logout') }}"
                 onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                 <i class="nav-icon fas fa-sign-out-alt"></i>
-                <span>Log out</span>
+                <span>{{ __('messages.log_out') }}</span>
             </a>
             <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                 @csrf
@@ -356,10 +356,7 @@
                 <div class="text-muted text-capitalize">{{ $role }}</div>
             </div>
         </div>
-        <button class="sidebar-toggler btn btn-link p-0" type="button" data-coreui-toggle="collapse"
-            data-coreui-target="#sidebar" aria-label="Toggle sidebar">
-            <i class="fas fa-chevron-left"></i>
-        </button>
+
     </div>
 
 </div>

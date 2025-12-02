@@ -1,6 +1,6 @@
 @extends('layouts.dashboard')
 
-@section('page-title', 'My Calendar')
+@section('page-title', __('messages.my_calendar'))
 
 @section('styles')
     <link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css' rel='stylesheet' />
@@ -33,7 +33,7 @@
         <div class="card-header bg-white py-3">
             <div class="d-flex align-items-center">
                 <i class="fas fa-calendar-alt text-primary me-2"></i>
-                <h5 class="mb-0">Academic Calendar</h5>
+                <h5 class="mb-0">{{ __('messages.academic_calendar') }}</h5>
             </div>
         </div>
         <div class="card-body">
