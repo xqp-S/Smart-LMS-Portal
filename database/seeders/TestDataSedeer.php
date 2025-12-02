@@ -78,5 +78,34 @@ class TestDataSedeer extends Seeder
             'student_id' => $student->Academic_ID,
             'course_id' => $course1->id,
         ]);
-    }
+
+        $classrooms = [
+            'Room 101', 'Room 102', 'Room 103',
+            'Lab A', 'Lab B', 'Lab C',
+            'Lecture Hall 1', 'Lecture Hall 2',
+            'Auditorium', 'Online'
+        ];
+
+        foreach ($classrooms as $name) {
+            \App\Models\Classroom::firstOrCreate(['name' => $name]);
+        }
+
+        // Seed Fall 2025 (Active)
+        Semester::create([
+            'id' => 251, // 25 (Year) + 1 (Fall)
+            'name' => 'Fall 2025',
+            'start_date' => '2025-09-01',
+            'end_date' => '2025-12-31',
+            'is_active' => true,
+        ]);
+
+        // Seed Spring 2026 (Upcoming)
+        Semester::create([
+            'id' => 262, // 26 (Year) + 2 (Spring)
+            'name' => 'Spring 2026',
+            'start_date' => '2026-01-15',
+            'end_date' => '2026-05-30',
+            'is_active' => false,
+        ]);
+    }    
 }
