@@ -20,25 +20,28 @@
                 <span>{{ __('messages.dashboard') }}</span>
             </a>
         </li>
-        
+
         {{-- COMMON: Notifications --}}
-        <li class="nav-item">
-            <a class="nav-link {{ request()->routeIs('notifications.index') ? 'active' : '' }}" href="{{ route('notifications.index') }}">
-                <i class="nav-icon fas fa-bell"></i>
-                <span>{{ __('messages.notifications') }}</span>
-                @php
-                    $unreadCount = auth()->user()->unreadNotifications->count();
-                @endphp
-                @if($unreadCount > 0)
-                    <span class="badge badge-sm bg-danger ms-auto">{{ $unreadCount }}</span>
-                @endif
-            </a>
-        </li>
+        
 
         {{-- ========================================== --}}
         {{-- STUDENT MENU --}}
         {{-- ========================================== --}}
         @if ($role === 'student')
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('notifications.index') ? 'active' : '' }}"
+                    href="{{ route('notifications.index') }}">
+                    <i class="nav-icon fas fa-bell"></i>
+                    <span>{{ __('messages.notifications') }}</span>
+                    @php
+                        $unreadCount = auth()->user()->unreadNotifications->count();
+                    @endphp
+                    @if ($unreadCount > 0)
+                        <span class="badge badge-sm bg-danger ms-auto">{{ $unreadCount }}</span>
+                    @endif
+                </a>
+            </li>
+
             <li class="nav-title">
                 <i class="fas fa-graduation-cap me-2"></i>{{ __('messages.student') }}
             </li>
@@ -121,6 +124,20 @@
         {{-- INSTRUCTOR MENU --}}
         {{-- ========================================== --}}
         @if ($role === 'instructor')
+
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('notifications.index') ? 'active' : '' }}"
+                    href="{{ route('notifications.index') }}">
+                    <i class="nav-icon fas fa-bell"></i>
+                    <span>{{ __('messages.notifications') }}</span>
+                    @php
+                        $unreadCount = auth()->user()->unreadNotifications->count();
+                    @endphp
+                    @if ($unreadCount > 0)
+                        <span class="badge badge-sm bg-danger ms-auto">{{ $unreadCount }}</span>
+                    @endif
+                </a>
+            </li>
             <li class="nav-title">
                 <i class="fas fa-chalkboard-user me-2"></i>{{ __('messages.instructor') }}
             </li>
