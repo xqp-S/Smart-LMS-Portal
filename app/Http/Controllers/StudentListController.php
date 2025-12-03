@@ -10,10 +10,11 @@ class StudentListController extends Controller
 {
     public function index(Request $request)
     {
+
         $instructor = Auth::user();
         
         // Ensure user is an instructor
-        if (!$instructor->isInstructor()) {
+        if (!$instructor()->isInstructor()) {
             abort(403, 'Only instructors can view this page.');
         }
 

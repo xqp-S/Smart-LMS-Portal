@@ -56,10 +56,7 @@ class TestDataSedeer extends Seeder
 
         ]);
 
-<<<<<<< HEAD
-        
-=======
->>>>>>> 7e2371235580be2c516e37c1c0199d7ffd3f34a5
+
         // 3. Create Semesters (Moved before courses)
         // Seed Fall 2025 (Active)
         $fall2025 = Semester::create([
@@ -79,24 +76,19 @@ class TestDataSedeer extends Seeder
             'is_active' => false,
         ]);
 
-<<<<<<< HEAD
         // 3. Create Courses (Update to include department_id)
-=======
         // 4. Create Courses (Update to include department_id and semester_id)
->>>>>>> 7e2371235580be2c516e37c1c0199d7ffd3f34a5
         $course1 = Course::create([
             'title' => 'Advanced Laravel',
             'course_code' => 'CS501',
             'instructor_id' => $instructor->Academic_ID,
             'classroom' => 'Room 304',
             'course_type' => 'theory',
-<<<<<<< HEAD
             'department_id' => $deptCS->id, // <--- Linked!
             'semester_id' => $fall2025->id, // Fall 2025
-=======
+
             'department_id' => $deptCS->id,
             'semester_id' => $fall2025->id, // <--- Linked!
->>>>>>> 7e2371235580be2c516e37c1c0199d7ffd3f34a5
         ]);
 
         $course2 = Course::create([
@@ -105,26 +97,29 @@ class TestDataSedeer extends Seeder
             'instructor_id' => $instructor->Academic_ID,
             'classroom' => 'Lab A',
             'course_type' => 'lab',
-<<<<<<< HEAD
             'department_id' => $deptIT->id, // <--- Linked!
             'semester_id' => $fall2025->id, // Fall 2025
 
         ]);
         // 3. Enroll the Student in Course 1 (using the pivot table)
-=======
-            'department_id' => $deptIT->id,
-            'semester_id' => $fall2025->id, // <--- Linked!
-        ]);
-
-        // 5. Enroll the Student in Course 1 (using the pivot table)
->>>>>>> 7e2371235580be2c516e37c1c0199d7ffd3f34a5
         Enrollment::create([
             'student_id' => $student->Academic_ID,
             'course_id' => $course1->id,
         ]);
 
+        // 4. Seed Classrooms
+
         $classrooms = [
-<<<<<<< HEAD
+            'Room 101',
+            'Room 102',
+            'Room 103',
+            'Lab A',
+            'Lab B',
+            'Lab C',
+            'Lecture Hall 1',
+            'Lecture Hall 2',
+            'Auditorium',
+            'Online',
             'Room 101',
             'Room 102',
             'Room 103',
@@ -135,20 +130,10 @@ class TestDataSedeer extends Seeder
             'Lecture Hall 2',
             'Auditorium',
             'Online'
-=======
-            'Room 101', 'Room 102', 'Room 103',
-            'Lab A', 'Lab B', 'Lab C',
-            'Lecture Hall 1', 'Lecture Hall 2',
-            'Auditorium', 'Online'
->>>>>>> 7e2371235580be2c516e37c1c0199d7ffd3f34a5
         ];
 
         foreach ($classrooms as $name) {
             \App\Models\Classroom::firstOrCreate(['name' => $name]);
         }
-<<<<<<< HEAD
     }
-=======
-    }    
->>>>>>> 7e2371235580be2c516e37c1c0199d7ffd3f34a5
 }

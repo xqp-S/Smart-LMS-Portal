@@ -13,8 +13,10 @@ class StatisticsController extends Controller
 {
     public function index()
     {
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
         // 1. Security Check
-        if (!Auth::user()->isAdmin()) {
+        if (!$user->isAdmin()) {
             abort(403, 'Unauthorized. Only Admins can view reports.');
         }
 
@@ -45,18 +47,18 @@ class StatisticsController extends Controller
             DB::raw('count(id) as count'),
             DB::raw("DATE_FORMAT(created_at, '%Y-%m') as month_label")
         )
-        ->where('created_at', '>=', now()->subMonths(6))
-        ->groupBy('month_label')
-        ->orderBy('month_label', 'asc')
-        ->get();
+            ->where('created_at', '>=', now()->subMonths(6))
+            ->groupBy('month_label')
+            ->orderBy('month_label', 'asc')
+            ->get();
 
         return view('admin.reports.index', compact(
             'totalUsers',
             'totalCourses',
             'totalEnrollments',
             'totalAssignments',
-            'rolesData', 
-            'popularCourses', 
+            'rolesData',
+            'popularCourses',
             'enrollmentGrowth'
         ));
     }
