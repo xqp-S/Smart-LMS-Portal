@@ -11,6 +11,7 @@ class GradebookController extends Controller
 {
     public function index(Request $request)
     {
+        /** @var \App\Models\User $user */
         $user = Auth::user();
 
         // Security: Only Instructors (and maybe Admin) can view the Gradebook
