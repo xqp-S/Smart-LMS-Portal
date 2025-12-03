@@ -30,7 +30,7 @@
                         {{-- Academic ID (Read Only) --}}
                         <div class="mb-3">
                             <label class="form-label fw-bold">{{ __('messages.academic_id') }}</label>
-                            <input type="text" class="form-control bg-light" value="{{ $user->Academic_ID }}" readonly
+                            <input type="text" class="form-control bg-body-secondary" value="{{ $user->Academic_ID }}" readonly
                                 disabled>
                             <div class="form-text">{{ __('messages.id_cannot_be_changed') }}</div>
                         </div>

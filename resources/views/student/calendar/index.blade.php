@@ -30,7 +30,7 @@
 
 @section('content')
     <div class="card shadow-sm mb-4">
-        <div class="card-header bg-white py-3">
+        <div class="card-header py-3">
             <div class="d-flex align-items-center">
                 <i class="fas fa-calendar-alt text-primary me-2"></i>
                 <h5 class="mb-0">{{ __('messages.academic_calendar') }}</h5>

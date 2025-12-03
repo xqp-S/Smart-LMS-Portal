@@ -17,11 +17,14 @@
             (function() {
                 const THEME_STORAGE_KEY = 'coreui-free-vue-admin-template-theme';
                 const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-                if (storedTheme === 'dark' || (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                const theme = storedTheme || 'auto';
+
+                if (theme === 'dark' || (theme === 'auto' && systemDark)) {
                     document.documentElement.setAttribute('data-coreui-theme', 'dark');
                     document.documentElement.classList.add('dark');
                 } else {
-                    document.documentElement.setAttribute('data-coreui-theme', storedTheme || 'light');
+                    document.documentElement.setAttribute('data-coreui-theme', 'light');
                     document.documentElement.classList.remove('dark');
                 }
             })();

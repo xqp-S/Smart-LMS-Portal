@@ -20,7 +20,7 @@
             <div class="card shadow-sm">
                 <div class="list-group list-group-flush">
                     @forelse($notifications as $notification)
-                        <div class="list-group-item list-group-item-action {{ $notification->read_at ? 'bg-light' : '' }}">
+                        <div class="list-group-item list-group-item-action {{ $notification->read_at ? 'bg-body-secondary' : '' }}">
                             <div class="d-flex w-100 justify-content-between align-items-center">
                                 <h5 class="mb-1 {{ $notification->read_at ? 'text-muted' : 'text-primary fw-bold' }}">
                                     {{ $notification->data['subject'] ?? __('messages.no_subject') }}

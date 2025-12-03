@@ -14,7 +14,7 @@
                 </div>
                 <h4 class="mb-1">{{ $user->name }}</h4>
                 <p class="text-muted mb-2 text-capitalize">{{ $user->role }}</p>
-                <div class="badge bg-light text-dark border">{{ $user->Academic_ID }}</div>
+                <div class="badge bg-secondary text-white border">{{ $user->Academic_ID }}</div>
                 
                 <div class="mt-4 w-100 text-start">
                     <hr>
@@ -32,7 +32,7 @@
     <div class="col-md-8">
         {{-- Update Profile Info --}}
         <div class="card shadow-sm mb-4">
-            <div class="card-header bg-white py-3">
+            <div class="card-header py-3">
                 <h5 class="mb-0"><i class="fas fa-user-edit me-2"></i> {{ __('messages.update_information') }}</h5>
             </div>
             <div class="card-body">
@@ -42,7 +42,7 @@
 
         {{-- Update Password --}}
         <div class="card shadow-sm mb-4">
-            <div class="card-header bg-white py-3">
+            <div class="card-header py-3">
                 <h5 class="mb-0"><i class="fas fa-lock me-2"></i> {{ __('messages.change_password') }}</h5>
             </div>
             <div class="card-body">

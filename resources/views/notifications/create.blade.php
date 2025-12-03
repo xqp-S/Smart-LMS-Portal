@@ -43,7 +43,7 @@
 
                         <div class="mb-3">
                             <label class="form-label fw-bold">{{ __('messages.recipients') }}</label>
-                            <div class="card p-3 bg-light" style="max-height: 300px; overflow-y: auto;">
+                            <div class="card p-3 bg-body-tertiary" style="max-height: 300px; overflow-y: auto;">
                                 <div class="form-check mb-2">
                                     <input class="form-check-input" type="checkbox" id="selectAll" onclick="toggleSelectAll(this)">
                                     <label class="form-check-label fw-bold" for="selectAll">{{ __('messages.select_all_users') }}</label>

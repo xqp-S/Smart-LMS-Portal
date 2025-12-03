@@ -50,7 +50,7 @@
 
             {{-- B. Materials Section --}}
             <div class="card mb-4 shadow-sm">
-                <div class="card-header d-flex justify-content-between align-items-center bg-white">
+                <div class="card-header d-flex justify-content-between align-items-center">
                     <span class="fw-bold"><i class="fas fa-file-pdf me-2 text-danger"></i> {{ __('messages.learning_materials') }}</span>
 
                     {{-- Instructor Upload Button --}}

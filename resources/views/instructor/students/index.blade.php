@@ -20,7 +20,7 @@
                             <div class="card-body">
                                 <div class="d-flex justify-content-between align-items-start mb-2">
                                     <h5 class="card-title text-primary mb-0">{{ $course->title }}</h5>
-                                    <span class="badge bg-light text-dark border">{{ $course->course_code }}</span>
+                                    <span class="badge bg-secondary text-white border">{{ $course->course_code }}</span>
                                 </div>
                                 <p class="card-text text-muted small mb-3">
                                     {{ Str::limit($course->description, 80) }}
@@ -63,7 +63,7 @@
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table class="table table-hover mb-0 align-middle">
-                            <thead class="table-light">
+                            <thead>
                                 <tr>
                                     <th>{{ __('messages.name') }}</th>
                                     <th>{{ __('messages.academic_id') }}</th>

@@ -20,7 +20,7 @@
                             <div class="card-body">
                                 <div class="d-flex justify-content-between align-items-start mb-2">
                                     <h5 class="card-title text-primary mb-0">{{ $course->title }}</h5>
-                                    <span class="badge bg-light text-dark border">{{ $course->course_code }}</span>
+                                    <span class="badge bg-secondary text-white border">{{ $course->course_code }}</span>
                                 </div>
                                 <p class="card-text text-muted small mb-3">
                                     {{ Str::limit($course->description, 80) }}
@@ -60,7 +60,7 @@
             </div>
 
             <div class="card shadow-sm mb-4">
-                <div class="card-header bg-white py-3">
+                <div class="card-header py-3">
                     <form action="{{ route('teacher.attendance.index') }}" method="GET" class="row g-3 align-items-center">
                         <input type="hidden" name="course_id" value="{{ $selectedCourse->id }}">
                         <div class="col-auto">
@@ -82,7 +82,7 @@
 
                         <div class="table-responsive">
                             <table class="table table-hover align-middle">
-                                <thead class="table-light">
+                                <thead>
                                     <tr>
                                         <th style="width: 30%">{{ __('messages.student') }}</th>
                                         <th style="width: 40%">{{ __('messages.status') }}</th>

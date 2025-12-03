@@ -17,13 +17,13 @@
 
 @section('content')
     <div class="card shadow-sm">
-        <div class="card-header bg-white">
+        <div class="card-header">
             <i class="fas fa-history me-2"></i> {{ __('messages.recent_activity') }}
         </div>
         <div class="card-body p-0">
             <div class="table-responsive">
                 <table class="table table-hover mb-0 align-middle">
-                    <thead class="table-light">
+                    <thead>
                         <tr>
                             <th>{{ __('messages.time') }}</th>
                             <th>{{ __('messages.user') }}</th>
@@ -62,7 +62,7 @@
                                         {{ __('messages.view_details') }}
                                     </button>
                                     <div class="collapse" id="logDetails{{ $log->id }}">
-                                        <div class="card card-body bg-light p-2 mt-1 small">
+                                        <div class="card card-body bg-body-tertiary p-2 mt-1 small">
                                             <pre class="mb-0" style="white-space: pre-wrap;">{{ json_encode($log->new_values, JSON_PRETTY_PRINT) }}</pre>
                                         </div>
                                     </div>

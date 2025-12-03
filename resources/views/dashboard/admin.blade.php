@@ -46,7 +46,7 @@
 <div class="row">
     <div class="col-12">
         <div class="card shadow-sm">
-            <div class="card-header bg-white py-3">
+            <div class="card-header py-3">
                 <h5 class="mb-0">{{ __('messages.quick_actions') }}</h5>
             </div>
             <div class="card-body">

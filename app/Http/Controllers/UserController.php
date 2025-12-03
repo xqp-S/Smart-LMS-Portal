@@ -128,10 +128,8 @@ class UserController extends Controller
      */
     public function update(Request $request, User $user)
     {
-        // Add a check: if (!Auth::user()->isAdmin()) { abort(403); }
-        /** @var \App\Models\User $user */
-        $user = Auth::user();
-        if (!$user->isAdmin()) {
+        // Check if the current logged-in user is an admin
+        if (!Auth::user()->isAdmin()) {
             abort(403, 'Unauthorized');
         }
 
@@ -140,6 +138,7 @@ class UserController extends Controller
             'role'  => ['required', 'in:admin,instructor,student'],
 
             // USE THIS FORMAT: unique:table,column,ignore_id,id_column_name
+            // We ignore the ID of the user being updated ($user->Academic_ID)
             'email' => 'required|email|unique:users,email,' . $user->Academic_ID . ',Academic_ID',
         ];
 
@@ -150,7 +149,7 @@ class UserController extends Controller
 
         $request->validate($rules);
 
-        // Update basic info
+        // Update basic info of the target user
         $user->name = $request->name;
         $user->email = $request->email;
         $user->role = $request->role;

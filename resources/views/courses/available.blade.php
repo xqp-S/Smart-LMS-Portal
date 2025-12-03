@@ -12,14 +12,14 @@
 
 @section('content')
     <div class="card shadow-sm">
-        <div class="card-header bg-white">
+        <div class="card-header">
             <i class="fas fa-globe me-2"></i> {{ __('messages.courses_available_to_join') }} ({{ \App\Models\Semester::getActive()->id ?? 'No Active Semester' }})
         </div>
 
         <div class="card-body p-0">
             <div class="table-responsive">
                 <table class="table table-striped table-hover mb-0 align-middle">
-                    <thead class="table-light">
+                    <thead>
                         <tr>
                             <th>{{ __('messages.code') }}</th>
                             <th>{{ __('messages.title') }}</th>

@@ -53,7 +53,7 @@
     {{-- Upcoming Assignments --}}
     <div class="col-md-6 mb-4">
         <div class="card shadow-sm h-100">
-            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
                 <h5 class="mb-0"><i class="fas fa-calendar-alt text-primary me-2"></i> {{ __('messages.upcoming_assignments') }}</h5>
                 <a href="{{ route('assignments.index') }}" class="btn btn-sm btn-outline-primary">{{ __('messages.view_all') }}</a>
             </div>
@@ -83,7 +83,7 @@
     {{-- Recent Grades --}}
     <div class="col-md-6 mb-4">
         <div class="card shadow-sm h-100">
-            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
                 <h5 class="mb-0"><i class="fas fa-chart-line text-success me-2"></i> {{ __('messages.recent_feedback') }}</h5>
                 <a href="{{ route('student.grades.index') }}" class="btn btn-sm btn-outline-success">{{ __('messages.view_grades') }}</a>
             </div>

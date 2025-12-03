@@ -67,14 +67,14 @@
     {{-- Pending Submissions --}}
     <div class="col-md-8 mb-4">
         <div class="card shadow-sm h-100">
-            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
                 <h5 class="mb-0"><i class="fas fa-tasks text-warning me-2"></i> {{ __('messages.needs_grading') }}</h5>
                 <a href="{{ route('submissions.index') }}" class="btn btn-sm btn-outline-warning">{{ __('messages.view_all') }}</a>
             </div>
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
-                        <thead class="table-light">
+                        <thead>
                             <tr>
                                 <th>{{ __('messages.assignment') }}</th>
                                 <th>{{ __('messages.student') }}</th>
@@ -101,7 +101,7 @@
                                         <small class="text-muted">{{ $submission->created_at->diffForHumans() }}</small>
                                     </td>
                                     <td>
-                                        <a href="{{ route('submissions.show', $submission->id) }}" class="btn btn-sm btn-primary">
+                                        <a href="{{ route('submissions.index', ['course_id' => $submission->assignment->course_id]) }}" class="btn btn-sm btn-primary">
                                             {{ __('messages.grade') }}
                                         </a>
                                     </td>
@@ -124,7 +124,7 @@
     {{-- Upcoming Deadlines --}}
     <div class="col-md-4 mb-4">
         <div class="card shadow-sm h-100">
-            <div class="card-header bg-white py-3">
+            <div class="card-header py-3">
                 <h5 class="mb-0"><i class="fas fa-hourglass-half text-info me-2"></i> {{ __('messages.upcoming_deadlines') }}</h5>
             </div>
             <div class="card-body p-0">
@@ -149,7 +149,7 @@
                     @endforelse
                 </div>
             </div>
-            <div class="card-footer bg-white text-center">
+            <div class="card-footer text-center">
                 <a href="{{ route('assignments.index') }}" class="text-decoration-none small">{{ __('messages.manage_assignments') }}</a>
             </div>
         </div>

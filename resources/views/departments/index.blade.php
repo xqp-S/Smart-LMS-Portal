@@ -11,13 +11,13 @@
 
 @section('content')
     <div class="card shadow-sm">
-        <div class="card-header bg-white">
+        <div class="card-header">
             <i class="fas fa-building me-2"></i> {{ __('messages.departments_list') }}
         </div>
         <div class="card-body p-0">
             <div class="table-responsive">
                 <table class="table table-hover mb-0 align-middle">
-                    <thead class="table-light">
+                    <thead>
                         <tr>
                             <th>{{ __('messages.code') }}</th>
                             <th>{{ __('messages.name') }}</th>

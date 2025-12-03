@@ -58,7 +58,7 @@
         {{-- 2. User Roles Chart (Pie) --}}
         <div class="col-md-4">
             <div class="card h-100 shadow-sm">
-                <div class="card-header bg-white fw-bold">
+                <div class="card-header fw-bold">
                     <i class="fas fa-chart-pie me-1 text-primary"></i> {{ __('messages.user_distribution') }}
                 </div>
                 <div class="card-body d-flex align-items-center justify-content-center">
@@ -72,7 +72,7 @@
         {{-- 3. Popular Courses Chart (Bar) --}}
         <div class="col-md-8">
             <div class="card h-100 shadow-sm">
-                <div class="card-header bg-white fw-bold">
+                <div class="card-header fw-bold">
                     <i class="fas fa-chart-bar me-1 text-success"></i> {{ __('messages.top_popular_courses') }}
                 </div>
                 <div class="card-body">
@@ -84,7 +84,7 @@
         {{-- 4. Growth Chart (Line) --}}
         <div class="col-12">
             <div class="card shadow-sm">
-                <div class="card-header bg-white fw-bold">
+                <div class="card-header fw-bold">
                     <i class="fas fa-chart-line me-1 text-info"></i> {{ __('messages.enrollment_growth') }}
                 </div>
                 <div class="card-body">

@@ -22,10 +22,10 @@
             </div>
             
             <div class="card-body p-0">
-                <div id="chat-messages" class="p-3" style="height: 300px; overflow-y: auto; background-color: #f8f9fa;">
+                <div id="chat-messages" class="p-3" style="height: 300px; overflow-y: auto;">
                     <!-- Welcome Message -->
                     <div class="d-flex mb-3">
-                        <div class="bg-white border rounded p-2 shadow-sm" style="max-width: 80%;">
+                        <div class="bg-body-secondary border rounded p-2 shadow-sm" style="max-width: 80%;">
                             <small class="text-muted d-block mb-1">Assistant</small>
                             Hello! I can help you check your <b>courses</b>, <b>assignments</b>, or <b>grades</b>. What do you need?
                         </div>
@@ -33,7 +33,7 @@
                 </div>
             </div>
 
-            <div class="card-footer bg-white p-2">
+            <div class="card-footer p-2">
                 <form id="chat-form" class="d-flex gap-2">
                     <input type="text" id="chat-input" class="form-control" placeholder="Type a message..." autocomplete="off">
                     <button type="submit" class="btn btn-primary">
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function appendMessage(sender, text, isUser = false) {
         const alignClass = isUser ? 'justify-content-end' : '';
-        const bgClass = isUser ? 'bg-primary text-white' : 'bg-white border text-dark';
+        const bgClass = isUser ? 'bg-primary text-white' : 'bg-body-secondary border text-body';
         const senderName = isUser ? 'You' : 'Assistant';
         
         const html = `

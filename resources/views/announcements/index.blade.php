@@ -20,7 +20,7 @@
                             <div class="card-body">
                                 <div class="d-flex justify-content-between align-items-start mb-2">
                                     <h5 class="card-title text-primary mb-0">{{ $course->title }}</h5>
-                                    <span class="badge bg-light text-dark border">{{ $course->course_code }}</span>
+                                    <span class="badge bg-secondary text-white border">{{ $course->course_code }}</span>
                                 </div>
                                 <p class="card-text text-muted small mb-3">
                                     {{ Str::limit($course->description, 80) }}
@@ -72,7 +72,7 @@
                             <form action="{{ route('announcements.store') }}" method="POST">
                                 @csrf
                                 <input type="hidden" name="course_id" value="{{ $selectedCourse->id }}">
-                                <div class="modal-content">
+                                <div class="modal-content bg-body-tertiary">
                                     <div class="modal-header">
                                         <h5 class="modal-title">{{ __('messages.post_announcement') }}</h5>
                                         <button type="button" class="btn-close" data-coreui-dismiss="modal"></button>
@@ -101,7 +101,7 @@
             <div class="row">
                 <div class="col-12">
                     @forelse($announcements as $announcement)
-                        <div class="card shadow-sm mb-3">
+                        <div class="card shadow-sm mb-3 bg-body-tertiary">
                             <div class="card-body">
                                 <div class="d-flex justify-content-between align-items-start">
                                     <h5 class="card-title text-primary mb-1">{{ $announcement->title }}</h5>
@@ -122,8 +122,8 @@
                             </div>
                         </div>
                     @empty
-                        <div class="alert alert-light text-center border py-5">
-                            <div class="mb-2"><i class="fas fa-bullhorn fa-2x text-gray-300"></i></div>
+                        <div class="text-center border py-5 rounded bg-body-tertiary">
+                            <div class="mb-2"><i class="fas fa-bullhorn fa-2x text-muted"></i></div>
                             <p class="mb-0 text-muted">{{ __('messages.no_announcements_posted') }}</p>
                         </div>
                     @endforelse
