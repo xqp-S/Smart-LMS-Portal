@@ -7,11 +7,13 @@ use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Traits\LogsActivity;
+use App\Http\Controllers\Traits\NotifiesN8n;
 
 class AnnouncementController extends Controller
 {
 
     use LogsActivity;
+    use NotifiesN8n;
     /**
      * Display a listing of the resource.
      */
@@ -61,13 +63,13 @@ class AnnouncementController extends Controller
             // This is a bit complex in Eloquent. 
             // Alternative: Load all courses, then iterate and count.
             $courses = $user->enrolledCourses;
-            
+
             foreach ($courses as $course) {
                 $total = $course->announcements()->count();
                 $viewed = \Illuminate\Support\Facades\DB::table('announcement_views')
-                            ->where('user_id', $user->Academic_ID)
-                            ->whereIn('announcement_id', $course->announcements()->pluck('id'))
-                            ->count();
+                    ->where('user_id', $user->Academic_ID)
+                    ->whereIn('announcement_id', $course->announcements()->pluck('id'))
+                    ->count();
                 $course->unread_announcements_count = $total - $viewed;
                 $course->announcements_count = $total;
             }
@@ -102,10 +104,13 @@ class AnnouncementController extends Controller
             abort(403, 'You do not teach this course.');
         }
 
-        Announcement::create($validated);
+        $announcement = Announcement::create($validated);
 
-        $this->recordLog('created', $course);
+        $this->recordLog('created', $announcement);
 
+        $students = $course->students()->pluck('email')->toArray();
+        $this->sendToN8n('announcement', $announcement, $students);
+        
         return back()->with('success', 'Announcement posted successfully.');
     }
 

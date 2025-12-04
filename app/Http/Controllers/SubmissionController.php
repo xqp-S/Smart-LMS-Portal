@@ -9,11 +9,14 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\Traits\LogsActivity;
+use App\Http\Controllers\Traits\NotifiesN8n;
+
 
 class SubmissionController extends Controller
 {
 
     use LogsActivity;
+    use NotifiesN8n;
     /**
      * Display a listing of the resource.
      */
@@ -172,6 +175,8 @@ class SubmissionController extends Controller
 
         $this->recordLog('graded', $submission);
 
+        $this->sendToN8n('grade', $submission, $submission->student->email);
+        
         return back()->with('success', 'Grade and feedback recorded successfully.');
     }
 

@@ -7,11 +7,13 @@ use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Traits\LogsActivity;
+use App\Http\Controllers\Traits\NotifiesN8n;
 
 class AssignmentController extends Controller
 {
 
     use LogsActivity;
+    use NotifiesN8n;
     /**
      * Display a listing of the resource.
      */
@@ -100,9 +102,12 @@ class AssignmentController extends Controller
             abort(403, 'You do not teach this course.');
         }
 
-        $newAssignment = Assignment::create($validated);
+        $assignment = \App\Models\Assignment::create($validated);
 
-        $this->recordLog('created', $newAssignment);
+        $this->recordLog('created', $assignment);
+
+        $students = $assignment->course->students()->pluck('email')->toArray();
+        $this->sendToN8n('assignment', $assignment, $students);
 
         return redirect()->route('assignments.index')->with('success', 'Assignment created successfully.');
     }
