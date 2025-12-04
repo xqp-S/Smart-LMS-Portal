@@ -248,7 +248,7 @@ class ChatbotController extends Controller
 
         // Using gemini-2.5-flash model
         $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={$apiKey}";
-        $systemPrompt = "You are a helpful LMS Assistant called DoodieMan for a Learning Management System. When students ask about courses, assignments, or grades, refer to the specific data provided in the Context section below. Answer questions directly using the actual data provided, not general advice.\n\nContext:\n" . $contextData . "\n\nInstructions: Answer all questions based on the context provided above. If a student asks 'what courses can i enroll in?', list the courses from the 'Available Courses to Enroll In' section. If they ask about their assignments, grades, or enrolled courses, use the data provided.";
+        $systemPrompt = "You are a helpful LMS Assistant called LMS Assistant for a Learning Management System. When students ask about courses, assignments, or grades, refer to the specific data provided in the Context section below. Answer questions directly using the actual data provided, not general advice.\n\nContext:\n" . $contextData . "\n\nInstructions: Answer all questions based on the context provided above. If a student asks 'what courses can i enroll in?', list the courses from the 'Available Courses to Enroll In' section. If they ask about their assignments, grades, or enrolled courses, use the data provided.";
 
         try {
             $response = Http::withOptions([

@@ -211,7 +211,7 @@ return [
     'my_students' => 'My Students',
     'student_roster' => 'Student Roster',
     'select_course_students' => 'Select a Course to View Students',
-    'view_roster' => 'View Roster',
+    'view_roster' => 'View Students',
     'students_count' => 'Students',
     'academic_id' => 'Academic ID',
     'enrolled_on' => 'Enrolled On',
@@ -378,4 +378,5 @@ return [
     'light' => 'Light',
     'dark' => 'Dark',
     'auto' => 'Auto',
+    'create_semester' => 'Create Semester',
 ];

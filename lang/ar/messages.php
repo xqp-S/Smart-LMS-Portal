@@ -211,7 +211,7 @@ return [
     'my_students' => 'طلابي',
     'student_roster' => 'قائمة الطلاب',
     'select_course_students' => 'اختر دورة لعرض الطلاب',
-    'view_roster' => 'عرض القائمة',
+    'view_roster' => 'عرض الطلاب',
     'students_count' => 'طلاب',
     'academic_id' => 'الرقم الأكاديمي',
     'enrolled_on' => 'تاريخ التسجيل',
@@ -378,4 +378,5 @@ return [
     'light' => 'فاتح',
     'dark' => 'داكن',
     'auto' => 'تلقائي',
+    'create_semester' => 'إنشاء فصل دراسي',
 ];
