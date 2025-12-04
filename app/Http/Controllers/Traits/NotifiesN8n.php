@@ -28,6 +28,7 @@ trait NotifiesN8n
                 $payload['subject'] = "New Assignment: " . $data->title;
                 $payload['course'] = $data->course->title;
                 $payload['title'] = $data->title;
+                $payload['description'] = $data->description;
                 $payload['due_date'] = $data->due_date;
                 $payload['student_email'] = $recipients; // Array of emails
             } elseif ($type === 'grade') {
