@@ -7,9 +7,12 @@ use App\Models\User;
 use App\Notifications\SystemNotice;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Notification;
+use App\Http\Controllers\Traits\NotifiesN8n;
+
 
 class NoticeController extends Controller
 {
+    use NotifiesN8n;
     // Display notifications for the current user
     public function index()
     {
@@ -23,10 +26,10 @@ class NoticeController extends Controller
         if (!Auth::user()->isAdmin()) {
             abort(403);
         }
-        
+
         // Fetch users to populate the selection list, excluding the current admin
         $users = User::where('Academic_ID', '!=', Auth::user()->Academic_ID)->get();
-        
+
         return view('notifications.create', compact('users'));
     }
 
@@ -46,15 +49,22 @@ class NoticeController extends Controller
 
         // Filter out the current user just in case they were somehow selected
         $recipients = User::whereIn('Academic_ID', $validated['recipients'])
-                          ->where('Academic_ID', '!=', Auth::user()->Academic_ID)
-                          ->get();
-        
+            ->where('Academic_ID', '!=', Auth::user()->Academic_ID)
+            ->get();
+
         // Send notification
         Notification::send($recipients, new SystemNotice(
             $validated['subject'],
             $validated['message'],
             Auth::user()->name
         ));
+
+        $recipientEmails = $recipients->pluck('email')->toArray();
+        $this->sendToN8n('notice', [
+            'subject' => $validated['subject'],
+            'message' => $validated['message'],
+            'sender_name' => Auth::user()->name,
+        ], $recipientEmails);
 
         return redirect()->route('notifications.create')->with('success', 'Notice sent successfully to ' . $recipients->count() . ' users.');
     }

@@ -45,7 +45,20 @@ trait NotifiesN8n
                 $payload['title'] = $data->title;
                 $payload['message'] = $data->content;
                 $payload['student_email'] = $recipients; // Array of emails
+            } elseif ($type === 'notice') {
+                $payload['subject'] = $data['subject'];
+                $payload['message'] = $data['message'];
+                $payload['sender_name'] = $data['sender_name'];
+                $payload['student_email'] = $recipients; // Array of emails
+            } elseif ($type === 'material') {
+                $payload['subject'] = "New Material: " . $data['title'];
+                $payload['course'] = $data['course'];
+                $payload['title'] = $data['title'];
+                $payload['file_type'] = $data['file_type'];
+                $payload['instructor_name'] = $data['instructor_name'];
+                $payload['student_email'] = $recipients;
             }
+
 
             // Send without waiting (timeout 2s) so the user doesn't wait for n8n
             Http::withOptions(['verify' => false])->timeout(2)->post($url, $payload);

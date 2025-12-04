@@ -7,14 +7,17 @@ use App\Models\Material;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Http; 
+use Illuminate\Support\Facades\Http;
 use App\Http\Controllers\Traits\LogsActivity;
+use App\Http\Controllers\Traits\NotifiesN8n;
+
 
 
 class MaterialController extends Controller
 {
 
     use LogsActivity;
+    use NotifiesN8n;
 
 
     public function index(Request $request)
@@ -36,7 +39,7 @@ class MaterialController extends Controller
                 abort(403, 'Unauthorized');
             }
 
-            $course->load(['materials' => function($q) {
+            $course->load(['materials' => function ($q) {
                 $q->latest();
             }]);
 
@@ -71,32 +74,27 @@ class MaterialController extends Controller
             'file_type' => $file->getClientOriginalExtension(),
         ]);
 
-        // --- n8n TRIGGER: NEW MATERIAL NOTIFICATION ---
-        // Replace with your ACTUAL n8n Webhook URL for "New Material"
-        $n8nWebhookUrl = 'https://your-n8n-instance.com/webhook/new-material';
 
-        try {
-            Http::post($n8nWebhookUrl, [
+        // Send email notification to all enrolled students
+        $studentEmails = $course->students()->pluck('email')->toArray();
+
+        if (!empty($studentEmails)) {
+            $this->sendToN8n('material', [
+                'title' => $data['title'],
+                'course' => $course->title,
+                'file_type' => $file->getClientOriginalExtension(),
                 'instructor_name' => $user->name,
-                'course_title' => $course->title,
-                'material_title' => $data['title'],
-                'event' => 'material_uploaded'
-            ]);
-        } catch (\Exception $e) {
-            // Log error but don't fail the request
-            \Illuminate\Support\Facades\Log::error('n8n Webhook Failed: ' . $e->getMessage());
+            ], $studentEmails);
         }
-        // ----------------------------------------------
-
         return back()->with('success', 'Material uploaded successfully.');
     }
 
     public function download(Material $material)
     {
         // Check authorization if needed (e.g., user is enrolled or instructor)
-        
+
         $filePath = $material->file_path;
-        
+
         if (!Storage::disk('public')->exists($filePath)) {
             return back()->with('error', 'File not found on server.');
         }
