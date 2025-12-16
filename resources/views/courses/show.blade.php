@@ -119,7 +119,7 @@
                     <i class="fas fa-tasks me-2"></i> {{ __('messages.assignments') }}
                     @if (Auth::user()->isInstructor() && Auth::user()->Academic_ID == $course->instructor_id)
                         <a href="{{ route('assignments.create') }}" class="btn btn-sm btn-dark text-white">
-                            <i class="fas fa-plus"></i> {{ __('messages.new') }}
+                            <i class="fas fa-plus"></i> {{ __('Add Assignment') }}
                         </a>
                     @endif
                 </div>
